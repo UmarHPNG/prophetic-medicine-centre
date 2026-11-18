@@ -37,3 +37,15 @@ The front end is complete. Five things need a real service behind them before re
 - The Centre's address once licensed (`visit/first-centre`).
 
 Photography: Pexels and Pixabay (free licences, credited in the footer). Qust al-Hindi keeps an illustration because no accurate free photo exists.
+
+## Deploying (GitHub + Vercel)
+
+Vercel serves the pre-built `out/` folder; no build runs on Vercel. After any content change:
+
+```bash
+pip install -r requirements.txt
+python3 build.py      # regenerates out/
+git add -A && git commit -m "Update content" && git push
+```
+
+In Vercel: import the repo, keep Framework Preset as "Other". `vercel.json` already sets the output directory.
