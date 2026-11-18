@@ -26,6 +26,17 @@ The front end is complete. Five things need a real service behind them before re
 4. **Email** confirmations (Resend, SES or SendGrid) behind `/booking` and `/order`.
 5. **Video consultations.** `online-consultation/room.html` is the waiting room and call UI; plug in a compliant video provider (e.g. Daily, Vonage, or the Seha-approved platform).
 
+## Optional settings (PMC_CONFIG)
+
+Add before `app.js` in `templates/base.html`:
+
+```html
+<script>window.PMC_CONFIG = { endpoint: "https://api.yourdomain.com", whatsapp: "9665XXXXXXXX" };</script>
+```
+
+- `whatsapp`: digits in international format. A WhatsApp chat button appears on every page only when this is set.
+- `SITE_URL` in `build.py` controls canonical links, hreflang, the sitemap and share links. Change it when the client domain is connected.
+
 ## Client sign-off still needed
 
 - Product prices, sizes and stock in `content/shop.py` are working figures. Confirm before launch.

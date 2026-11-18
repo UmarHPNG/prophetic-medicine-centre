@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% from "macros.html" import art, ico, mk, ledger, grade, status, breadcrumbs, product_card, photo with context %}
+{% from "macros.html" import art, ico, mk, ledger, grade, status, breadcrumbs, product_card, photo, share with context %}
 {% block schema %}<script type="application/ld+json">{{ {"@context":"https://schema.org","@type":"MedicalWebPage","name":tp.name|tr,"about":{"@type":"Thing","name":tp.name|tr,"alternateName":tp.latin},"inLanguage":lang,"lastReviewed":"2026-11-18","reviewedBy":{"@type":"Organization","name":t('brand')},"medicalAudience":"Patient"}|tojson }}</script>{% endblock %}
 {% block main %}
 {% if tp.therapy %}
@@ -117,6 +117,7 @@
         {% for st in STUDIES if tp.slug in st.topics %}<li><span dir="ltr" lang="en">{{ st.authors.split(',')[0] }} et al. {{ st.title }}. <i>{{ st.journal }}</i>, {{ st.year }}.</span> <a class="link" href="{{ u('research/studies/' ~ st.slug ~ '.html') }}">{{ 'Our summary' if lang == 'en' else 'ملخصنا' }}</a></li>{% endfor %}
         {% if 'Qayyim' in tp.history.en %}<li>{{ 'Ibn al-Qayyim al-Jawziyya. al-Tibb al-Nabawi.' if lang == 'en' else 'ابن قيم الجوزية. الطب النبوي.' }}</li>{% endif %}
       </ol>
+      {{ share(tp.name|tr) }}
     </article>
 
     <aside class="aside" aria-label="{{ t('related_topics') }}">

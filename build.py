@@ -35,7 +35,7 @@ from PIL import Image as _Img
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(ROOT, "out")
-SITE_URL = ""  # e.g. "https://www.example.org" once the domain is confirmed
+SITE_URL = "https://prophetic-medicine-centre.vercel.app"  # change to the client domain when it is connected
 LANGS = ("en", "ar")
 
 env = Environment(loader=FileSystemLoader(os.path.join(ROOT, "templates")),
@@ -363,7 +363,7 @@ def render():
     if os.path.exists(OUT):
         shutil.rmtree(OUT)
     os.makedirs(os.path.join(OUT, "assets"))
-    css = "".join(open(os.path.join(ROOT, "static/css", f), encoding="utf-8").read() for f in ("base.css", "components.css"))
+    css = "".join(open(os.path.join(ROOT, "static/css", f), encoding="utf-8").read() for f in ("base.css", "components.css", "motion.css"))
     open(os.path.join(OUT, "assets/site.css"), "w", encoding="utf-8").write(css)
     shutil.copy(os.path.join(ROOT, "static/js/app.js"), os.path.join(OUT, "assets/app.js"))
     shutil.copytree(IMG_DIR, os.path.join(OUT, "assets/img"))

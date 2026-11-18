@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% from "macros.html" import ico, page_head, photo with context %}
+{% from "macros.html" import ico, page_head, photo, share with context %}
 {% block schema %}<script type="application/ld+json">{{ {"@context":"https://schema.org","@type":"Recipe","name":r.name|tr,"description":r.dek|tr,"inLanguage":lang,"recipeYield":r.serves|string,"prepTime":"PT" ~ r.prep ~ "M","cookTime":"PT" ~ r.cook ~ "M","recipeIngredient":r.ingredients|map('tr')|list,"recipeInstructions":r.steps|map('tr')|list,"author":{"@type":"Organization","name":t('brand')}}|tojson }}</script>{% endblock %}
 {% block main %}
 {% call page_head(r.name|tr, r.dek|tr, crumbs) %}
@@ -17,11 +17,12 @@
       <h2>{{ 'Method' if lang == 'en' else 'الطريقة' }}</h2>
       <ol class="recipe-steps">{% for s in r.steps %}<li>{{ s|tr }}</li>{% endfor %}</ol>
       <div class="alert info" style="margin-top:28px">{{ ico('info', 20) }}<p>{{ r.note|tr }}</p></div>
+      {{ share(r.name|tr) }}
     </article>
     <aside class="aside">
       <div class="aside-card"><h3>{{ 'About the ingredients' if lang == 'en' else 'عن المكونات' }}</h3><div class="links-list">{% for s in r.topics %}<a href="{{ u('topics/' ~ s ~ '.html') }}">{{ TOPIC[s].name|tr }}{{ ico('next', 16, 'flip') }}</a>{% endfor %}</div></div>
       <div class="aside-card"><h3>{{ 'More recipes' if lang == 'en' else 'وصفات أخرى' }}</h3><div class="links-list">{% for o in RECIPES if o.slug != r.slug %}<a href="{{ u('foods/recipes/' ~ o.slug ~ '.html') }}">{{ o.name|tr }}{{ ico('next', 16, 'flip') }}</a>{% endfor %}</div></div>
-      <div class="aside-card"><button class="btn btn-ghost btn-sm" type="button" data-save="rec-{{ r.slug }}" data-save-title="{{ r.name|tr }}" data-save-url="foods/recipes/{{ r.slug }}.html">{{ ico('bookmark', 18) }}{{ t('save_list') }}</button></div>
+      <div class="aside-card row" style="gap:10px; flex-wrap:wrap"><button class="btn btn-ghost btn-sm" type="button" data-print>{{ 'Print recipe' if lang == 'en' else 'اطبع الوصفة' }}</button><button class="btn btn-ghost btn-sm" type="button" data-save="rec-{{ r.slug }}" data-save-title="{{ r.name|tr }}" data-save-url="foods/recipes/{{ r.slug }}.html">{{ ico('bookmark', 18) }}{{ t('save_list') }}</button></div>
     </aside>
   </div>
 </div>

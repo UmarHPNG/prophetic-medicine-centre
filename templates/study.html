@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% from "macros.html" import ico, page_head, grade with context %}
+{% from "macros.html" import ico, page_head, grade, share with context %}
 {% block schema %}<script type="application/ld+json">{{ {"@context":"https://schema.org","@type":"ScholarlyArticle","headline":s.title,"author":s.authors,"isPartOf":s.journal,"datePublished":s.year|string,"sameAs":"https://doi.org/" ~ s.doi}|tojson }}</script>{% endblock %}
 {% block main %}
 {% call page_head(s.short|tr, None, crumbs) %}<p class="small muted" style="margin-top:12px" dir="ltr" lang="en">{{ s.title }}. {{ s.authors }}. <i>{{ s.journal }}</i>, {{ s.year }}.</p>{% endcall %}
@@ -21,6 +21,8 @@
       <ol class="levels">{% for lv in LEVELS %}<li{% if loop.index0 == s.level %} aria-current="true"{% endif %}>{{ lv|tr }}</li>{% endfor %}</ol>
       <h2>{{ 'Citation' if lang == 'en' else 'المرجع' }}</h2>
       <p dir="ltr" lang="en" class="small">{{ s.authors }}. {{ s.title }}. <i>{{ s.journal }}</i>. {{ s.year }}. doi:<a class="link" href="https://doi.org/{{ s.doi }}">{{ s.doi }}</a>{% if s.pmid %}. PMID: <a class="link" href="https://pubmed.ncbi.nlm.nih.gov/{{ s.pmid }}/">{{ s.pmid }}</a>{% endif %}</p>
+      <button class="copy-btn" type="button" data-copy="{{ s.authors }}. {{ s.title }}. {{ s.journal }}. {{ s.year }}. doi:{{ s.doi }}{% if s.pmid %}. PMID: {{ s.pmid }}{% endif %}">{{ 'Copy citation' if lang == 'en' else 'انسخ المرجع' }}</button>
+      {{ share(s.short|tr) }}
     </article>
     <aside class="aside">
       <div class="aside-card"><h3>{{ 'Linked topics' if lang == 'en' else 'مواضيع مرتبطة' }}</h3>

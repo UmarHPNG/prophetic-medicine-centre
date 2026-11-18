@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% from "macros.html" import art, ico, page_head, product_card with context %}
+{% from "macros.html" import art, ico, page_head, product_card, recent_box with context %}
 {% block main %}
 {% call page_head(title|tr, desc|tr, crumbs) %}{% endcall %}
 <div class="wrap layout-filter">
@@ -24,4 +24,5 @@
   </div>
 </div>
 <style>@media (max-width:900px){.pmc [data-product-grid]{grid-template-columns:repeat(2,minmax(0,1fr)) !important}}@media (max-width:480px){.pmc [data-product-grid]{grid-template-columns:minmax(0,1fr) !important}}</style>
+{{ recent_box() }}
 {% endblock %}

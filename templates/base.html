@@ -19,7 +19,7 @@
 {% if cur.startswith('appointments/portal') or cur.startswith('account') or 'room' in cur or cur.startswith('shop/c') %}<meta name="robots" content="noindex, nofollow">{% endif %}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{{ asset('site.css') }}">
 <script type="application/ld+json">{% set bl = [] %}{% for label, href in crumbs %}{% set _ = bl.append({"@type":"ListItem","position":loop.index,"name":label|tr,"item":u(href)}) %}{% endfor %}{% set _ = bl.append({"@type":"ListItem","position":crumbs|length + 1,"name":title|tr}) %}{{ {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":bl}|tojson }}</script>
 {% if schema == 'org' %}<script type="application/ld+json">{{ {"@context":"https://schema.org","@type":"MedicalOrganization","name":t('brand'),"alternateName":"مركز الطب النبوي" if lang=='en' else "Prophetic Medicine Centre","slogan":t('tagline'),"description":desc|tr}|tojson }}</script>{% endif %}
@@ -78,6 +78,7 @@
         <input id="q-top" name="q" type="search" autocomplete="off" placeholder="{{ t('search_ph') }}" dir="auto">
         <button class="btn btn-primary" type="submit">{{ t('search') }}</button>
       </form>
+      <p class="small muted hide-sm" style="margin:10px 0 0">{{ 'Tip: press' if lang == 'en' else 'تلميح: اضغط' }} <kbd>/</kbd> {{ 'anywhere to search.' if lang == 'en' else 'في أي مكان للبحث.' }}</p>
       <div class="quick" data-quick-results role="listbox" aria-label="{{ t('search') }}"></div>
     </div>
   </div>

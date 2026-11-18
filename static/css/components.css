@@ -82,7 +82,7 @@ a.card:hover{border-color:var(--olive); transform:translateY(-2px)}
 .pmc .topic-card:hover{border-color:var(--olive); transform:translateY(-2px)}
 .pmc .topic-card .art{width:72px; height:72px; border-radius:var(--r); background:var(--sage); display:grid; place-items:center}
 .pmc .topic-card h3{font-size:18px}
-.pmc .topic-card .ar-name{font-family:var(--scripture); color:var(--gold-ink); font-size:19px; line-height:1.5}
+.pmc .topic-card .ar-name{font-family:var(--arabic); font-weight:500; color:var(--gold-ink); font-size:16px; line-height:1.6}
 .pmc .topic-card .markers{display:flex; gap:6px; margin-top:6px; align-items:center; font-size:13px; color:var(--muted)}
 
 /* badges */

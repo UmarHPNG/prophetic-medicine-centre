@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% from "macros.html" import ico, page_head, sid with context %}
+{% from "macros.html" import ico, page_head, sid, share with context %}
 {% block schema %}<script type="application/ld+json">{{ {"@context":"https://schema.org","@type":"Article","headline":a.title|tr,"description":a.dek|tr,"inLanguage":lang,"author":{"@type":"Organization","name":t('brand')},"publisher":{"@type":"Organization","name":t('brand')},"datePublished":(a.date or "2026-11-18")}|tojson }}</script>{% endblock %}
 {% block main %}
 {% call page_head(a.title|tr, a.dek|tr, crumbs) %}
@@ -9,9 +9,10 @@
   <div class="doc doc-2" style="--aside:300px">
     <article class="prose">
       {% for s in a.body %}<h2 id="{{ sid(s.h) }}">{{ s.h|tr }}</h2>{% for p in s.p %}<p>{{ p|tr }}</p>{% endfor %}{% if s.ul %}<ul>{% for li in s.ul %}<li>{{ li|tr }}</li>{% endfor %}</ul>{% endif %}{% endfor %}
+      {{ share(title|tr) }}
       <div class="article-foot">
         <dl class="kv">
-          <div><dt>{{ 'Published' if lang == 'en' else 'تاريخ النشر' }}</dt><dd dir="ltr">{{ a.date or '2026-11-18' }}</dd></div>
+          <div><dt>{{ 'Published' if lang == 'en' else 'تاريخ النشر' }}</dt><dd dir="ltr" data-hijri="{{ a.date or '2026-11-18' }}">{{ a.date or '2026-11-18' }}</dd></div>
           <div><dt>{{ 'Medical review' if lang == 'en' else 'المراجعة الطبية' }}</dt><dd>{{ 'Medical editor' if lang == 'en' else 'المحرر الطبي' }}, <span dir="ltr">{{ a.date or '2026-11-18' }}</span></dd></div>
           <div><dt>{{ 'Next review' if lang == 'en' else 'المراجعة التالية' }}</dt><dd>{{ 'November 2027' if lang == 'en' else 'نوفمبر 2027' }}</dd></div>
         </dl>

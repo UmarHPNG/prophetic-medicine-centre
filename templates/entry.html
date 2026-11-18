@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% from "macros.html" import ico, mk, page_head, status, art with context %}
+{% from "macros.html" import ico, mk, page_head, status, art, share with context %}
 {% block main %}
 {% call page_head(e.title|tr, None, crumbs) %}<div class="row">{{ status(e.status) }}<span class="badge line">{{ mk('scripture', 10) }} {{ t('quran') if e.kind == 'quran' else t('hadith') }}</span></div>{% endcall %}
 <div class="wrap">
@@ -22,6 +22,8 @@
         <p>{{ e.context|tr }}</p>
         <h2>{{ t('claim_disclaimer') }}</h2>
         <div class="callout"><p style="margin:0">{{ e.spiritual|tr }}</p></div>
+        <p style="margin-top:24px"><button class="copy-btn" type="button" data-copy="{{ e.arabic }} — {{ e.collection.en }}, {{ e.ref.en }}. {{ e.source_url }}">{{ 'Copy text and reference' if lang == 'en' else 'انسخ النص والمرجع' }}</button></p>
+        {{ share(e.title|tr) }}
       </div>
     </article>
     <aside class="aside">

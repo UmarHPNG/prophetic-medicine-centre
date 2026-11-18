@@ -201,3 +201,22 @@
 {%- endmacro %}
 
 {% macro sid(h) -%}{{ h.en|lower|replace(' ', '-')|replace('?', '')|replace('“', '')|replace('”', '')|replace('(', '')|replace(')', '')|replace(',', '') }}{%- endmacro %}
+
+{% macro share(title) -%}
+{% set url = SITE_URL ~ '/' ~ lang ~ '/' ~ cur %}
+<div class="share" role="group" aria-label="{{ 'Share this page' if lang == 'en' else 'شارك هذه الصفحة' }}">
+  <span>{{ 'Share' if lang == 'en' else 'شارك' }}</span>
+  <a href="https://wa.me/?text={{ (title ~ ' ' ~ url)|urlencode }}" target="_blank" rel="noopener">WhatsApp</a>
+  <a href="https://x.com/intent/post?text={{ title|urlencode }}&amp;url={{ url|urlencode }}" target="_blank" rel="noopener">X</a>
+  <a href="mailto:?subject={{ title|urlencode }}&amp;body={{ url|urlencode }}">{{ 'Email' if lang == 'en' else 'البريد' }}</a>
+  <button type="button" data-copy-link data-url="{{ url }}">{{ 'Copy link' if lang == 'en' else 'نسخ الرابط' }}</button>
+  <button type="button" data-share-native data-url="{{ url }}">{{ 'More…' if lang == 'en' else 'المزيد…' }}</button>
+</div>
+{%- endmacro %}
+
+{% macro recent_box(h='Recently viewed') -%}
+<section data-recent hidden style="padding-top:0"><div class="wrap">
+  <h2 style="font-size:24px; margin-bottom:18px">{{ 'Recently viewed' if lang == 'en' else 'شاهدتها مؤخرًا' }}</h2>
+  <div class="recent" data-recent-list></div>
+</div></section>
+{%- endmacro %}

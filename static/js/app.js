@@ -274,6 +274,10 @@
       if (qi) q = Math.max(1, parseInt(qi.value, 10) || 1);
       var c = cart(); c[b.dataset.add] = (c[b.dataset.add] || 0) + q; setCart(c);
       toast(esc(I.added) + ' <a href="' + ROOT + 'shop/cart.html">' + esc(I.viewCart) + '</a>');
+      $$('[data-cart-count]').forEach(function (el) { el.classList.remove('bump'); void el.offsetWidth; el.classList.add('bump'); });
+      if (!b.dataset.label) b.dataset.label = b.innerHTML;
+      b.classList.add('is-done'); b.innerHTML = '<span class="tick" aria-hidden="true">✓</span> ' + esc(LANG === 'en' ? 'Added' : 'أُضيف');
+      clearTimeout(b._t); b._t = setTimeout(function () { b.classList.remove('is-done'); b.innerHTML = b.dataset.label; }, 1800);
     });
   });
   $$('[data-qty]').forEach(function (b) {
@@ -323,6 +327,15 @@
       }).join('');
       var T = totals(regSel.value, discOn);
       paintTotals($('[data-totals]', cartPage), T);
+      var meter = $('[data-ship-meter]', cartPage);
+      if (meter) {
+        var FREE = 300, spent = T.sub - T.disc, left = Math.max(0, FREE - spent);
+        meter.hidden = !keys.length || regSel.value !== 'SA';
+        meter.classList.toggle('done', left === 0);
+        $('p', meter).innerHTML = left === 0 ? '<b>' + esc(LANG === 'en' ? 'Free delivery unlocked' : 'حصلت على توصيل مجاني') + '</b>' :
+          (LANG === 'en' ? 'Add <b>' + money(left) + '</b> more for free delivery in Saudi Arabia' : 'أضف <b>' + money(left) + '</b> للحصول على توصيل مجاني داخل المملكة');
+        $('.bar i', meter).style.setProperty('--w', Math.min(100, spent / FREE * 100).toFixed(1) + '%');
+      }
       var warn = $('[data-ship-warn]', cartPage), btn = $('[data-checkout-btn]', cartPage);
       warn.hidden = !T.blocked.length;
       if (T.blocked.length) $('[data-ship-warn-text]', cartPage).textContent = T.blocked.join(', ') + ' — ' + I.shipBlocked;
@@ -776,4 +789,130 @@
     paintC();
   });
   $$('[data-register]').forEach(function (b) { b.addEventListener('click', function () { b.textContent = LANG === 'en' ? 'You’re registered' : 'تم تسجيلك'; b.disabled = true; }); });
+
+  /* ================================================================ motion + interaction */
+  var REDUCED = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  body.classList.add('js');
+  if (!REDUCED) body.classList.add('motion');
+
+  /* images: shimmer until loaded, then fade in */
+  $$('img.ph').forEach(function (img) {
+    var done = function () { img.classList.add('loaded'); };
+    if (img.complete && img.naturalWidth) done(); else { img.addEventListener('load', done); img.addEventListener('error', done); }
+  });
+  setTimeout(function () { $$('img.ph:not(.loaded)').forEach(function (i) { if (i.complete) i.classList.add('loaded'); }); }, 4000);
+
+  /* header lifts on scroll */
+  var mast = $('.mast'), toTop, lastY = -1;
+  function onScroll() {
+    var y = window.scrollY;
+    if (y === lastY) return; lastY = y;
+    if (mast) mast.classList.toggle('scrolled', y > 8);
+    if (toTop) toTop.classList.toggle('show', y > 700);
+    if (bar) { var h = document.documentElement.scrollHeight - window.innerHeight; bar.style.setProperty('--p', h > 0 ? Math.min(1, y / h).toFixed(4) : 0); }
+  }
+
+  /* mega menu links cascade */
+  $$('.mega').forEach(function (m) { $$('.mega-links a', m).forEach(function (a, i) { a.style.setProperty('--i', i); }); });
+
+  /* scroll reveal */
+  if (!REDUCED && 'IntersectionObserver' in window) {
+    var RV = ['main section h2', 'main .sec-head', '.index a', '.spec', '.product', '.article', '.topic-card', '.card', '.cat', '.study-row', '.event-row',
+              '.help-grid > a', '.aside-card', '.recipes-grid > a', '.faq details', '.prose > h2', '.prose > .alert', '.study-kv', '.ledger', '.panel', '.steps li', '.stat', '.recent a'];
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+    $$(RV.join(',')).forEach(function (el) {
+      if (el.closest('.mega, .drawer, .hero, .hub-head, [hidden]')) return;
+      var sib = el.parentElement ? Array.prototype.indexOf.call(el.parentElement.children, el) : 0;
+      el.style.setProperty('--d', Math.min(sib, 6));
+      el.classList.add('rv'); io.observe(el);
+    });
+  }
+
+  /* reading progress on long reads */
+  var bar = null, prose = $('.prose');
+  if (prose && document.documentElement.scrollHeight > window.innerHeight * 2.2) {
+    var pg = document.createElement('div'); pg.className = 'progress'; pg.setAttribute('aria-hidden', 'true');
+    pg.innerHTML = '<span></span>'; body.appendChild(pg); bar = pg;
+  }
+
+  /* back to top */
+  toTop = document.createElement('button');
+  toTop.type = 'button'; toTop.className = 'to-top';
+  toTop.setAttribute('aria-label', LANG === 'en' ? 'Back to top' : 'العودة إلى الأعلى');
+  toTop.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+  toTop.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: REDUCED ? 'auto' : 'smooth' }); var h = $('h1'); if (h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); } });
+  body.appendChild(toTop);
+  window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+  /* WhatsApp contact: appears only when PMC_CONFIG.whatsapp is set (international format, digits only) */
+  if (CFG.whatsapp) {
+    var wa = document.createElement('a');
+    wa.className = 'wa-btn'; wa.target = '_blank'; wa.rel = 'noopener';
+    wa.href = 'https://wa.me/' + String(CFG.whatsapp).replace(/\D/g, '') + '?text=' + encodeURIComponent(LANG === 'en' ? 'Hello, I have a question about ' : 'السلام عليكم، لدي سؤال عن ') + encodeURIComponent(document.title);
+    wa.setAttribute('aria-label', LANG === 'en' ? 'Chat with us on WhatsApp' : 'تحدث معنا عبر واتساب');
+    wa.innerHTML = '<svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.4-.3Z"/></svg>';
+    body.appendChild(wa);
+  }
+
+  /* "/" or Ctrl/Cmd+K opens search */
+  document.addEventListener('keydown', function (e) {
+    var tag = (e.target.tagName || '').toLowerCase();
+    if (tag === 'input' || tag === 'textarea' || tag === 'select' || e.target.isContentEditable) return;
+    if (e.key === '/' || ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k')) {
+      var tg = $('[data-search-toggle]'); if (!tg) return;
+      e.preventDefault(); if (tg.getAttribute('aria-expanded') !== 'true') tg.click();
+      setTimeout(function () { var q = $('#q-top'); if (q) q.focus(); }, 30);
+    }
+  });
+
+  /* share: native sheet where available, else copy link */
+  $$('[data-share-native]').forEach(function (b) {
+    if (!navigator.share) { b.hidden = true; return; }
+    b.addEventListener('click', function () { navigator.share({ title: document.title, url: b.dataset.url || location.href }).catch(function () {}); });
+  });
+  function copyText(text, btn) {
+    var ok = function () {
+      toast(esc(LANG === 'en' ? 'Copied to clipboard' : 'تم النسخ'));
+      if (btn) { var o = btn.innerHTML; btn.innerHTML = '<span class="tick">✓</span> ' + esc(LANG === 'en' ? 'Copied' : 'تم النسخ'); setTimeout(function () { btn.innerHTML = o; }, 1800); }
+    };
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(ok, function () { fallback(); });
+    else fallback();
+    function fallback() { var t = document.createElement('textarea'); t.value = text; t.setAttribute('readonly', ''); t.style.position = 'fixed'; t.style.opacity = '0'; body.appendChild(t); t.select(); try { document.execCommand('copy'); ok(); } catch (e) {} body.removeChild(t); }
+  }
+  $$('[data-copy-link]').forEach(function (b) { b.addEventListener('click', function () { copyText(b.dataset.url || location.href, b); }); });
+  $$('[data-copy]').forEach(function (b) { b.addEventListener('click', function () { copyText(b.dataset.copy, b); }); });
+  $$('[data-print]').forEach(function (b) { b.addEventListener('click', function () { window.print(); }); });
+
+  /* Hijri date beside Gregorian */
+  $$('[data-hijri]').forEach(function (el) {
+    try {
+      var d = new Date(el.dataset.hijri + 'T12:00:00');
+      var g = new Intl.DateTimeFormat(LANG === 'en' ? 'en-GB' : 'ar-SA-u-ca-gregory-nu-latn', { day: 'numeric', month: 'long', year: 'numeric' }).format(d);
+      var h = new Intl.DateTimeFormat((LANG === 'en' ? 'en' : 'ar') + '-SA-u-ca-islamic-umalqura-nu-latn', { day: 'numeric', month: 'long', year: 'numeric' }).format(d);
+      el.textContent = g + ' · ' + h;
+    } catch (e) {}
+  });
+
+  /* recently viewed products */
+  var RKEY = 'recent.' + LANG, me = json('recent-self');
+  var recent = store.get(RKEY, []);
+  if (me) { recent = [me].concat(recent.filter(function (r) { return r.slug !== me.slug; })).slice(0, 8); store.set(RKEY, recent); }
+  $$('[data-recent]').forEach(function (box) {
+    var list = recent.filter(function (r) { return !me || r.slug !== me.slug; }).slice(0, 6);
+    if (!list.length) return;
+    $('[data-recent-list]', box).innerHTML = list.map(function (r) {
+      return '<a href="' + ROOT + 'shop/' + encodeURIComponent(r.slug) + '.html"><span class="art">' + (r.img ? '<img src="' + ASSETS + 'img/p-' + encodeURIComponent(r.slug) + '.jpg" alt="" loading="lazy">' : '') + '</span><b>' + esc(r.name) + '</b><span>' + esc(r.price) + '</span></a>';
+    }).join('');
+    box.hidden = false;
+  });
+
+  /* sticky buy bar on phones, once the main button scrolls away */
+  var sticky = $('[data-sticky-buy]'), mainBuy = $('[data-add][data-add-qty]');
+  if (sticky && mainBuy) {
+    body.appendChild(sticky); body.classList.add('has-sticky');
+    var paintSticky = function () { sticky.classList.toggle('show', mainBuy.getBoundingClientRect().bottom < 0); };
+    window.addEventListener('scroll', paintSticky, { passive: true }); paintSticky();
+  }
 })();

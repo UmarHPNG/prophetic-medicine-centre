@@ -1,6 +1,8 @@
 {% extends "base.html" %}
-{% from "macros.html" import art, ico, breadcrumbs, product_card, photo with context %}
-{% block schema %}{% if p.status == 'available' %}<script type="application/ld+json">{{ {"@context":"https://schema.org","@type":"Product","name":p.name|tr,"sku":p.sku,"description":p.desc|tr,"category":p.cls|tr,"offers":{"@type":"Offer","price":p.price,"priceCurrency":"SAR","availability":"https://schema.org/InStock" if p.stock > 0 else "https://schema.org/OutOfStock"}}|tojson }}</script>{% endif %}{% endblock %}
+{% from "macros.html" import art, ico, breadcrumbs, product_card, photo, share, recent_box with context %}
+{% block schema %}{% if p.status == 'available' %}<script type="application/ld+json">{{ {"@context":"https://schema.org","@type":"Product","name":p.name|tr,"sku":p.sku,"description":p.desc|tr,"category":p.cls|tr,"offers":{"@type":"Offer","price":p.price,"priceCurrency":"SAR","availability":"https://schema.org/InStock" if p.stock > 0 else "https://schema.org/OutOfStock"}}|tojson }}</script>{% endif %}{{ recent_box() }}
+<script id="recent-self" type="application/json">{{ {"slug": p.slug, "name": p.name|tr, "price": p.price|money, "img": ('p-' ~ p.slug) in PHOTO_DIM}|tojson }}</script>
+{% endblock %}
 {% block main %}
 <div class="wrap">
   <div style="padding-top:28px">{{ breadcrumbs(crumbs, p.name|tr) }}</div>
@@ -21,6 +23,8 @@
           <button class="btn btn-primary" type="button" data-add="{{ p.slug }}" data-add-qty>{{ t('add_cart') }}</button>
         </div>
         <p class="small" style="color:var(--olive); font-weight:600; display:flex; gap:6px; align-items:center">{{ ico('check', 16) }} {% if p.stock < 10 %}{{ t('low_stock', n=p.stock) }}{% else %}{{ t('in_stock') }}{% endif %}</p>
+        <div class="sticky-buy" data-sticky-buy><div class="sb-name"><b>{{ p.name|tr }}</b><span>{{ p.price|money }}</span></div><button class="btn btn-primary btn-sm" type="button" data-add="{{ p.slug }}">{{ t('add_cart') }}</button></div>
+        {{ share(p.name|tr) }}
       {% else %}
         <div class="alert warn" style="margin-top:24px">{{ ico('info', 20) }}<p><b>{% if p.status == 'pending' %}{{ t('pending_approval') }}{% else %}{{ t('not_for_sale') }}{% endif %}.</b> {{ p.desc|tr }}</p></div>
       {% endif %}
