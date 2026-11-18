@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% from "macros.html" import ico, page_head, sec_head, photo with context %}
+{% block main %}
+{% call page_head(title|tr, desc|tr, crumbs) %}{% endcall %}
+<section style="padding-top:48px">
+  <div class="wrap">
+    {{ sec_head(t('journal_title'), t('journal_sub'), u('education/journal.html'), t('all_articles')) }}
+    <div class="articles">{% for a in (ARTICLES|sort(attribute='date', reverse=true))[:3] %}<a class="article" href="{{ u('education/' ~ a.slug ~ '.html') }}"><span class="card-photo">{{ photo(ARTICLE_PHOTO[a.slug]) }}</span><span class="kind">{{ SERIES[a.series]|tr }}</span><h3>{{ a.title|tr }}</h3><p>{{ a.dek|tr }}</p></a>{% endfor %}</div>
+  </div>
+</section>
+<section class="promise">
+  <div class="wrap">
+    {{ sec_head('Series' if lang == 'en' else 'السلاسل') }}
+    <div class="grid-4">{% for k, v in SERIES.items() %}<a class="layer" href="{{ u('education/journal.html') }}#{{ k }}" style="display:block"><h3>{{ v|tr }}</h3></a>{% endfor %}</div>
+  </div>
+</section>
+<section>
+  <div class="wrap">
+    <div class="grid-2">
+      <a class="card" href="{{ u('education/courses.html') }}"><span class="ico">{{ ico('book', 20) }}</span><h3>{{ 'Courses' if lang == 'en' else 'الدورات' }}</h3><p>{{ 'Structured learning with lesson progress.' if lang == 'en' else 'تعلّم منظّم مع تتبّع تقدّم الدروس.' }}</p></a>
+      <a class="card" href="{{ u('education/courses.html#events') }}"><span class="ico">{{ ico('calendar', 20) }}</span><h3>{{ 'Workshops and events' if lang == 'en' else 'ورش العمل والفعاليات' }}</h3><p>{{ 'Webinars and in-person workshops.' if lang == 'en' else 'ندوات عبر الإنترنت وورش حضورية.' }}</p></a>
+    </div>
+  </div>
+</section>
+<section id="newsletter" class="consult" style="padding-block:72px">
+  <div class="wrap">
+    <div><h2>{{ 'Newsletter and research updates' if lang == 'en' else 'النشرة البريدية وتحديثات البحث' }}</h2><p class="sub">{{ t('news_title') }}</p></div>
+    <form class="finder stack" data-newsletter novalidate>
+      <label class="field">{{ t('email') }}<input type="email" dir="ltr" required autocomplete="email"></label>
+      <label class="check"><input type="checkbox" data-news-consent> {{ t('news_consent') }}</label>
+      <div><button class="btn btn-primary" type="submit">{{ t('subscribe') }}</button></div>
+      <p class="small" data-news-msg role="status"></p>
+    </form>
+  </div>
+</section>
+{% endblock %}

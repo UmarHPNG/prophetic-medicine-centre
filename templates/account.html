@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% from "macros.html" import ico, breadcrumbs with context %}
+{% block main %}
+<div class="wrap" style="padding-top:28px">
+  {{ breadcrumbs(crumbs, title|tr) }}
+  <div class="row between" style="margin-top:16px"><h1 style="font-size:clamp(34px,4vw,52px)">{{ title|tr }}</h1><a class="btn btn-ghost btn-sm" href="{{ u('appointments/portal.html') }}">{{ ico('lock', 16) }} {{ t('portal') }}</a></div>
+  <div class="alert info" style="margin-top:20px">{{ ico('info', 20) }}<p>{{ 'Your shop account holds orders and preferences. Health records live only in the patient portal, which has its own sign-in and stronger security.' if lang == 'en' else 'يحتوي حساب المتجر على الطلبات والتفضيلات، أما السجلات الصحية فلا توجد إلا في بوابة المريض التي لها تسجيل دخول مستقل وأمان أعلى.' }}</p></div>
+</div>
+<div class="wrap app" data-tabs-app>
+  <nav class="side-nav" aria-label="{{ t('account') }}">
+    {% for id, en, ar in [('orders','Orders','الطلبات'),('invoices','Invoices','الفواتير'),('addresses','Addresses','العناوين'),('reading','Reading lists','قوائم القراءة'),('preferences','Marketing preferences','تفضيلات التسويق'),('support','Support','الدعم')] %}
+    <button type="button" data-app-tab="{{ id }}" {% if loop.first %}aria-current="page"{% endif %}>{{ en if lang == 'en' else ar }}</button>{% endfor %}
+  </nav>
+  <div>
+    <section data-app-panel="orders" style="padding:0">
+      <div class="panel-head"><h2>{{ 'Orders' if lang == 'en' else 'الطلبات' }}</h2></div>
+      <div data-orders class="stack"><p class="muted">{{ 'No orders yet. Orders you place in this browser appear here.' if lang == 'en' else 'لا توجد طلبات بعد، وتظهر هنا الطلبات التي تجريها في هذا المتصفح.' }}</p></div>
+    </section>
+    <section data-app-panel="invoices" hidden style="padding:0"><div class="panel-head"><h2>{{ 'Invoices' if lang == 'en' else 'الفواتير' }}</h2></div><div data-invoices class="stack"><p class="muted">{{ 'Invoices are generated for each order, with VAT shown.' if lang == 'en' else 'تُصدر فاتورة لكل طلب مع إظهار ضريبة القيمة المضافة.' }}</p></div></section>
+    <section data-app-panel="addresses" hidden style="padding:0"><div class="panel-head"><h2>{{ 'Addresses' if lang == 'en' else 'العناوين' }}</h2></div><p class="muted">{{ 'Saved addresses appear here after checkout.' if lang == 'en' else 'تظهر العناوين المحفوظة هنا بعد إتمام الشراء.' }}</p></section>
+    <section data-app-panel="reading" hidden style="padding:0"><div class="panel-head"><h2>{{ 'Reading lists' if lang == 'en' else 'قوائم القراءة' }}</h2></div><div data-reading class="stack"></div><p class="muted" data-reading-empty>{{ 'Use “Save to reading list” on any food, remedy or hadith page.' if lang == 'en' else 'استخدم «احفظ في قائمة القراءة» في أي صفحة غذاء أو علاج أو حديث.' }}</p></section>
+    <section data-app-panel="preferences" hidden style="padding:0">
+      <div class="panel-head"><h2>{{ 'Marketing preferences' if lang == 'en' else 'تفضيلات التسويق' }}</h2></div>
+      <form data-demo-form class="stack">
+        <label class="check"><input type="checkbox"> {{ 'Monthly newsletter' if lang == 'en' else 'النشرة الشهرية' }}</label>
+        <label class="check"><input type="checkbox"> {{ 'Offers and new products' if lang == 'en' else 'العروض والمنتجات الجديدة' }}</label>
+        <label class="check"><input type="checkbox"> {{ 'Abandoned cart reminders' if lang == 'en' else 'تذكير بالسلة المتروكة' }}</label>
+        <p class="small muted">{{ 'We never use your health information for marketing.' if lang == 'en' else 'لا نستخدم معلوماتك الصحية للتسويق أبدًا.' }}</p>
+        <div><button class="btn btn-primary" type="submit">{{ 'Save preferences' if lang == 'en' else 'حفظ التفضيلات' }}</button></div>
+        <p class="small" data-form-msg role="status"></p>
+      </form>
+    </section>
+    <section data-app-panel="support" hidden style="padding:0"><div class="panel-head"><h2>{{ 'Support' if lang == 'en' else 'الدعم' }}</h2></div><p class="muted">{{ 'Track an order, request a return or raise a complaint.' if lang == 'en' else 'تتبّع طلبًا أو اطلب إرجاعًا أو قدّم شكوى.' }}</p><a class="btn btn-ghost btn-sm" href="{{ u('support/contact.html') }}">{{ t('nav_contact') }}</a></section>
+  </div>
+</div>
+{% endblock %}

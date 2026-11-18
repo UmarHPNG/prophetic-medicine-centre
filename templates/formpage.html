@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% from "macros.html" import ico, page_head with context %}
+{% block main %}
+{% call page_head(f.title|tr, f.desc|tr if f.desc else None, crumbs) %}{% endcall %}
+<section style="padding-top:40px">
+  <div class="wrap form-layout">
+    <form class="wiz-panel stack" data-demo-form data-kind="{{ f.kind }}" data-ok="{{ f.ok|tr }}" novalidate>
+      <div class="form-grid">
+      {% for fl in f.fields %}
+        {% if fl.type == 'note' %}<p class="full small muted">{{ fl.label|tr }}</p>
+        {% else %}
+        <label class="field{% if fl.full %} full{% endif %}"><span>{{ fl.label|tr }}{% if not fl.required %} <span class="hint">{{ '(optional)' if lang == 'en' else '(اختياري)' }}</span>{% endif %}</span>
+          {% if fl.type == 'select' %}<select name="{{ fl.name }}"{% if fl.required %} required{% endif %}>{% for o in fl.options %}<option>{{ o|tr }}</option>{% endfor %}</select>
+          {% elif fl.type == 'product' %}<select name="{{ fl.name }}" required><option value="">{{ 'Choose a product' if lang == 'en' else 'اختر منتجًا' }}</option>{% for p in PRODUCTS %}<option value="{{ p.slug }}">{{ p.name|tr }}</option>{% endfor %}</select>
+          {% elif fl.type == 'event' %}<select name="{{ fl.name }}" required>{% for ev in EVENTS %}<option>{{ ev.title|tr }}</option>{% endfor %}{% for c in COURSES %}<option>{{ c.title|tr }}</option>{% endfor %}</select>
+          {% elif fl.type == 'textarea' %}<textarea name="{{ fl.name }}"{% if fl.required %} required{% endif %}></textarea>
+          {% else %}<input name="{{ fl.name }}" type="{{ fl.type }}"{% if fl.dir %} dir="{{ fl.dir }}"{% endif %}{% if fl.required %} required{% endif %}{% if fl.type == 'number' %} min="1" max="20" value="1"{% endif %}{% if fl.type == 'email' %} autocomplete="email"{% elif fl.name == 'name' %} autocomplete="name"{% elif fl.type == 'tel' %} autocomplete="tel"{% endif %}>{% endif %}
+          {% if fl.hint %}<span class="hint">{{ fl.hint|tr }}</span>{% endif %}<span class="err" aria-live="polite"></span>
+        </label>
+        {% endif %}
+      {% endfor %}
+      </div>
+      <div><button class="btn btn-primary" type="submit">{{ f.submit|tr }}</button></div>
+      <p class="small" data-form-msg role="status"></p>
+    </form>
+    <div class="stack">
+      {% for h, b in f.aside %}<div class="aside-card"><h3>{{ h|tr }}</h3><p>{{ b|tr }}</p></div>{% endfor %}
+      {% if f.links %}<div class="aside-card"><div class="links-list">{% for l, href in f.links %}<a href="{{ href if href.startswith('http') else u(href) }}">{{ l|tr }}{{ ico('next', 16, 'flip') }}</a>{% endfor %}</div></div>{% endif %}
+    </div>
+  </div>
+</section>
+{% endblock %}

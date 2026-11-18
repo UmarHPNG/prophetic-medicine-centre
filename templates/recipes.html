@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% from "macros.html" import ico, page_head, photo with context %}
+{% block main %}
+{% call page_head(title|tr, desc|tr, crumbs) %}{% endcall %}
+<section style="padding-top:40px"><div class="wrap">
+  <div class="articles recipes-grid">{% for r in RECIPES %}<a class="article" href="{{ u('foods/recipes/' ~ r.slug ~ '.html') }}"><span class="card-photo">{{ photo(r.photo) }}</span><span class="kind">{{ r.prep + r.cook }} {{ 'min' if lang == 'en' else 'دقيقة' }} · {{ 'Serves' if lang == 'en' else 'يكفي' }} {{ r.serves }}</span><h3>{{ r.name|tr }}</h3><p>{{ r.dek|tr }}</p></a>{% endfor %}</div>
+  <p class="small muted" style="margin-top:32px">{{ 'Recipes are everyday food, not treatments. Check allergies and, if you have diabetes, count the carbohydrate.' if lang == 'en' else 'الوصفات طعامٌ يومي لا علاج. تحقق من الحساسية، واحسب الكربوهيدرات إن كنت مصابًا بالسكري.' }}</p>
+</div></section>
+{% endblock %}

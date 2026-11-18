@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% from "macros.html" import ico, page_head with context %}
+{% block main %}
+{% call page_head(title|tr, desc|tr, crumbs) %}{% endcall %}
+<section style="padding-top:40px"><div class="wrap">
+  <div class="help-grid">{% for k, h, d, href in HELP_TOPICS %}<a class="card" href="{{ u(href) }}"><h3>{{ h|tr }}</h3><p>{{ d|tr }}</p></a>{% endfor %}</div>
+  <div class="grid-2" style="margin-top:56px; gap:40px">
+    <div><h2 style="font-size:24px">{{ 'Opening hours' if lang == 'en' else 'ساعات العمل' }}</h2>
+      <p>{{ 'Sunday to Thursday, 9:00 to 17:00 Saudi time, in English and Arabic.' if lang == 'en' else 'من الأحد إلى الخميس، 9:00 إلى 17:00 بتوقيت السعودية، بالعربية والإنجليزية.' }}</p>
+      <p class="small muted">{{ 'During Ramadan and Hajj season our hours change; we post them here.' if lang == 'en' else 'تتغير الساعات في رمضان وموسم الحج، وننشرها هنا.' }}</p></div>
+    <div><h2 style="font-size:24px">{{ 'How quickly we reply' if lang == 'en' else 'سرعة الرد' }}</h2>
+      <ul class="plain-list"><li>{{ 'Messages: within one working day' if lang == 'en' else 'الرسائل: خلال يوم عمل' }}</li><li>{{ 'Product safety reports: same day' if lang == 'en' else 'بلاغات سلامة المنتجات: في اليوم نفسه' }}</li><li>{{ 'Complaints: acknowledged within two working days' if lang == 'en' else 'الشكاوى: تأكيد الاستلام خلال يومي عمل' }}</li></ul></div>
+  </div>
+  <div class="alert info" style="margin-top:40px">{{ ico('info', 20) }}<p>{{ 'Customer service can see orders and deliveries but not your health records. Clinical questions go to your clinician through the patient portal.' if lang == 'en' else 'يطّلع فريق خدمة العملاء على الطلبات والتوصيل لا على سجلك الصحي، وتُوجَّه الأسئلة السريرية إلى طبيبك عبر بوابة المريض.' }}</p></div>
+</div></section>
+{% endblock %}

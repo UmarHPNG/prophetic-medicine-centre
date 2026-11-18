@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% from "macros.html" import ico, breadcrumbs with context %}
+{% block main %}
+<div class="wrap" style="padding-top:28px">
+  {{ breadcrumbs(crumbs, title|tr) }}
+  <h1 style="font-size:clamp(34px,4vw,52px); margin-top:16px">{{ title|tr }}</h1>
+</div>
+<div class="wrap wizard" data-checkout>
+  <div>
+    <ol class="stepper" data-stepper>{% for k in ['contact_details','delivery','payment','order_placed'] %}<li data-step-label="{{ loop.index0 }}">{{ t(k) }}</li>{% endfor %}</ol>
+    <form class="wiz-panel" novalidate data-wiz-form>
+      <fieldset data-step="0" style="border:0; padding:0; margin:0">
+        <legend><h2>{{ t('contact_details') }}</h2></legend>
+        <div class="row" style="margin:8px 0 20px"><span class="badge">{{ t('guest') }}</span><a class="link small" href="{{ u('account/index.html') }}">{{ t('signin_checkout') }}</a></div>
+        <div class="form-grid">
+          <label class="field">{{ t('full_name') }}<input name="name" required autocomplete="name"><span class="err" data-err="name"></span></label>
+          <label class="field">{{ t('email') }}<input name="email" type="email" required dir="ltr" autocomplete="email"><span class="err" data-err="email"></span></label>
+          <label class="field">{{ t('phone') }}<input name="phone" type="tel" required dir="ltr" autocomplete="tel"><span class="err" data-err="phone"></span></label>
+        </div>
+        <label class="check" style="margin-top:12px"><input type="checkbox" name="mkt"> {{ t('marketing_optin') }}</label>
+      </fieldset>
+      <fieldset data-step="1" hidden style="border:0; padding:0; margin:0">
+        <legend><h2>{{ t('delivery') }}</h2></legend>
+        <div class="form-grid">
+          <label class="field">{{ t('ship_to') }}<select name="region" data-region>{% for r in REGIONS %}<option value="{{ r.code }}" data-ship="{{ r.ship }}">{{ r.name|tr }}</option>{% endfor %}</select></label>
+          <label class="field">{{ t('city') }}<input name="city" required autocomplete="address-level2"><span class="err" data-err="city"></span></label>
+          <label class="field full">{{ t('address') }}<input name="address" required autocomplete="street-address"><span class="err" data-err="address"></span></label>
+        </div>
+        <div class="alert danger" data-ship-warn hidden style="margin-top:16px" role="alert">{{ ico('alert', 20) }}<p data-ship-warn-text></p></div>
+      </fieldset>
+      <fieldset data-step="2" hidden style="border:0; padding:0; margin:0">
+        <legend><h2>{{ t('payment') }}</h2></legend>
+        <p class="muted lock" style="margin:4px 0 20px">{{ ico('lock', 16) }} {{ 'Payments are processed securely by our payment provider. We never see or store your card number.' if lang == 'en' else 'تُعالَج المدفوعات بأمان عبر مزوّد الدفع، ولا نطّلع على رقم بطاقتك ولا نحفظه.' }}</p>
+        <div class="opts" role="radiogroup" aria-label="{{ t('payment') }}">
+          <label class="opt"><input type="radio" name="paymethod" value="card" checked><span><b>{{ 'Card' if lang == 'en' else 'البطاقة' }}</b><small>mada, Visa, Mastercard</small></span></label>
+          <label class="opt"><input type="radio" name="paymethod" value="applepay"><span><b>Apple Pay</b><small>{{ 'On supported devices' if lang == 'en' else 'على الأجهزة المدعومة' }}</small></span></label>
+          <label class="opt" data-cod><input type="radio" name="paymethod" value="cod"><span><b>{{ 'Cash on delivery' if lang == 'en' else 'الدفع عند الاستلام' }}</b><small>{{ 'Saudi Arabia only' if lang == 'en' else 'داخل المملكة فقط' }}</small></span></label>
+        </div>
+        <div class="alert danger" data-pay-fail hidden role="alert" style="margin-top:16px">{{ ico('alert', 20) }}<p>{{ t('pay_declined') }}</p></div>
+        <div class="row" style="margin-top:20px"><button class="btn btn-primary" type="button" data-pay="ok">{{ 'Pay now' if lang == 'en' else 'ادفع الآن' }}</button></div>
+      </fieldset>
+      <div data-step="3" hidden>
+        <div class="alert ok" style="margin-bottom:20px">{{ ico('check', 22) }}<p><b>{{ t('order_placed') }}.</b> {{ 'Thank you. Your confirmation and invoice are on their way to your email.' if lang == 'en' else 'شكرًا لك. يصلك التأكيد والفاتورة على بريدك الإلكتروني.' }}</p></div>
+        <dl class="kv" data-confirm-kv></dl>
+        <div class="row" style="margin-top:24px"><a class="btn btn-primary" href="{{ u('account/index.html') }}#orders">{{ 'View your orders' if lang == 'en' else 'عرض طلباتك' }}</a><a class="btn btn-ghost" href="{{ u('shop/index.html') }}">{{ t('browse_shop') }}</a></div>
+      </div>
+      <div class="wiz-actions" data-wiz-actions><button class="btn btn-ghost" type="button" data-prev>{{ t('back') }}</button><button class="btn btn-primary" type="button" data-next>{{ t('continue') }}</button></div>
+    </form>
+  </div>
+  <aside class="summary">
+    <h3>{{ 'Order summary' if lang == 'en' else 'ملخص الطلب' }}</h3>
+    <div data-mini-lines class="small"></div>
+    <dl class="kv" data-totals></dl>
+    <p class="small muted" style="margin:12px 0 0">{{ t('currency_note') }}</p>
+  </aside>
+</div>
+<script id="catalog" type="application/json">{% set cat = {} %}{% for p in PRODUCTS %}{% set _ = cat.update({p.slug: {"name": p.name|tr, "price": p.price, "size": p.size|size, "ship": p.ship, "stock": p.stock, "icon": p.icon, "img": (asset('img/p-' ~ p.slug ~ '.jpg') if ('p-' ~ p.slug) in PHOTO_DIM else ''), "url": u('shop/' ~ p.slug ~ '.html')}}) %}{% endfor %}{% set regs = {} %}{% for r in REGIONS %}{% set _ = regs.update({r.code: {"name": r.name|tr, "ship": r.ship}}) %}{% endfor %}{{ {"products": cat, "regions": regs, "vat": VAT, "lbl": {"subtotal": t('subtotal'), "shipping": t('shipping'), "vat": t('vat'), "total": t('total'), "discount": ('Discount' if lang == 'en' else 'الخصم'), "qty": t('qty'), "ref": t('order_ref'), "invoice": t('invoice'), "free": ('Free' if lang == 'en' else 'مجاني'), "emptyCart": t('empty_cart')}}|tojson }}</script>
+{% include "cart_icons.html" %}
+{% endblock %}

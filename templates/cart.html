@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% from "macros.html" import ico, breadcrumbs with context %}
+{% block main %}
+<div class="wrap" style="padding-top:28px">
+  {{ breadcrumbs(crumbs, title|tr) }}
+  <h1 style="font-size:clamp(34px,4vw,52px); margin-top:16px">{{ t('your_cart') }}</h1>
+</div>
+<div class="wrap wizard" data-cart-page>
+  <div>
+    <div data-cart-lines></div>
+    <div class="alert info" data-cart-empty hidden style="margin-top:12px">{{ ico('bag', 20) }}<p>{{ t('empty_cart') }} <a class="link" href="{{ u('shop/index.html') }}">{{ t('browse_shop') }}</a></p></div>
+    <div class="alert danger" data-ship-warn hidden style="margin-top:20px" role="alert">{{ ico('alert', 20) }}<p data-ship-warn-text></p></div>
+  </div>
+  <aside class="summary">
+    <h3>{{ 'Order summary' if lang == 'en' else 'ملخص الطلب' }}</h3>
+    <label class="field" style="margin-bottom:12px">{{ t('ship_to') }}<select data-region>{% for r in REGIONS %}<option value="{{ r.code }}" data-ship="{{ r.ship }}">{{ r.name|tr }}</option>{% endfor %}</select></label>
+    <form class="row" data-discount style="flex-wrap:nowrap; margin-bottom:12px"><label class="sr" for="dc">{{ t('discount') }}</label><input id="dc" dir="ltr" placeholder="{{ t('discount') }}" style="flex:1; min-height:44px; border:1px solid var(--sage-mid); border-radius:8px; padding-inline:12px; font:inherit; min-width:0"><button class="btn btn-ghost btn-sm" type="submit">{{ t('apply') }}</button></form>
+    <p class="small" data-discount-msg role="status" style="margin:0 0 8px"></p>
+    <dl class="kv" data-totals></dl>
+    <a class="btn btn-primary" style="width:100%; margin-top:16px" href="{{ u('shop/checkout.html') }}" data-checkout-btn>{{ t('checkout') }}</a>
+    <p class="small muted" style="margin:12px 0 0">{{ t('currency_note') }}</p>
+  </aside>
+</div>
+<script id="catalog" type="application/json">{% set cat = {} %}{% for p in PRODUCTS %}{% set _ = cat.update({p.slug: {"name": p.name|tr, "price": p.price, "size": p.size|size, "ship": p.ship, "stock": p.stock, "icon": p.icon, "img": (asset('img/p-' ~ p.slug ~ '.jpg') if ('p-' ~ p.slug) in PHOTO_DIM else ''), "url": u('shop/' ~ p.slug ~ '.html')}}) %}{% endfor %}{% set regs = {} %}{% for r in REGIONS %}{% set _ = regs.update({r.code: {"name": r.name|tr, "ship": r.ship}}) %}{% endfor %}{{ {"products": cat, "regions": regs, "vat": VAT, "lbl": {"subtotal": t('subtotal'), "shipping": t('shipping'), "vat": t('vat'), "total": t('total'), "discount": ('Discount' if lang == 'en' else 'الخصم'), "qty": t('qty'), "codeOk": ('Code applied: 10% off products.' if lang == 'en' else 'طُبّق الرمز: خصم 10% على المنتجات.'), "codeBad": ('That code isn’t valid or has expired.' if lang == 'en' else 'الرمز غير صالح أو منتهي الصلاحية.'), "free": ('Free' if lang == 'en' else 'مجاني')}}|tojson }}</script>
+{% include "cart_icons.html" %}
+{% endblock %}

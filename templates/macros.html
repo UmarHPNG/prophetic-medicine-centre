@@ -1,0 +1,203 @@
+{# ---------- line illustrations (botanical / object), 96x96 ---------- #}
+{% macro art(key, size=96) -%}
+<svg width="{{ size }}" height="{{ size }}" viewBox="0 0 96 96" fill="none" stroke="#2F3620" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+{%- if key == 'seed' -%}
+<g fill="#262B1B" stroke="none"><path d="M40 40c4-6 10-6 12-2s-2 9-8 10-7-3-4-8z"/><path d="M56 52c5-3 10 0 9 4s-6 6-10 5-3-6 1-9z"/><path d="M30 56c3-5 9-5 10-1s-3 8-7 8-6-3-3-7z"/><path d="M48 64c4-2 8 1 7 4s-5 5-8 4-2-6 1-8z"/><path d="M60 34c4-3 8-1 8 3s-4 6-7 5-4-5-1-8z"/><path d="M36 30c3-3 7-2 7 1s-3 5-6 5-4-3-1-6z"/></g>
+{%- elif key == 'honey' -%}
+<path d="M36 28l10 6v12l-10 6-10-6V34z"/><path d="M56 28l10 6v12l-10 6-10-6V34z"/><path d="M46 46l10 6v12l-10 6-10-6V52z"/><path d="M66 50s6 8 6 13a6 6 0 0 1-12 0c0-5 6-13 6-13z" fill="#A8832F" stroke="none"/>
+{%- elif key == 'dates' -%}
+<ellipse cx="40" cy="52" rx="11" ry="18" transform="rotate(-18 40 52)" fill="#2F3620"/><ellipse cx="58" cy="50" rx="11" ry="18" transform="rotate(14 58 50)"/><path d="M54 33c2-3 5-4 8-3"/><path d="M55 40c1 8 1 18 3 26" stroke-opacity=".5"/>
+{%- elif key == 'olive' -%}
+<path d="M22 74C38 60 54 44 74 22"/><ellipse cx="38" cy="54" rx="5" ry="13" transform="rotate(-60 38 54)"/><ellipse cx="44" cy="62" rx="5" ry="13" transform="rotate(30 44 62)"/><ellipse cx="54" cy="38" rx="4.5" ry="12" transform="rotate(-60 54 38)"/><ellipse cx="62" cy="44" rx="4.5" ry="12" transform="rotate(30 62 44)"/><ellipse cx="66" cy="62" rx="6" ry="7.5" fill="#4E5A2E" stroke="none"/><path d="M60 52l4 4"/>
+{%- elif key == 'fig' -%}
+<path d="M48 26c-4 0-6 6-10 12-6 8-12 14-12 24a22 22 0 0 0 44 0c0-10-6-16-12-24-4-6-6-12-10-12z"/><path d="M48 26v-6M48 22c4-4 10-4 12-2"/><path d="M48 46v24M40 58c4 2 12 2 16 0" stroke-opacity=".55"/>
+{%- elif key == 'barley' -%}
+<path d="M48 82V24"/><ellipse cx="42" cy="34" rx="4" ry="8" transform="rotate(-25 42 34)"/><ellipse cx="54" cy="40" rx="4" ry="8" transform="rotate(25 54 40)"/><ellipse cx="42" cy="48" rx="4" ry="8" transform="rotate(-25 42 48)"/><ellipse cx="54" cy="54" rx="4" ry="8" transform="rotate(25 54 54)"/><ellipse cx="42" cy="62" rx="4" ry="8" transform="rotate(-25 42 62)"/><path d="M40 27l-6-14M56 33l6-14M48 22v-10" stroke-opacity=".6"/>
+{%- elif key == 'milk' -%}
+<path d="M36 18h24v10l6 10v40a4 4 0 0 1-4 4H34a4 4 0 0 1-4-4V38l6-10z"/><path d="M30 50h36v28a4 4 0 0 1-4 4H34a4 4 0 0 1-4-4z" fill="#FBFAF5"/><path d="M36 28h24"/>
+{%- elif key == 'water' -%}
+<path d="M48 18s-20 24-20 38a20 20 0 0 0 40 0c0-14-20-38-20-38z"/><path d="M38 58a10 10 0 0 0 10 10" stroke-opacity=".5"/>
+{%- elif key == 'vinegar' -%}
+<path d="M42 16h12v12l8 10v38a4 4 0 0 1-4 4H38a4 4 0 0 1-4-4V38l8-10z"/><path d="M34 52h28v24a4 4 0 0 1-4 4H38a4 4 0 0 1-4-4z" fill="#C9A44F" fill-opacity=".35"/>
+{%- elif key == 'grapes' -%}
+<path d="M48 20v8M48 24c6-6 14-4 16 0"/>{% for x,y in [(40,36),(56,36),(48,44),(36,48),(60,48),(44,56),(52,56),(48,68),(40,64)] %}<circle cx="{{x}}" cy="{{y}}" r="7"/>{% endfor %}
+{%- elif key == 'pomegranate' -%}
+<circle cx="48" cy="54" r="24"/><path d="M40 30l2-10 6 6 6-6 2 10"/><g fill="#8A2A1D" stroke="none" fill-opacity=".7">{% for x,y in [(40,50),(48,48),(56,52),(44,58),(52,60),(48,66)] %}<circle cx="{{x}}" cy="{{y}}" r="3"/>{% endfor %}</g>
+{%- elif key == 'melon' -%}
+<path d="M18 48a30 30 0 0 0 60 0z"/><path d="M24 48a24 24 0 0 0 48 0" stroke-opacity=".5"/><g fill="#262B1B" stroke="none">{% for x,y in [(38,56),(48,60),(58,56)] %}<ellipse cx="{{x}}" cy="{{y}}" rx="2" ry="3"/>{% endfor %}</g>
+{%- elif key == 'gourd' -%}
+<path d="M48 20c-6 0-8 8-8 16 0 6-12 12-12 26a20 20 0 0 0 40 0c0-14-12-20-12-26 0-8-2-16-8-16z"/><path d="M48 20v-6"/>
+{%- elif key == 'cupping' -%}
+<path d="M30 40h20v8a10 10 0 0 1-20 0z"/><path d="M54 36h16v7a8 8 0 0 1-16 0z"/><path d="M18 66c16-8 44-8 60 0" stroke-opacity=".6"/><path d="M34 40V32h12v8M58 36v-6h8v6"/>
+{%- elif key == 'ruqyah' -%}
+<path d="M48 30c-6-4-16-6-26-6v40c10 0 20 2 26 6 6-4 16-6 26-6V24c-10 0-20 2-26 6z"/><path d="M48 30v40"/><path d="M28 36h12M28 44h12M56 36h12M56 44h12" stroke-opacity=".5"/>
+{%- elif key == 'flame' -%}
+<path d="M48 18c4 10 16 16 16 32a16 16 0 0 1-32 0c0-8 4-12 8-16 0 6 2 10 6 10 0-10-2-18 2-26z"/>
+{%- elif key == 'senna' -%}
+<path d="M48 80V20"/>{% for y in [28,40,52,64] %}<ellipse cx="38" cy="{{y}}" rx="9" ry="4" transform="rotate(-20 38 {{y}})"/><ellipse cx="58" cy="{{y+4}}" rx="9" ry="4" transform="rotate(20 58 {{y+4}})"/>{% endfor %}
+{%- elif key == 'root' -%}
+<path d="M40 20h16l-2 18c6 6 4 18 0 26-2 6 0 12 2 16M46 38c-8 4-12 14-8 24M52 52c6 4 10 10 10 18"/>
+{%- elif key == 'oil' -%}
+<path d="M42 14h12v10l6 6v46a4 4 0 0 1-4 4H40a4 4 0 0 1-4-4V30l6-6z"/><path d="M36 46h24v30a4 4 0 0 1-4 4H40a4 4 0 0 1-4-4z" fill="#C9A44F" fill-opacity=".45"/>
+{%- elif key == 'capsule' -%}
+<rect x="22" y="38" width="52" height="20" rx="10" transform="rotate(-30 48 48)"/><path d="M48 33v30" transform="rotate(-30 48 48)"/>
+{%- elif key == 'soap' -%}
+<rect x="22" y="36" width="52" height="30" rx="8"/><path d="M30 44h20" stroke-opacity=".5"/><circle cx="66" cy="28" r="4"/><circle cx="58" cy="22" r="2.5"/>
+{%- elif key == 'book' -%}
+<path d="M48 30c-6-4-16-6-26-6v40c10 0 20 2 26 6 6-4 16-6 26-6V24c-10 0-20 2-26 6z"/><path d="M48 30v40"/>
+{%- elif key == 'gift' -%}
+<rect x="22" y="40" width="52" height="34" rx="3"/><path d="M18 32h60v8H18zM48 32v42"/><path d="M48 32c-6-10-16-10-16-4s10 4 16 4c6 0 16 2 16-4s-10-6-16 4"/>
+{%- else -%}
+<circle cx="48" cy="48" r="20"/>
+{%- endif -%}
+</svg>
+{%- endmacro %}
+
+{# ---------- photography ---------- #}
+{% macro photo(key, cls="", eager=false, sizes="(max-width: 900px) 100vw, 50vw") -%}
+{% if key in PHOTO_DIM %}{% set d = PHOTO_DIM[key] %}<img class="ph {{ cls }}" src="{{ asset('img/' ~ key ~ '.jpg') }}" alt="{{ ALT[key]|tr if key in ALT else '' }}" width="{{ d[0] }}" height="{{ d[1] }}" {% if eager %}fetchpriority="high"{% else %}loading="lazy"{% endif %} decoding="async">{% endif %}
+{%- endmacro %}
+
+{# ---------- UI icons 24px stroke ---------- #}
+{% macro ico(name, size=20, cls="") -%}
+<svg class="{{ cls }}" width="{{ size }}" height="{{ size }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+{%- if name == 'search' %}<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>
+{%- elif name == 'user' %}<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/>
+{%- elif name == 'bag' %}<path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>
+{%- elif name == 'menu' %}<path d="M4 7h16M4 12h16M4 17h16"/>
+{%- elif name == 'close' %}<path d="M6 6l12 12M18 6L6 18"/>
+{%- elif name == 'down' %}<path d="M6 9l6 6 6-6"/>
+{%- elif name == 'next' %}<path d="M9 6l6 6-6 6"/>
+{%- elif name == 'check' %}<path d="M5 12l4 4 10-10"/>
+{%- elif name == 'alert' %}<path d="M12 3l9 16H3z"/><path d="M12 10v4M12 17v.5"/>
+{%- elif name == 'info' %}<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.5"/>
+{%- elif name == 'shield' %}<path d="M12 3l7 3v6c0 4-3 7-7 9-4-2-7-5-7-9V6z"/><path d="M9 12l2 2 4-4"/>
+{%- elif name == 'external' %}<path d="M7 17L17 7M9 7h8v8"/>
+{%- elif name == 'stetho' %}<path d="M5 3v6a5 5 0 0 0 10 0V3"/><path d="M10 14v2a5 5 0 0 0 9 0v-2"/><circle cx="19" cy="11.5" r="2"/>
+{%- elif name == 'bowl' %}<path d="M3 12h18a9 9 0 0 1-18 0z"/><path d="M12 12c0-4 2-7 6-8-1 4-3 7-6 8z"/>
+{%- elif name == 'mortar' %}<path d="M4 11h16l-2 7a3 3 0 0 1-3 2H9a3 3 0 0 1-3-2z"/><path d="M13 11l6-8"/>
+{%- elif name == 'flask' %}<path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"/><path d="M7.5 15h9"/>
+{%- elif name == 'book' %}<path d="M12 6c-2-1.5-5-2-8-2v14c3 0 6 .5 8 2 2-1.5 5-2 8-2V4c-3 0-6 .5-8 2z"/><path d="M12 6v14"/>
+{%- elif name == 'pulse' %}<path d="M3 12h4l2-5 4 10 2-5h6"/>
+{%- elif name == 'gut' %}<path d="M8 4c-3 2-4 6-2 9s6 2 8 5-1 4-4 4"/><path d="M14 4c3 1 5 4 3 7"/>
+{%- elif name == 'moon' %}<path d="M20 14A8 8 0 1 1 10 4a6 6 0 0 0 10 10z"/>
+{%- elif name == 'repeat' %}<path d="M4 12a8 8 0 0 1 14-5l2 2M20 12a8 8 0 0 1-14 5l-2-2"/><path d="M20 4v5h-5M4 20v-5h5"/>
+{%- elif name == 'cupping' %}<path d="M6 8h8v4a4 4 0 0 1-8 0z"/><path d="M14 10h5v3a2.5 2.5 0 0 1-5 0z"/><path d="M3 19c6-3 12-3 18 0"/>
+{%- elif name == 'video' %}<rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/>
+{%- elif name == 'mic' %}<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>
+{%- elif name == 'phone' %}<path d="M5 4h4l2 5-3 2a11 11 0 0 0 5 5l2-3 5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 6a2 2 0 0 1 2-2z"/>
+{%- elif name == 'file' %}<path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4"/>
+{%- elif name == 'lock' %}<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>
+{%- elif name == 'calendar' %}<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>
+{%- elif name == 'pin' %}<path d="M12 21s7-6 7-12a7 7 0 0 0-14 0c0 6 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/>
+{%- elif name == 'clock' %}<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>
+{%- elif name == 'globe' %}<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>
+{%- elif name == 'message' %}<path d="M4 5h16v11H8l-4 4z"/>
+{%- elif name == 'bookmark' %}<path d="M6 3h12v18l-6-4-6 4z"/>
+{%- elif name == 'truck' %}<path d="M3 6h11v10H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/>
+{%- elif name == 'play' %}<path d="M8 5l11 7-11 7z"/>
+{%- elif name == 'share' %}<circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 11l7.6-4.5M8.2 13l7.6 4.5"/>
+{%- elif name == 'wifi' %}<path d="M2 9a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.5" r="1"/>
+{%- else %}<circle cx="12" cy="12" r="8"/>
+{%- endif %}
+</svg>
+{%- endmacro %}
+
+{# ---------- evidence layer markers (shape + colour, never colour alone) ---------- #}
+{% macro mk(kind, size=12, cls="mk") -%}
+<svg class="{{ cls }}" width="{{ size }}" height="{{ size }}" viewBox="0 0 12 12" aria-hidden="true" focusable="false">
+{%- if kind == 'scripture' %}<path d="M6 0L12 6L6 12L0 6Z" fill="#A8832F"/>
+{%- elif kind == 'history' %}<circle cx="6" cy="6" r="4.5" fill="none" stroke="#6E7B55" stroke-width="2"/>
+{%- elif kind == 'science' %}<circle cx="6" cy="6" r="5" fill="#4E5A2E"/>
+{%- else %}<rect x="1" y="1" width="10" height="10" fill="none" stroke="#262B1B" stroke-width="2"/>{% endif -%}
+</svg>
+{%- endmacro %}
+
+{% macro grade(g, label=true) -%}
+<span class="grade" role="img" aria-label="{{ t('certainty') }}: {{ GRADE[g]|tr }}">{% for i in range(4) %}<i class="{{ 'f' if i < g else '' }}"></i>{% endfor %}</span>{% if label %} <span class="small muted">{{ GRADE[g]|tr }}</span>{% endif %}
+{%- endmacro %}
+
+{% macro status(st) -%}
+{% if st == 'verified' %}<span class="badge ok">{{ ico('check', 14) }}{{ t('verified') }}</span>{% endif %}
+{%- endmacro %}
+
+{# ---------- ledger: the four layers for a topic ---------- #}
+{% macro ledger(tp) -%}
+<dl class="ledger">
+  <div>{{ mk('scripture') }}<dt>{{ t('l_scripture') }}</dt><dd>{% for s in tp.sources %}{{ s.cite|tr }}{% if not loop.last %}; {% endif %}{% endfor %}</dd></div>
+  <div>{{ mk('history') }}<dt>{{ t('l_history') }}</dt><dd>{{ tp.history|tr }}</dd></div>
+  <div>{{ mk('science') }}<dt>{{ t('l_science') }}</dt><dd>{{ GRADE[tp.overall]|tr }}{% if tp.evidence %}: {{ tp.evidence[0].n|tr }}{% endif %}</dd></div>
+  <div>{{ mk('reg') }}<dt>{{ t('l_reg') }}</dt><dd>{{ tp.regulatory|tr }}</dd></div>
+</dl>
+{%- endmacro %}
+
+{% macro topic_card(tp) -%}
+<a class="topic-card" href="{{ u('topics/' ~ tp.slug ~ '.html') }}">
+  <span class="art">{% if ('topic-' ~ tp.slug) in PHOTO_DIM %}{{ photo('topic-' ~ tp.slug) }}{% else %}{{ art(tp.icon, 52) }}{% endif %}</span>
+  <span>
+    <h3>{{ tp.name|tr }}</h3>
+    {% if lang == 'en' %}<span class="ar-name" lang="ar">{{ tp.name.ar }}</span>{% else %}<span class="small muted" lang="en" style="font-family: var(--latin)">{{ tp.name.en }}</span>{% endif %}
+    <span class="markers">{{ mk('science', 10) }} {{ t('l_science') }}: {{ GRADE[tp.overall]|tr }}</span>
+  </span>
+</a>
+{%- endmacro %}
+
+{% macro product_card(p) -%}
+<article class="product" data-cat="{{ p.cat }}">
+  <a class="art" href="{{ u('shop/' ~ p.slug ~ '.html') }}" aria-label="{{ p.name|tr }}">{% if ('p-' ~ p.slug) in PHOTO_DIM %}{{ photo('p-' ~ p.slug) }}{% else %}{{ art(p.icon, 110) }}{% endif %}</a>
+  <h3><a href="{{ u('shop/' ~ p.slug ~ '.html') }}">{{ p.name|tr }}</a></h3>
+  <p class="meta">{{ p.size|size }}. {{ p.cls|tr }}</p>
+  {% if p.status == 'available' %}
+  <p class="trust">{{ ico('check', 16) }}{% if p.coa %}{{ t('lab_cert') }}{% else %}{{ t('in_stock') }}{% endif %}</p>
+  <div class="buy"><span class="price">{{ p.price|money }}</span>
+    <button class="btn btn-ghost btn-sm" type="button" data-add="{{ p.slug }}" {% if p.stock == 0 %}disabled{% endif %}>{{ t('add_cart') }}</button></div>
+  {% else %}
+  <p class="trust" style="color: var(--gold-ink)">{{ ico('info', 16) }}{% if p.status == 'pending' %}{{ t('pending_approval') }}{% else %}{{ t('not_for_sale') }}{% endif %}</p>
+  {% endif %}
+</article>
+{%- endmacro %}
+
+{% macro sec_head(title, sub=None, link=None, link_label=None, id=None) -%}
+<div class="sec-head">
+  <div><h2{% if id %} id="{{ id }}"{% endif %}>{{ title }}</h2>{% if sub %}<p>{{ sub }}</p>{% endif %}</div>
+  {% if link %}<a class="link" href="{{ link }}">{{ link_label }}</a>{% endif %}
+</div>
+{%- endmacro %}
+
+{% macro page_head(title, lede=None, crumbs=None, ph=None) -%}
+{% set hp = ph if ph else (head_photo if head_photo is defined and head_photo else SECTION_PHOTO.get(section, 'olive-branch')) %}
+<div class="hub-head">
+  <div class="wrap{% if hp != 'none' %} has-photo{% endif %}">
+    <div>
+      {{ breadcrumbs(crumbs, title) }}
+      <h1>{{ title }}</h1>
+      {% if lede %}<p class="lede" style="color: var(--muted)">{{ lede }}</p>{% endif %}
+      {{ caller() if caller else '' }}
+    </div>
+    {% if hp != 'none' %}<div class="hub-photo">{{ photo(hp, eager=true) }}</div>{% endif %}
+  </div>
+</div>
+{%- endmacro %}
+
+{% macro breadcrumbs(crumbs, title) -%}
+{% if crumbs %}
+<nav class="crumbs" aria-label="{{ t('breadcrumb') }}"><ol>
+  {% for label, href in crumbs %}<li><a href="{{ u(href) }}">{{ label|tr }}</a></li>{% endfor %}
+  <li aria-current="page">{{ title }}</li>
+</ol></nav>
+{% endif %}
+{%- endmacro %}
+
+{% macro logo(fill="#4E5A2E", fg="#F5F4EC", accent="#C9A44F", size=42) -%}
+<svg width="{{ size }}" height="{{ size }}" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><circle cx="20" cy="20" r="20" fill="{{ fill }}"/><path d="M11 30 C 16 25, 22 18, 30 10" stroke="{{ fg }}" stroke-width="1.6" fill="none" stroke-linecap="round"/><ellipse cx="16.5" cy="21.5" rx="2.2" ry="5.6" transform="rotate(-62 16.5 21.5)" fill="{{ fg }}"/><ellipse cx="19.5" cy="23.5" rx="2.2" ry="5.6" transform="rotate(28 19.5 23.5)" fill="{{ fg }}"/><ellipse cx="22" cy="15.5" rx="2" ry="5.2" transform="rotate(-62 22 15.5)" fill="{{ fg }}"/><ellipse cx="25.5" cy="17" rx="2" ry="5.2" transform="rotate(28 25.5 17)" fill="{{ fg }}"/><circle cx="28" cy="23" r="2.6" fill="{{ accent }}"/></svg>
+{%- endmacro %}
+
+{% macro prose_sections(doc) -%}
+{% for s in doc.sections %}
+<h2 id="{{ s.h.en|lower|replace(' ', '-')|replace('?', '')|replace('“', '')|replace('”', '')|replace('(', '')|replace(')', '')|replace(',', '') }}">{{ s.h|tr }}</h2>
+{% for p in s.p %}<p>{{ p|tr }}</p>{% endfor %}
+{% if s.ul %}<ul>{% for li in s.ul %}<li>{{ li|tr }}</li>{% endfor %}</ul>{% endif %}
+{% endfor %}
+{%- endmacro %}
+
+{% macro sid(h) -%}{{ h.en|lower|replace(' ', '-')|replace('?', '')|replace('“', '')|replace('”', '')|replace('(', '')|replace(')', '')|replace(',', '') }}{%- endmacro %}

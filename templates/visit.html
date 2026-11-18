@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% from "macros.html" import ico, page_head, photo with context %}
+{% block main %}
+{% call page_head(title|tr, desc|tr, crumbs) %}{% endcall %}
+<section style="padding-top:48px">
+  <div class="wrap">
+    <h2 style="font-size:28px; margin-bottom:20px">{{ 'Locations' if lang == 'en' else 'المواقع' }}</h2>
+    <div class="grid-2">
+      <a class="card" href="{{ u('visit/first-centre.html') }}">
+        <span class="card-photo">{{ photo('clinic') }}</span>
+        <div class="row between"><h3>{{ 'Our first centre' if lang == 'en' else 'مركزنا الأول' }}</h3><span class="badge warn">{{ 'Opening soon' if lang == 'en' else 'يفتتح قريبًا' }}</span></div>
+        <p>{{ 'Clinic, hijama room and shop under one roof.' if lang == 'en' else 'عيادة وغرفة حجامة ومتجر تحت سقف واحد.' }}</p>
+        <span class="meta-row"><span>{{ 'View centre page' if lang == 'en' else 'صفحة المركز' }}</span></span>
+      </a>
+      <div class="card">
+        <h3>{{ 'Get opening news' if lang == 'en' else 'تلقَّ أخبار الافتتاح' }}</h3>
+        <p>{{ 'We’ll email you once, when a centre near you opens.' if lang == 'en' else 'سنراسلك مرة واحدة عند افتتاح مركز قريب منك.' }}</p>
+        <form class="stack" data-demo-form novalidate>
+          <label class="field">{{ t('email') }}<input type="email" dir="ltr" required autocomplete="email"></label>
+          <label class="field">{{ t('city') }}<input required></label>
+          <div><button class="btn btn-primary" type="submit">{{ 'Notify me' if lang == 'en' else 'أبلغني' }}</button></div>
+          <p class="small" data-form-msg role="status"></p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

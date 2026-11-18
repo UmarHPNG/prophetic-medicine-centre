@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% from "macros.html" import ico, page_head, photo with context %}
+{% block main %}
+{% call page_head(title|tr, desc|tr, crumbs) %}{% endcall %}
+<section style="padding-top:40px">
+  <div class="wrap">
+    <div class="chips" role="group" aria-label="{{ t('filter') }}" data-filter-group="series" style="margin-bottom:32px">
+      <button class="chip" type="button" aria-pressed="true" data-filter="all">{{ t('all') }}</button>
+      {% for k, v in SERIES.items() if ARTICLES|selectattr('series','equalto',k)|list %}<button class="chip" type="button" aria-pressed="false" data-filter="{{ k }}" id="{{ k }}">{{ v|tr }}</button>{% endfor %}
+    </div>
+    <div class="articles" data-filter-list>
+      {% for a in ARTICLES|sort(attribute='date', reverse=true) %}<div data-series="{{ a.series }}"><a class="article" href="{{ u('education/' ~ a.slug ~ '.html') }}"><span class="card-photo">{{ photo(ARTICLE_PHOTO[a.slug]) }}</span><span class="kind">{{ SERIES[a.series]|tr }}</span><h3>{{ a.title|tr }}</h3><p>{{ a.dek|tr }}</p><span class="byline">{{ 'PMC editorial team. Reviewed by our medical editor.' if lang == 'en' else 'فريق التحرير في المركز. راجعه المحرر الطبي.' }} <span dir="ltr">{{ a.date }}</span></span></a></div>{% endfor %}
+    </div>
+    <p class="muted" data-filter-empty hidden>{{ 'No articles in this series yet.' if lang == 'en' else 'لا توجد مقالات في هذه السلسلة بعد.' }}</p>
+  </div>
+</section>
+{% endblock %}

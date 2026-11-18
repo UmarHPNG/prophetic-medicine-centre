@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block main %}
+<div class="wrap notfound">
+  <h1>{{ title|tr }}</h1>
+  <p class="lede" style="margin-inline:auto">{{ 'The page may have moved. Try searching, or start from the home page.' if lang == 'en' else 'ربما نُقلت الصفحة. جرّب البحث، أو ابدأ من الصفحة الرئيسية.' }}</p>
+  <div class="actions" style="justify-content:center"><a class="btn btn-primary" href="{{ u('index.html') }}">{{ t('home') }}</a><a class="btn btn-ghost" href="{{ u('library/search.html') }}">{{ t('search') }}</a></div>
+</div>
+{% endblock %}

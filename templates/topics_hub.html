@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% from "macros.html" import art, ico, mk, topic_card, page_head, sec_head with context %}
+{% block main %}
+{% call page_head(title|tr, desc|tr, crumbs) %}{% endcall %}
+<section style="padding-top:48px">
+  <div class="wrap">
+    <div class="row between" style="margin-bottom:28px">
+      <div class="chips" role="group" aria-label="{{ t('filter') }}" data-filter-group="grade">
+        <button class="chip" type="button" aria-pressed="true" data-filter="all">{{ t('all') }}</button>
+        {% for g in [3,2,1,0] %}<button class="chip" type="button" aria-pressed="false" data-filter="{{ g }}">{{ t('l_science') }}: {{ GRADE[g]|tr }}</button>{% endfor %}
+      </div>
+      <a class="link" href="{{ u('library/a-z.html') }}">{{ 'A–Z index' if lang == 'en' else 'الفهرس الأبجدي' }}</a>
+    </div>
+    <div class="grid-3" data-filter-list>
+      {% for tp in TOPICS if tp[which] %}<div data-grade="{{ tp.overall }}">{{ topic_card(tp) }}</div>{% endfor %}
+    </div>
+    <p class="muted small" data-filter-empty hidden>{{ t('no_results') }}</p>
+  </div>
+</section>
+
+{% if which == 'remedies' %}
+<section style="padding-top:0">
+  <div class="wrap">
+    {{ sec_head('Before you try a remedy' if lang == 'en' else 'قبل أن تجرّب أي علاج') }}
+    <div class="grid-3">
+      <a class="card" href="{{ u('remedies/safety.html') }}"><span class="ico">{{ ico('shield', 22) }}</span><h3>{{ 'Safety and contraindications' if lang == 'en' else 'السلامة وموانع الاستخدام' }}</h3><p>{{ 'General rules for pregnancy, children, medicines and surgery.' if lang == 'en' else 'قواعد عامة للحمل والأطفال والأدوية والجراحة.' }}</p></a>
+      <a class="card" href="{{ u('research/evidence-ratings.html') }}"><span class="ico">{{ ico('flask', 22) }}</span><h3>{{ 'Evidence ratings' if lang == 'en' else 'تقييم الأدلة' }}</h3><p>{{ 'How we grade sources and studies, separately.' if lang == 'en' else 'كيف نقيّم المصادر والدراسات، كلًّا على حدة.' }}</p></a>
+      <a class="card" href="{{ u('remedies/historical.html') }}"><span class="ico">{{ ico('book', 22) }}</span><h3>{{ 'Historical practices' if lang == 'en' else 'الممارسات التاريخية' }}</h3><p>{{ 'Practices described in classical texts that we do not offer.' if lang == 'en' else 'ممارسات وردت في الكتب التراثية ولا نقدّمها.' }}</p></a>
+    </div>
+  </div>
+</section>
+{% else %}
+<section style="padding-top:0">
+  <div class="wrap">
+    {{ sec_head('Recipes and preparation' if lang == 'en' else 'الوصفات والتحضير', 'Simple, traditional ways to prepare Sunnah foods.' if lang == 'en' else 'طرق تقليدية بسيطة لتحضير أطعمة السنة.') }}
+    <div class="grid-3">
+      {% for slug in ['talbinah','black-seed','olive-oil'] %}{% set tp = TOPIC[slug] %}
+      <a class="card" href="{{ u('topics/' ~ slug ~ '.html#preparation') }}"><span class="ico">{{ art(tp.icon, 30) }}</span><h3>{{ tp.name|tr }}</h3><p>{{ tp.preparation|tr }}</p></a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+{% endblock %}

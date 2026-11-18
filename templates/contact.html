@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% from "macros.html" import ico, page_head with context %}
+{% block main %}
+{% call page_head(title|tr, desc|tr, crumbs) %}{% endcall %}
+<section style="padding-top:40px">
+  <div class="wrap" style="display:grid; grid-template-columns:minmax(0,3fr) minmax(0,2fr); gap:56px" data-contact-wrap>
+    <form class="wiz-panel stack" data-demo-form novalidate>
+      <h2 style="font-size:26px">{{ 'Send us a message' if lang == 'en' else 'أرسل لنا رسالة' }}</h2>
+      <div class="alert danger">{{ ico('alert', 20) }}<p>{{ 'Do not use this form for medical emergencies or to send health details. Use the patient portal for clinical questions.' if lang == 'en' else 'لا تستخدم هذا النموذج للطوارئ الطبية أو لإرسال بيانات صحية، واستخدم بوابة المريض للأسئلة السريرية.' }}</p></div>
+      <div class="form-grid">
+        <label class="field">{{ t('full_name') }}<input name="name" required autocomplete="name"></label>
+        <label class="field">{{ t('email') }}<input name="email" type="email" dir="ltr" required autocomplete="email"></label>
+        <label class="field">{{ 'Topic' if lang == 'en' else 'الموضوع' }}<select name="topic">{% for x in (['Order or delivery','Returns and refunds','Complaint','Accessibility','Privacy','Press','Careers','Partnership','Something else'] if lang == 'en' else ['الطلب أو التوصيل','الإرجاع والاسترداد','شكوى','إمكانية الوصول','الخصوصية','الإعلام','الوظائف','الشراكات','أمر آخر']) %}<option>{{ x }}</option>{% endfor %}</select></label>
+        <label class="field">{{ t('order_ref') }} <span class="hint">{{ '(optional)' if lang == 'en' else '(اختياري)' }}</span><input name="order" dir="ltr"></label>
+        <label class="field full">{{ 'Message' if lang == 'en' else 'الرسالة' }}<textarea name="msg" required></textarea></label>
+      </div>
+      <div><button class="btn btn-primary" type="submit">{{ 'Send message' if lang == 'en' else 'أرسل الرسالة' }}</button></div>
+      <p class="small" data-form-msg role="status"></p>
+    </form>
+    <div class="stack">
+      <div class="aside-card"><h3>{{ 'Customer service' if lang == 'en' else 'خدمة العملاء' }}</h3><p>{{ 'We answer in English and Arabic, Sunday to Thursday. Most messages get a reply within one working day.' if lang == 'en' else 'نرد بالعربية والإنجليزية من الأحد إلى الخميس، ويصل الرد على معظم الرسائل خلال يوم عمل واحد.' }}</p></div>
+      <div class="aside-card"><h3>{{ 'Complaints' if lang == 'en' else 'الشكاوى' }}</h3><p>{{ 'We acknowledge within 2 working days.' if lang == 'en' else 'نؤكد الاستلام خلال يومي عمل.' }}</p><a class="link" href="{{ u('support/complaints.html') }}">{{ 'How complaints work' if lang == 'en' else 'كيف تُعالج الشكاوى' }}</a></div>
+      <div class="aside-card"><h3>{{ 'Press' if lang == 'en' else 'الإعلام' }}</h3><p>{{ 'Choose “Press” in the form and we’ll put you in touch with the right person.' if lang == 'en' else 'اختر «الإعلام» في النموذج وسنوصلك بالشخص المناسب.' }}</p></div>
+      <div class="aside-card"><h3>{{ 'Questions' if lang == 'en' else 'الأسئلة' }}</h3><a class="link" href="{{ u('support/faq.html') }}">{{ 'Read the FAQs' if lang == 'en' else 'اقرأ الأسئلة الشائعة' }}</a></div>
+    </div>
+  </div>
+</section>
+<style>@media (max-width:900px){.pmc [data-contact-wrap]{grid-template-columns:minmax(0,1fr) !important}}</style>
+{% endblock %}

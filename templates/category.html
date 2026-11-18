@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% from "macros.html" import ico, page_head, product_card with context %}
+{% block main %}
+{% call page_head(cat.name|tr, CATEGORY_INTRO[cat.slug]|tr, crumbs) %}{% endcall %}
+<section style="padding-top:40px"><div class="wrap">
+  <div class="chips" style="margin-bottom:28px">{% for c in CATEGORIES %}<a class="chip" href="{{ u('shop/category/' ~ c.slug ~ '.html') }}"{% if c.slug == cat.slug %} aria-current="page"{% endif %}>{{ c.name|tr }}</a>{% endfor %}</div>
+  {% set items = PRODUCTS|selectattr('cat', 'equalto', cat.slug)|list %}
+  {% if items %}<div class="products" style="grid-template-columns:repeat(4,minmax(0,1fr))" data-product-grid>{% for p in items %}<div>{{ product_card(p) }}</div>{% endfor %}</div>
+  {% else %}<div class="empty"><h2 style="font-size:22px">{{ 'Nothing here yet' if lang == 'en' else 'لا منتجات هنا بعد' }}</h2><p class="muted">{{ 'We list products in this category only after their supplier, testing and registration are checked.' if lang == 'en' else 'لا نعرض منتجات هذه الفئة إلا بعد التحقق من المورد والفحص والتسجيل.' }}</p><a class="btn btn-ghost" href="{{ u('shop/index.html') }}">{{ t('all_products') }}</a></div>{% endif %}
+  <p class="small muted" style="margin-top:40px">{{ 'Prices include VAT where it applies. Foods are sold as foods: we do not make medical claims for them.' if lang == 'en' else 'تشمل الأسعار ضريبة القيمة المضافة حيث تنطبق. تُباع الأطعمة أطعمةً دون ادعاءات طبية.' }} <a class="link" href="{{ u('research/index.html') }}#quality-assurance">{{ 'How we check products' if lang == 'en' else 'كيف نفحص المنتجات' }}</a></p>
+</div></section>
+<style>@media (max-width:1100px){.pmc [data-product-grid]{grid-template-columns:repeat(3,minmax(0,1fr)) !important}}@media (max-width:900px){.pmc [data-product-grid]{grid-template-columns:repeat(2,minmax(0,1fr)) !important}}@media (max-width:480px){.pmc [data-product-grid]{grid-template-columns:minmax(0,1fr) !important}}</style>
+{% endblock %}

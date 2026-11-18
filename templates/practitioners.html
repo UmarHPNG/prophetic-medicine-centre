@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% from "macros.html" import ico, page_head with context %}
+{% block main %}
+{% call page_head(title|tr, desc|tr, crumbs) %}{% endcall %}
+<div class="wrap layout-filter">
+  <form class="filters" data-prac-filter aria-label="{{ t('filter') }}">
+    <fieldset><legend>{{ t('country_now') }}</legend><select class="field" name="country" style="width:100%; min-height:44px; border:1px solid var(--sage-mid); border-radius:8px; padding-inline:10px; font:inherit; background:#fff"><option value="">{{ t('all') }}</option>{% for c in COUNTRIES if c.code != 'OTHER' %}<option value="{{ c.code }}">{{ c.name|tr }}</option>{% endfor %}</select></fieldset>
+    <fieldset><legend>{{ t('language') }}</legend>{% for code, name in [('en', 'English' if lang == 'en' else 'الإنجليزية'), ('ar', 'Arabic' if lang == 'en' else 'العربية'), ('ur', 'Urdu' if lang == 'en' else 'الأردية')] %}<label class="check"><input type="checkbox" name="lang" value="{{ code }}"> {{ name }}</label>{% endfor %}</fieldset>
+    <fieldset><legend>{{ t('consult_type') }}</legend>{% for c in CONSULT_CATS %}<label class="check"><input type="checkbox" name="cat" value="{{ c.slug }}"> {{ c.name|tr }}</label>{% endfor %}</fieldset>
+  </form>
+  <div>
+    <p class="muted small" data-prac-count role="status"></p>
+    <div class="clinicians" style="grid-template-columns:repeat(2,minmax(0,1fr))" data-prac-list>
+      {% for p in PRACTITIONERS %}
+      <article class="doc-card" data-countries="{{ p.countries|join(',') }}" data-langs="{{ p.langs|join(',') }}" data-cats="{{ p.cats|join(',') }}">
+        <div class="avatar" aria-hidden="true">{{ p.initials }}</div>
+        <div>
+          <h3 style="font-size:18px"><a class="link" href="{{ u('assessment/practitioners/' ~ p.id ~ '.html') }}">{{ p.name|tr }}</a></h3>
+          <p>{{ p.title|tr }}</p>
+          <p>{{ ico('globe', 14) }} {% for l in p.langs %}{{ {'en': ('English' if lang == 'en' else 'الإنجليزية'), 'ar': ('Arabic' if lang == 'en' else 'العربية'), 'ur': ('Urdu' if lang == 'en' else 'الأردية')}[l] }}{% if not loop.last %}, {% endif %}{% endfor %}</p>
+          <p>{{ ico('pin', 14) }} {{ p.location|tr }}</p>
+          <span class="verified">{{ ico('shield', 16) }}{{ p.licence|tr }}</span>
+        </div>
+        <div class="row" style="grid-column:1/-1; border-top:1px solid var(--line); padding-top:14px; justify-content:space-between">
+          <span class="small muted">{{ 'Licensed for:' if lang == 'en' else 'مرخّص في:' }} {% for c in p.countries %}{{ c }}{% if not loop.last %}, {% endif %}{% endfor %}</span>
+          <a class="btn btn-primary btn-sm" href="{{ u('appointments/book.html') }}#clin-{{ p.id }}">{{ 'Book' if lang == 'en' else 'احجز' }}</a>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+{% endblock %}

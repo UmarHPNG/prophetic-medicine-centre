@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% from "macros.html" import ico, page_head with context %}
+{% block main %}
+{% call page_head(title|tr, desc|tr, crumbs) %}{% endcall %}
+<section style="padding-top:48px">
+  <div class="wrap">
+    <h2 style="font-size:28px; margin-bottom:16px">{{ 'Assessments' if lang == 'en' else 'التقييمات' }}</h2>
+    <div class="table-wrap"><table class="table">
+      <thead><tr><th scope="col">{{ t('b_service') }}</th><th scope="col">{{ t('duration') }}</th><th scope="col">{{ t('online') }}</th><th scope="col">{{ t('in_person') }}</th><th scope="col">{{ t('fee') }}</th></tr></thead>
+      <tbody>{% for s in SERVICES %}<tr><td><a class="link" href="{{ u('assessment/' ~ s.slug ~ '.html') }}">{{ s.name|tr }}</a></td><td>{{ s.dur }} {{ t('minutes') }}</td><td>{{ ico('check', 18) if s.online else '—' }}</td><td>{{ ico('check', 18) if s.inperson else '—' }}</td><td>{% if s.fee %}{{ s.fee|money }}{% else %}{{ 'Priced by test' if lang == 'en' else 'حسب الفحص' }}{% endif %}</td></tr>{% endfor %}</tbody>
+    </table></div>
+    <h2 style="font-size:28px; margin:56px 0 16px">{{ t('nav_online') }}</h2>
+    <div class="table-wrap"><table class="table">
+      <thead><tr><th scope="col">{{ t('consult_type') }}</th><th scope="col">{{ t('duration') }}</th><th scope="col">{{ t('fee') }}</th></tr></thead>
+      <tbody>{% for c in CONSULT_CATS %}<tr><td>{{ c.name|tr }}</td><td>{{ c.dur }} {{ t('minutes') }}</td><td>{{ c.fee|money }}</td></tr>{% endfor %}</tbody>
+    </table></div>
+    <h2 style="font-size:28px; margin:56px 0 16px">{{ 'Eligibility' if lang == 'en' else 'الأهلية' }}</h2>
+    <div class="grid-3">
+      <div class="card"><h3>{{ 'Age' if lang == 'en' else 'العمر' }}</h3><p>{{ t('minor') }}</p></div>
+      <div class="card"><h3>{{ 'Where you are' if lang == 'en' else 'موقعك' }}</h3><p>{{ 'Online care is only offered where the clinician is licensed for the country you are physically in at the time of the call.' if lang == 'en' else 'لا تُقدَّم الرعاية عن بُعد إلا حيث يكون الطبيب مرخّصًا في البلد الذي تتواجد فيه فعليًا وقت الاتصال.' }}</p></div>
+      <div class="card"><h3>{{ 'Cancellations' if lang == 'en' else 'الإلغاء' }}</h3><p>{{ CANCEL|tr }}</p></div>
+    </div>
+  </div>
+</section>
+{% endblock %}

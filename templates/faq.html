@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% from "macros.html" import ico, page_head with context %}
+{% block main %}
+{% call page_head(title|tr, None, crumbs) %}{% endcall %}
+<section style="padding-top:40px">
+  <div class="wrap" style="display:grid; grid-template-columns:minmax(0,2fr) minmax(0,1fr); gap:56px">
+    <div class="faq">{% for f in FAQS %}<details {% if loop.first %}open{% endif %}><summary>{{ f.q|tr }}{{ ico('down', 20) }}</summary><p>{{ f.a|tr }}</p></details>{% endfor %}</div>
+    <div class="stack">
+      <div class="aside-card"><h3>{{ 'Still need help?' if lang == 'en' else 'ما زلت تحتاج مساعدة؟' }}</h3><p>{{ 'Contact customer service in English or Arabic.' if lang == 'en' else 'تواصل مع خدمة العملاء بالعربية أو الإنجليزية.' }}</p><a class="btn btn-primary btn-sm" href="{{ u('support/contact.html') }}">{{ t('nav_contact') }}</a></div>
+      <div class="aside-card"><h3>{{ t('f_legal') }}</h3><div class="links-list">{% for label, href in LEGAL_LINKS %}<a href="{{ u(href) }}">{{ label|tr }}</a>{% endfor %}</div></div>
+    </div>
+  </div>
+</section>
+<style>@media (max-width:900px){.pmc section > .wrap[style*="2fr"]{grid-template-columns:minmax(0,1fr) !important}}</style>
+{% endblock %}

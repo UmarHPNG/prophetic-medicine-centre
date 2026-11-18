@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% from "macros.html" import ico, page_head with context %}
+{% block main %}
+{% call page_head(title|tr, desc|tr, crumbs) %}{% endcall %}
+<div class="wrap">
+  <div class="doc doc-2" style="--aside:320px">
+    <article class="prose">
+      <div class="alert danger" style="margin-bottom:32px">{{ ico('alert', 20) }}<p><b>{{ 'In an emergency, call 997 (Saudi Red Crescent) or 911.' if lang == 'en' else 'في الطوارئ اتصل بـ 997 (الهلال الأحمر السعودي) أو 911.' }}</b> {{ 'Outside Saudi Arabia: 999 in the UK, 112 in the EU, 911 in the US. Do not wait for an online appointment.' if lang == 'en' else 'خارج السعودية: 999 في المملكة المتحدة، و112 في الاتحاد الأوروبي، و911 في الولايات المتحدة. لا تنتظر موعدًا عن بُعد.' }}</p></div>
+      {% for grp in RED_FLAGS %}
+      <h2>{{ grp.h|tr }}</h2>
+      <ul class="flag-list flag-{{ grp.tone }}">{% for it in grp['items'] %}<li>{{ it|tr }}</li>{% endfor %}</ul>
+      {% endfor %}
+      <h2>{{ 'Before you use a traditional remedy' if lang == 'en' else 'قبل أن تستخدم علاجًا تقليديًا' }}</h2>
+      <p>{{ 'Do not delay medical care for any of the signs above to try a food, oil or hijama first. Stop any herbal product and tell your doctor if you feel unwell after starting it.' if lang == 'en' else 'لا تؤخّر الرعاية الطبية عند أيٍّ من العلامات أعلاه لتجرّب طعامًا أو زيتًا أو حجامة أولًا. وأوقف أي منتج عشبي وأخبر طبيبك إن شعرت بتوعّك بعد البدء به.' }}</p>
+      <p class="small muted">{{ 'Clinically reviewed by our medical editor, November 2026. This list is not complete: if you are worried, get help.' if lang == 'en' else 'راجعه المحرر الطبي في نوفمبر 2026. القائمة غير شاملة؛ إن قلقت فاطلب المساعدة.' }}</p>
+    </article>
+    <aside class="aside">
+      <div class="aside-card dark"><h3>{{ 'Not urgent?' if lang == 'en' else 'ليست حالة عاجلة؟' }}</h3><p>{{ 'A licensed clinician can help online with questions that can wait a day or two.' if lang == 'en' else 'يمكن لطبيب مرخّص مساعدتك عن بُعد في المسائل التي تحتمل يومًا أو يومين.' }}</p><a class="btn btn-light" href="{{ u('online-consultation/index.html') }}">{{ 'Book online consultation' if lang == 'en' else 'احجز استشارة عن بُعد' }}</a></div>
+      <div class="aside-card"><h3>{{ 'Health A–Z' if lang == 'en' else 'الصحة من أ إلى ي' }}</h3><div class="links-list">{% for c in CONDITIONS %}<a href="{{ u('health-a-z/' ~ c.slug ~ '.html') }}">{{ c.name|tr }}{{ ico('next', 16, 'flip') }}</a>{% endfor %}</div></div>
+    </aside>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,152 @@
+{% from "macros.html" import ico, logo, breadcrumbs with context %}<!DOCTYPE html>
+<html lang="{{ lang }}" dir="{{ dir }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="{{ asset('favicon.svg') }}" type="image/svg+xml">
+<title>{% if cur != 'index.html' %}{{ title|tr }} | {% endif %}{{ t('brand') }}</title>
+<meta name="description" content="{{ desc|tr }}">
+<meta name="theme-color" content="#2F3620">
+<link rel="canonical" href="{{ SITE_URL }}{% if SITE_URL %}/{{ lang }}/{{ cur }}{% else %}{{ cur.split('/')[-1] }}{% endif %}">
+<link rel="alternate" hreflang="{{ lang }}" href="{{ cur.split('/')[-1] }}">
+<link rel="alternate" hreflang="{{ 'ar' if lang == 'en' else 'en' }}" href="{{ alt() }}">
+<link rel="alternate" hreflang="x-default" href="{{ alt() if lang == 'ar' else cur.split('/')[-1] }}">
+<meta property="og:title" content="{{ title|tr }}">
+<meta property="og:description" content="{{ desc|tr }}">
+<meta property="og:type" content="{{ 'article' if schema == 'article' else 'website' }}">
+<meta property="og:locale" content="{{ 'en_GB' if lang == 'en' else 'ar_SA' }}">
+<meta property="og:site_name" content="{{ t('brand') }}">
+{% if cur.startswith('appointments/portal') or cur.startswith('account') or 'room' in cur or cur.startswith('shop/c') %}<meta name="robots" content="noindex, nofollow">{% endif %}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ asset('site.css') }}">
+<script type="application/ld+json">{% set bl = [] %}{% for label, href in crumbs %}{% set _ = bl.append({"@type":"ListItem","position":loop.index,"name":label|tr,"item":u(href)}) %}{% endfor %}{% set _ = bl.append({"@type":"ListItem","position":crumbs|length + 1,"name":title|tr}) %}{{ {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":bl}|tojson }}</script>
+{% if schema == 'org' %}<script type="application/ld+json">{{ {"@context":"https://schema.org","@type":"MedicalOrganization","name":t('brand'),"alternateName":"مركز الطب النبوي" if lang=='en' else "Prophetic Medicine Centre","slogan":t('tagline'),"description":desc|tr}|tojson }}</script>{% endif %}
+{% block schema %}{% endblock %}
+</head>
+<body class="pmc" data-lang="{{ lang }}" data-root="{{ root }}" data-assets="{{ asset('site.css')[:-8] }}" data-page="{{ cur }}">
+<a class="skip" href="#main">{{ t('skip') }}</a>
+
+{% if not bare %}
+<div class="util">
+  <div class="wrap">
+    <nav aria-label="{{ 'Secondary' if lang == 'en' else 'روابط ثانوية' }}">
+      {% for k, href in UTIL %}<a href="{{ u(href) }}">{{ t(k) }}</a>{% endfor %}
+      <a href="{{ u('education/journal.html') }}">{{ t('nav_articles') }}</a>
+    </nav>
+    <div class="lang">
+      <a href="{{ alt() }}" lang="{{ 'ar' if lang == 'en' else 'en' }}" hreflang="{{ 'ar' if lang == 'en' else 'en' }}" data-setlang="{{ 'ar' if lang == 'en' else 'en' }}" class="{{ 'ar' if lang == 'en' else 'en' }}">{{ t('lang_other') }}</a>
+    </div>
+  </div>
+</div>
+{% endif %}
+
+<header class="mast" id="top">
+  <div class="wrap">
+    <a class="brand" href="{{ u('index.html') }}" aria-label="{{ t('brand') }}, {{ t('home') }}">
+      {{ logo() }}
+      <span class="brand-name">{% if lang == 'en' %}<b>Prophetic Medicine Centre</b><span lang="ar" class="ar">مركز الطب النبوي</span>{% else %}<b style="font-size:20px">مركز الطب النبوي</b><span lang="en" class="en">Prophetic Medicine Centre</span>{% endif %}</span>
+    </a>
+    {% if not bare %}
+    <nav class="nav" aria-label="{{ 'Primary' if lang == 'en' else 'القائمة الرئيسية' }}">
+      {% for m in MENU if m.key != 'nav_education' %}
+      <div class="nav-item">
+        <button class="nav-top{% if section == m.key %} on{% endif %}" type="button" aria-expanded="false" aria-controls="mega-{{ loop.index }}" data-mega="mega-{{ loop.index }}">{{ m.short|tr }}{{ ico('down', 14) }}</button>
+        <div class="mega" id="mega-{{ loop.index }}" hidden>
+          <div class="wrap">
+            <div class="mega-intro"><h2>{{ t(m.key) }}</h2><p>{{ m.intro|tr }}</p><a class="btn btn-primary btn-sm" href="{{ u(m.href) }}">{{ t('see_all') }}</a></div>
+            <div class="mega-links">{% for label, href in m.links %}<a href="{{ u(href) }}">{{ label|tr }}</a>{% endfor %}</div>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </nav>
+    {% endif %}
+    <div class="mast-actions">
+      <button class="icon-btn" type="button" aria-label="{{ t('search') }}" aria-expanded="false" aria-controls="search-pop" data-search-toggle>{{ ico('search', 22) }}</button>
+      <a class="icon-btn hide-sm" href="{{ u('account/index.html') }}" aria-label="{{ t('account') }}">{{ ico('user', 22) }}</a>
+      <a class="icon-btn" href="{{ u('shop/cart.html') }}" aria-label="{{ t('cart') }}">{{ ico('bag', 22) }}<span class="cart-count" data-cart-count hidden>0</span></a>
+      <a class="btn btn-primary btn-sm" href="{{ u('appointments/book.html') }}">{{ t('nav_book') }}</a>
+      <button class="icon-btn menu-btn" type="button" aria-label="{{ t('menu') }}" aria-expanded="false" aria-controls="drawer" data-drawer-open>{{ ico('menu', 24) }}</button>
+    </div>
+  </div>
+  <div class="search-pop" id="search-pop" hidden>
+    <div class="wrap">
+      <form class="search-box" role="search" action="{{ u('library/search.html') }}" data-quick-search>
+        <label class="sr" for="q-top">{{ t('search') }}</label>
+        <input id="q-top" name="q" type="search" autocomplete="off" placeholder="{{ t('search_ph') }}" dir="auto">
+        <button class="btn btn-primary" type="submit">{{ t('search') }}</button>
+      </form>
+      <div class="quick" data-quick-results role="listbox" aria-label="{{ t('search') }}"></div>
+    </div>
+  </div>
+</header>
+
+<div class="drawer" id="drawer" hidden role="dialog" aria-modal="true" aria-label="{{ t('menu') }}">
+  <div class="drawer-scrim" data-drawer-close></div>
+  <div class="drawer-panel">
+    <div class="row between"><a class="brand" href="{{ u('index.html') }}">{{ logo(size=36) }}<b>{{ t('brand') }}</b></a><button class="icon-btn" type="button" data-drawer-close aria-label="{{ t('close') }}">{{ ico('close', 24) }}</button></div>
+    <a class="btn btn-primary" href="{{ u('appointments/book.html') }}" style="margin-block:12px">{{ t('nav_book') }}</a>
+    {% for m in MENU %}
+    <details><summary>{{ t(m.key) }}{{ ico('down', 18) }}</summary>
+      <a href="{{ u(m.href) }}">{{ t('see_all') }}</a>
+      {% for label, href in m.links %}<a href="{{ u(href) }}">{{ label|tr }}</a>{% endfor %}
+    </details>
+    {% endfor %}
+    {% for k, href in UTIL %}<a class="d-link" href="{{ u(href) }}">{{ t(k) }}</a>{% endfor %}
+    <a class="d-link" href="{{ alt() }}" data-setlang="{{ 'ar' if lang == 'en' else 'en' }}" lang="{{ 'ar' if lang == 'en' else 'en' }}">{{ ico('globe', 18) }} {{ t('lang_other') }}</a>
+  </div>
+</div>
+
+<main id="main" tabindex="-1">
+{% block main %}{% endblock %}
+</main>
+
+{% if not bare %}
+<footer id="footer">
+  <div class="wrap">
+    <div class="foot-top">
+      <div>
+        <div class="brand" style="color:#F5F4EC">{{ logo("#F5F4EC", "#2F3620", "#A8832F", 40) }}<span class="brand-name">{% if lang == 'en' %}<b>Prophetic Medicine Centre</b><span lang="ar" class="ar" style="color:#C3CCAE">مركز الطب النبوي</span>{% else %}<b style="font-size:20px">مركز الطب النبوي</b><span lang="en" class="en" style="color:#C3CCAE">Prophetic Medicine Centre</span>{% endif %}</span></div>
+        <p style="margin:24px 0 0; max-width:26em" id="newsletter-label">{{ t('news_title') }}</p>
+        <form class="news" data-newsletter aria-labelledby="newsletter-label" novalidate>
+          <label class="sr" for="nl-{{ lang }}">{{ t('email') }}</label>
+          <input id="nl-{{ lang }}" type="email" dir="ltr" placeholder="{{ t('email_ph') }}" required autocomplete="email" {% if lang == 'ar' %}style="text-align:right"{% endif %}>
+          <button class="btn btn-light" type="submit">{{ t('subscribe') }}</button>
+        </form>
+        <label class="check" style="color:#B7BEA6; font-size:13.5px"><input type="checkbox" data-news-consent> {{ t('news_consent') }}</label>
+        <p class="small" data-news-msg role="status" style="color:#E2E6D6; margin:6px 0 0"></p>
+      </div>
+      {% for head, links in FOOTER %}
+      <div><h4>{{ t(head) }}</h4><ul>{% for k, href in links %}<li><a href="{{ u(href) }}">{{ t(k) }}</a></li>{% endfor %}</ul></div>
+      {% endfor %}
+    </div>
+    <div class="disclaimer">
+      <p>{{ t('disclaimer') }}<br><span style="opacity:.75">{{ 'Photography: Pexels and Pixabay.' if lang == 'en' else 'الصور: Pexels وPixabay.' }}</span></p>
+      <div style="display:flex; gap:8px 20px; flex-wrap:wrap"><span>{{ t('rights') }}</span>{% for label, href in LEGAL_LINKS %}<a href="{{ u(href) }}">{{ label|tr }}</a>{% endfor %}</div>
+    </div>
+  </div>
+</footer>
+{% endif %}
+
+<div class="cookie" data-cookie hidden role="dialog" aria-label="{{ 'Cookie preferences' if lang == 'en' else 'تفضيلات ملفات تعريف الارتباط' }}">
+  <p>{{ 'We use essential cookies to run the site. With your permission we also count page visits. We never use health data for this.' if lang == 'en' else 'نستخدم ملفات أساسية لتشغيل الموقع، ونحصي زيارات الصفحات بإذنك فقط، ولا نستخدم البيانات الصحية لذلك أبدًا.' }}</p>
+  <div class="row"><button class="btn btn-primary btn-sm" type="button" data-cookie-accept>{{ 'Accept analytics' if lang == 'en' else 'قبول التحليلات' }}</button><button class="btn btn-ghost btn-sm" type="button" data-cookie-reject>{{ 'Essential only' if lang == 'en' else 'الأساسية فقط' }}</button><a class="link small" href="{{ u('support/cookies.html') }}">{{ 'Choose' if lang == 'en' else 'تخصيص' }}</a></div>
+</div>
+<div class="toast" data-toast hidden role="status" aria-live="polite"></div>
+
+<script id="i18n" type="application/json">{{ {
+  "added": t('added'), "cart": t('cart'), "remove": t('remove'), "empty": t('empty_cart'), "saved": t('saved'), "results": t('results'),
+  "noResults": t('no_results'), "currency": t('currency'), "shipBlocked": t('ship_blocked'), "declined": t('pay_declined'),
+  "subOk": ('Thank you for subscribing. Please check your inbox to confirm your email.' if lang == 'en' else 'شكرًا لاشتراكك. يُرجى مراجعة بريدك لتأكيد العنوان.'),
+  "formOk": ('Thank you. We have received your message and will reply within two working days.' if lang == 'en' else 'شكرًا لك. استلمنا رسالتك وسنرد خلال يومي عمل.'),
+  "formErr": ('Check the highlighted fields.' if lang == 'en' else 'تحقق من الحقول المحددة.'),
+  "subConsent": ('Tick the consent box to subscribe.' if lang == 'en' else 'ضع علامة على مربع الموافقة للاشتراك.'),
+  "badEmail": ('Enter an email address like name@example.com.' if lang == 'en' else 'أدخل بريدًا إلكترونيًا مثل name@example.com.'),
+  "required": ('This field is required.' if lang == 'en' else 'هذا الحقل مطلوب.'),
+  "viewCart": ('View cart' if lang == 'en' else 'عرض السلة')
+}|tojson }}</script>
+<script src="{{ asset('app.js') }}" defer></script>
+</body>
+</html>

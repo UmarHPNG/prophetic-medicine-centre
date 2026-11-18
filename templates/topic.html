@@ -1,0 +1,150 @@
+{% extends "base.html" %}
+{% from "macros.html" import art, ico, mk, ledger, grade, status, breadcrumbs, product_card, photo with context %}
+{% block schema %}<script type="application/ld+json">{{ {"@context":"https://schema.org","@type":"MedicalWebPage","name":tp.name|tr,"about":{"@type":"Thing","name":tp.name|tr,"alternateName":tp.latin},"inLanguage":lang,"lastReviewed":"2026-11-18","reviewedBy":{"@type":"Organization","name":t('brand')},"medicalAudience":"Patient"}|tojson }}</script>{% endblock %}
+{% block main %}
+{% if tp.therapy %}
+  {% set toc = [('overview', t('description')), ('sources', t('sources_say')), ('history', t('history_use')), ('mechanism', t('mechanism')), ('research', t('research_shows')), ('not-established', t('not_established')), ('cautions', t('who_avoid')), ('contraindications', t('contraindications')), ('procedural', t('procedural')), ('licensing', t('licensing')), ('faqs', t('faqs')), ('refs', t('references'))] %}
+{% else %}
+  {% set toc = [('overview', t('overview')), ('sources', t('sources_say')), ('history', t('history_use')), ('nutrition', t('nutrition')), ('research', t('research_shows')), ('uses', t('uses_limits')), ('cautions', t('who_avoid')), ('interactions', t('interactions')), ('preparation', t('preparation')), ('sold', t('how_sold')), ('faqs', t('faqs')), ('refs', t('references'))] %}
+{% endif %}
+<div class="page-head">
+  <div class="wrap">
+    <div>
+      {{ breadcrumbs(crumbs, tp.name|tr) }}
+      <h1 style="margin-top:20px">{{ tp.name|tr }}</h1>
+      <p class="latin">{% if tp.latin != '—' %}<i lang="la">{{ tp.latin.rstrip('.') }}</i>. {% endif %}{{ t('also_called') }}: {{ tp.alt|tr }}.</p>
+      <div style="max-width:660px; margin-top:24px">{{ ledger(tp) }}</div>
+    </div>
+    <div style="text-align:end">
+      {% if ('topic-' ~ tp.slug) in PHOTO_DIM %}<div class="topic-photo">{{ photo('topic-' ~ tp.slug, eager=true) }}</div>{% else %}<div style="display:inline-grid; place-items:center; width:120px; height:120px; border-radius:50%; background:var(--sage); margin-bottom:12px">{{ art(tp.icon, 84) }}</div>{% endif %}
+      <p class="ar-title" lang="ar" style="margin:0">{{ tp.name.ar }}</p>
+      <p class="muted small" style="margin:8px 0 0">{{ 'Written by the PMC editorial team.' if lang == 'en' else 'كتبه فريق التحرير في المركز.' }}</p>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="doc">
+    <nav class="toc" aria-label="{{ t('on_page') }}">
+      <p>{{ t('on_page') }}</p>
+      <ol>{% for id, label in toc %}{% if id != 'faqs' or tp.faqs %}<li><a href="#{{ id }}" {% if loop.first %}class="on"{% endif %} data-toc>{{ label }}</a></li>{% endif %}{% endfor %}</ol>
+    </nav>
+
+    <article class="prose">
+      <h2 id="overview">{{ toc[0][1] }}</h2>
+      <p>{{ tp.summary|tr }}</p>
+      <dl class="kv" style="margin-bottom:18px">
+        <div><dt>{{ t('classification') }}</dt><dd>{{ tp.classification|tr }}</dd></div>
+        {% if tp.latin != '—' %}<div><dt>{{ t('botanical') }}</dt><dd><i lang="la">{{ tp.latin }}</i></dd></div>{% endif %}
+      </dl>
+
+      <h2 id="sources">{{ t('sources_say') }}</h2>
+      {% for s in tp.sources %}
+        {% if s.ref %}{% set e = ENTRY[s.ref] %}
+        <div class="source-card">
+          <div class="row between" style="margin-bottom:8px"><span class="small" style="font-weight:600">{{ mk('scripture') }} {{ s.cite|tr }}</span>{{ status(e.status) }}</div>
+          <p class="matn" lang="ar">{{ e.arabic }}</p>
+          {% if lang == 'en' %}<p class="translation">“{{ e.translation }}”</p>{% endif %}
+          <dl class="prov">
+            <div><dt>{{ t('collection') }}</dt><dd>{{ e.collection|tr }}</dd></div>
+            {% if e.narrator %}<div><dt>{{ t('narrator') }}</dt><dd>{{ e.narrator|tr }}</dd></div><div><dt>{{ t('grading') }}</dt><dd>{{ e.grading|tr }}</dd></div>{% else %}<div><dt>{{ t('reference') }}</dt><dd>{{ e.ref|tr }}</dd></div><div><dt>{{ t('translation') }}</dt><dd>{{ t('name_tbc') }}</dd></div>{% endif %}
+          </dl>
+          <p style="margin:14px 0 0"><a class="link small" href="{{ u('library/' ~ e.slug ~ '.html') }}">{{ t('read_commentary') }}</a></p>
+        </div>
+        {% else %}
+        <div class="alert info" style="margin-bottom:18px">{{ mk('scripture', 14) }}<p>{{ 'References to this food appear in the hadith collections. We publish each narration in full, with its source and grading, once it has been checked against the printed collections.' if lang == 'en' else 'وردت إشارات إلى هذا في كتب الحديث، وننشر كل حديث كاملًا مع مصدره ودرجته بعد مطابقته مع المصادر المطبوعة.' }} <a class="link" href="{{ u('library/source-verification.html') }}">{{ 'How we verify sources' if lang == 'en' else 'كيف نتحقق من المصادر' }}</a></p></div>
+        {% endif %}
+      {% endfor %}
+      <h3 style="margin:24px 0 8px">{{ t('scholarly_ctx') }}</h3>
+      <p>{{ tp.scholarly|tr }}</p>
+
+      <h2 id="history">{{ t('history_use') }}</h2>
+      <p>{{ tp.history|tr }}</p>
+
+      {% if tp.therapy %}
+        <h2 id="mechanism">{{ t('mechanism') }}</h2>
+        <p>{{ tp.mechanism|tr }}</p>
+      {% else %}
+        <h2 id="nutrition">{{ t('nutrition') }}</h2>
+        <p>{{ tp.nutrition|tr }}</p>
+      {% endif %}
+
+      <h2 id="research">{{ t('research_shows') }}</h2>
+      <p>{{ 'How confident we can be about each outcome, based on the studies we have reviewed.' if lang == 'en' else 'مدى ثقتنا بكل نتيجة، بناءً على الدراسات التي راجعناها.' }}</p>
+      <div class="table-wrap"><table class="ev-table">
+        <thead><tr><th scope="col">{{ t('outcome') }}</th><th scope="col">{{ t('certainty') }}</th><th scope="col">{{ t('what_means') }}</th></tr></thead>
+        <tbody>{% for r in tp.evidence %}<tr><td>{{ r.o|tr }}</td><td>{{ grade(r.g) }}</td><td>{{ r.n|tr }}</td></tr>{% endfor %}</tbody>
+      </table></div>
+      <p><a class="link" href="{{ u('research/evidence-ratings.html') }}">{{ t('how_rate') }}</a></p>
+
+      {% if tp.therapy %}
+        <h2 id="not-established">{{ t('not_established') }}</h2>
+        <p>{{ tp.not_established|tr }}</p>
+      {% else %}
+        <h2 id="uses">{{ t('uses_limits') }}</h2>
+        <p>{{ tp.uses|tr }}</p>
+      {% endif %}
+
+      <h2 id="cautions">{{ t('who_avoid') }}</h2>
+      <div class="callout"><ul>{% for c in tp.cautions %}<li>{{ c|tr }}</li>{% endfor %}</ul></div>
+
+      {% if tp.therapy %}
+        <h2 id="contraindications">{{ t('contraindications') }}</h2>
+        <ul>{% for c in tp.contraindications %}<li>{{ c|tr }}</li>{% endfor %}</ul>
+        <h2 id="procedural">{{ t('procedural') }}</h2>
+        <p>{{ tp.procedural|tr }}</p>
+        <h2 id="licensing">{{ t('licensing') }}</h2>
+        <p>{{ tp.licensing|tr }}</p>
+        {% if tp.interactions %}<p><b>{{ t('interactions') }}:</b> {% for c in tp.interactions %}{{ c|tr }}{% if not loop.last %}, {% endif %}{% endfor %}.</p>{% endif %}
+      {% else %}
+        <h2 id="interactions">{{ t('interactions') }}</h2>
+        <ul>{% for c in tp.interactions %}<li>{{ c|tr }}</li>{% endfor %}</ul>
+        <h2 id="preparation">{{ t('preparation') }}</h2>
+        <p>{{ tp.preparation|tr }}</p>
+        {% for r in RECIPES if tp.slug in r.topics %}{% if loop.first %}<p class="small"><b>{{ 'Recipes:' if lang == 'en' else 'وصفات:' }}</b> {% endif %}<a class="link" href="{{ u('foods/recipes/' ~ r.slug ~ '.html') }}">{{ r.name|tr }}</a>{% if not loop.last %}{{ ', ' if lang == 'en' else '، ' }}{% else %}</p>{% endif %}{% endfor %}
+        <h2 id="sold">{{ t('how_sold') }}</h2>
+        <p>{{ tp.regulatory|tr }} {{ t('not_cure') }}</p>
+      {% endif %}
+
+      {% if tp.faqs %}
+      <h2 id="faqs">{{ t('faqs') }}</h2>
+      <div class="faq">{% for f in tp.faqs %}<details><summary>{{ f.q|tr }}{{ ico('down', 20) }}</summary><p>{{ f.a|tr }}</p></details>{% endfor %}</div>
+      {% endif %}
+
+      <h2 id="refs">{{ t('references') }}</h2>
+      <ol style="padding-inline-start:20px; color:var(--muted); font-size:15px; line-height:1.8">
+        {% for s in tp.sources %}{% if s.ref %}<li>{{ s.cite|tr }}. <span dir="ltr">{{ ENTRY[s.ref].source_url.replace('https://', '') }}</span></li>{% endif %}{% endfor %}
+        {% for st in STUDIES if tp.slug in st.topics %}<li><span dir="ltr" lang="en">{{ st.authors.split(',')[0] }} et al. {{ st.title }}. <i>{{ st.journal }}</i>, {{ st.year }}.</span> <a class="link" href="{{ u('research/studies/' ~ st.slug ~ '.html') }}">{{ 'Our summary' if lang == 'en' else 'ملخصنا' }}</a></li>{% endfor %}
+        {% if 'Qayyim' in tp.history.en %}<li>{{ 'Ibn al-Qayyim al-Jawziyya. al-Tibb al-Nabawi.' if lang == 'en' else 'ابن قيم الجوزية. الطب النبوي.' }}</li>{% endif %}
+      </ol>
+    </article>
+
+    <aside class="aside" aria-label="{{ t('related_topics') }}">
+      <div class="aside-card dark">
+        <h3>{{ t('discuss') }}</h3>
+        <p>{{ t('discuss_d') }}</p>
+        <a class="btn btn-light" style="width:100%" href="{{ u('appointments/book.html') }}#{{ 'hijama' if tp.slug == 'hijama' else 'remedy-safety' }}">{{ t('book_safety') if tp.slug != 'hijama' else ('Book a hijama screening' if lang == 'en' else 'احجز فحص ملاءمة الحجامة') }}</a>
+      </div>
+      <div class="aside-card">
+        <div class="stack">
+          <button class="btn btn-ghost btn-sm" type="button" data-save="{{ tp.slug }}" data-save-title="{{ tp.name|tr }}" data-save-url="topics/{{ tp.slug }}.html">{{ ico('bookmark', 18) }}{{ t('save_list') }}</button>
+          <a class="link small" href="{{ u('library/source-verification.html') }}#correction">{{ t('revision_hist') }}</a>
+        </div>
+      </div>
+      {% if tp.products %}
+      <div class="aside-card">
+        <h3>{{ t('related_products') }}</h3>
+        <div class="stack">{% for ps in tp.products %}{% set p = PRODUCT[ps] %}
+          <a href="{{ u('shop/' ~ p.slug ~ '.html') }}" class="row" style="flex-wrap:nowrap"><span style="width:56px; height:56px; border-radius:8px; background:var(--sage); display:grid; place-items:center; flex-shrink:0; overflow:hidden">{% if ('p-' ~ p.slug) in PHOTO_DIM %}{{ photo('p-' ~ p.slug) }}{% else %}{{ art(p.icon, 40) }}{% endif %}</span><span><b style="font-weight:600">{{ p.name|tr }}</b><br><span class="small muted">{% if p.status == 'available' %}{{ p.size|size }}, {{ p.price|money }}{% else %}{{ t('not_for_sale') }}{% endif %}</span></span></a>
+        {% endfor %}</div>
+        <p class="small muted" style="margin:14px 0 0">{{ t('not_cure') }}</p>
+      </div>
+      {% endif %}
+      <div class="aside-card">
+        <h3>{{ t('related_topics') }}</h3>
+        <div class="links-list">{% for r in tp.related %}<a href="{{ u('topics/' ~ r ~ '.html') }}">{{ TOPIC[r].name|tr }}{{ ico('next', 18, 'flip') }}</a>{% endfor %}</div>
+      </div>
+    </aside>
+  </div>
+</div>
+{% endblock %}

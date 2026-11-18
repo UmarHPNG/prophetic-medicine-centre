@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% from "macros.html" import ico, mk, page_head, status with context %}
+{% block main %}
+{% call page_head(title|tr, desc|tr, crumbs) %}{% endcall %}
+<div class="wrap layout-filter">
+  <form class="filters" data-lib-filter aria-label="{{ t('filter') }}">
+    <fieldset><legend>{{ t('search') }}</legend><input type="search" name="q" dir="auto" style="width:100%; min-height:44px; border:1px solid var(--sage-mid); border-radius:8px; padding-inline:12px; font:inherit" placeholder="{{ 'Arabic or English' if lang == 'en' else 'بالعربية أو الإنجليزية' }}"></fieldset>
+    <fieldset><legend>{{ t('type') }}</legend>
+      <label class="check"><input type="checkbox" name="kind" value="quran" checked> {{ t('quran') }}</label>
+      <label class="check"><input type="checkbox" name="kind" value="hadith" checked> {{ t('hadith') }}</label></fieldset>
+    <fieldset><legend>{{ t('collection') }}</legend>
+      {% for c in ENTRIES|map(attribute='collection')|unique(attribute='en') %}<label class="check"><input type="checkbox" name="col" value="{{ c.en }}" checked> {{ c|tr }}</label>{% endfor %}</fieldset>
+    <fieldset><legend>{{ t('linked_topics') }}</legend><select name="topic" style="width:100%; min-height:44px; border:1px solid var(--sage-mid); border-radius:8px; padding-inline:10px; font:inherit; background:#fff"><option value="">{{ t('all') }}</option>{% for tp in TOPICS %}<option value="{{ tp.slug }}">{{ tp.name|tr }}</option>{% endfor %}</select></fieldset>
+  </form>
+  <div>
+    <p class="muted small" data-lib-count role="status"></p>
+    <div id="quran"></div>
+    <div data-lib-list>
+      {% for e in ENTRIES %}
+      <a class="lib-item" href="{{ u('library/' ~ e.slug ~ '.html') }}" data-kind="{{ e.kind }}" data-col="{{ e.collection.en }}" data-st="{{ e.status }}" data-topics="{{ e.topic|join(',') }}" data-text="{{ e.arabic }} {{ e.translation }} {{ e.title.en }} {{ e.title.ar }} {{ e.ref.en }} {{ e.ref.ar }}">
+        <div>
+          <span class="badge line">{{ mk('scripture', 10) }} {{ t('quran') if e.kind == 'quran' else t('hadith') }}</span>
+          <h3 style="margin-top:10px">{{ e.title|tr }}</h3>
+          <p class="small muted" style="margin:4px 0 8px">{{ e.collection|tr }}, {{ e.ref|tr }}{% if e.grading %}. {{ t('grading') }}: {{ e.grading|tr }}{% endif %}</p>
+          {{ status(e.status) }}
+        </div>
+        <p class="matn" lang="ar">{{ e.arabic }}</p>
+      </a>
+      {% endfor %}
+    </div>
+    <p class="muted" data-lib-empty hidden>{{ t('no_results') }}</p>
+    <div class="aside-card" style="margin-top:32px"><h3>{{ 'How entries are added' if lang == 'en' else 'كيف تُضاف المداخل' }}</h3><p>{{ 'We add narrations one at a time, each checked against the printed collections by our scholarly panel.' if lang == 'en' else 'نضيف الأحاديث واحدًا تلو الآخر، ويطابق مجلسنا الشرعي كلًّا منها مع المصادر المطبوعة.' }}</p><a class="link" href="{{ u('library/source-verification.html') }}">{{ 'How we verify sources' if lang == 'en' else 'كيف نتحقق من المصادر' }}</a></div>
+  </div>
+</div>
+{% endblock %}

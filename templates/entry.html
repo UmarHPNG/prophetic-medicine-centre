@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% from "macros.html" import ico, mk, page_head, status, art with context %}
+{% block main %}
+{% call page_head(e.title|tr, None, crumbs) %}<div class="row">{{ status(e.status) }}<span class="badge line">{{ mk('scripture', 10) }} {{ t('quran') if e.kind == 'quran' else t('hadith') }}</span></div>{% endcall %}
+<div class="wrap">
+  <div class="doc doc-2" style="--aside:320px">
+    <article>
+      <div class="entry-text">
+        <p class="matn" lang="ar" dir="rtl">{{ e.arabic }}</p>
+        {% if e.excerpt %}<p class="small muted" style="text-align:center">{{ 'Key words of the narration. Read the full text and chain at the source below.' if lang == 'en' else 'موضع الشاهد من الحديث. اقرأ النص كاملًا مع السند في المصدر أدناه.' }}</p>{% endif %}
+        {% if lang == 'en' %}<p class="translation">“{{ e.translation }}”</p><p class="small muted" style="text-align:center">{% if e.translator %}Translation: {{ e.translator }}.{% elif e.excerpt %}Translation as published on sunnah.com.{% else %}{{ t('translation_note') }}{% endif %}</p>{% endif %}
+        <dl class="entry-meta">
+          <div><dt>{{ t('collection') }}</dt><dd>{{ e.collection|tr }}</dd></div>
+          <div><dt>{{ t('reference') }}</dt><dd>{{ e.ref|tr }}</dd></div>
+          <div><dt>{{ t('number') }}</dt><dd dir="ltr">{{ e.number }}</dd></div>{% if e.inbook %}<div><dt>{{ 'In-book reference' if lang == 'en' else 'الموضع في الكتاب' }}</dt><dd dir="ltr">{{ e.inbook }}</dd></div>{% endif %}
+          {% if e.narrator %}<div><dt>{{ t('narrator') }}</dt><dd>{{ e.narrator|tr }}</dd></div><div><dt>{{ t('grading') }}</dt><dd>{{ e.grading|tr }}</dd></div>{% endif %}
+          <div><dt>{{ t('source_link') }}</dt><dd><a class="link" href="{{ e.source_url }}" dir="ltr">{{ e.source_url.replace('https://', '') }}</a></dd></div>
+        </dl>
+      </div>
+      <div class="prose" style="margin-top:40px">
+        <h2>{{ t('context') }}</h2>
+        <p>{{ e.context|tr }}</p>
+        <h2>{{ t('claim_disclaimer') }}</h2>
+        <div class="callout"><p style="margin:0">{{ e.spiritual|tr }}</p></div>
+      </div>
+    </article>
+    <aside class="aside">
+      <div class="aside-card">
+        <h3>{{ t('linked_topics') }}</h3>
+        <div class="stack">{% for s in e.topic %}{% set tp = TOPIC[s] %}<a class="row" href="{{ u('topics/' ~ s ~ '.html') }}" style="flex-wrap:nowrap"><span style="width:48px; height:48px; border-radius:8px; background:var(--sage); display:grid; place-items:center; flex-shrink:0">{{ art(tp.icon, 34) }}</span><b style="font-weight:600">{{ tp.name|tr }}</b></a>{% endfor %}</div>
+      </div>
+      <div class="aside-card">
+        <button class="btn btn-ghost btn-sm" type="button" data-save="{{ e.slug }}" data-save-title="{{ e.title|tr }}" data-save-url="library/{{ e.slug }}.html">{{ ico('bookmark', 18) }}{{ t('save_list') }}</button>
+        <p style="margin:14px 0 0"><a class="link small" href="{{ u('library/source-verification.html') }}#correction">{{ 'Dispute this source' if lang == 'en' else 'اعترض على هذا المصدر' }}</a></p>
+      </div>
+    </aside>
+  </div>
+</div>
+{% endblock %}

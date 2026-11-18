@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+{% from "macros.html" import ico with context %}
+{% block main %}
+<div class="room" data-room>
+  <div class="wrap" style="display:block">
+    <div class="emerg" role="note">{{ ico('alert', 18) }}<span>{{ t('emergency') }}</span></div>
+
+    {# Stage 1: device check #}
+    <div class="waiting" data-room-stage="check">
+      <h1 style="color:#fff; font-size:36px">{{ 'Before you join' if lang == 'en' else 'قبل الانضمام' }}</h1>
+      <p style="color:#B7BEA6">{{ 'Your link is unique to you and expires after the appointment.' if lang == 'en' else 'رابطك خاص بك وينتهي بعد الموعد.' }}</p>
+      <div class="checks">
+        <div><span class="dot" data-chk="cam"></span>{{ ico('video', 20) }}<span>{{ 'Camera' if lang == 'en' else 'الكاميرا' }}</span><span class="small" style="margin-inline-start:auto; color:#B7BEA6" data-chk-text="cam">{{ 'Checking…' if lang == 'en' else 'جارٍ الفحص…' }}</span></div>
+        <div><span class="dot" data-chk="mic"></span>{{ ico('mic', 20) }}<span>{{ 'Microphone' if lang == 'en' else 'الميكروفون' }}</span><span class="small" style="margin-inline-start:auto; color:#B7BEA6" data-chk-text="mic">{{ 'Checking…' if lang == 'en' else 'جارٍ الفحص…' }}</span></div>
+        <div><span class="dot" data-chk="net"></span>{{ ico('wifi', 20) }}<span>{{ 'Connection' if lang == 'en' else 'الاتصال' }}</span><span class="small" style="margin-inline-start:auto; color:#B7BEA6" data-chk-text="net">{{ 'Checking…' if lang == 'en' else 'جارٍ الفحص…' }}</span></div>
+      </div>
+      <label class="check" style="justify-content:center; color:#E9EBDF"><input type="checkbox" data-room-consent> {{ 'I confirm my identity and consent to this video consultation.' if lang == 'en' else 'أؤكد هويتي وأوافق على هذه الاستشارة بالفيديو.' }}</label>
+      <button class="btn btn-light" type="button" data-room-go="wait" disabled>{{ 'Enter waiting room' if lang == 'en' else 'ادخل غرفة الانتظار' }}</button>
+      <p style="margin-top:16px"><a class="link" style="color:#E2C27A; border-color:#5A5F48" href="{{ u('appointments/portal.html') }}">{{ t('portal') }}</a></p>
+    </div>
+
+    {# Stage 2: waiting room #}
+    <div class="waiting" data-room-stage="wait" hidden>
+      <div class="avatar" style="width:96px; height:96px; margin:0 auto 16px; background:#3A412C; color:#E9EBDF" aria-hidden="true">GP</div>
+      <h1 style="color:#fff; font-size:32px">{{ 'You’re in the waiting room' if lang == 'en' else 'أنت في غرفة الانتظار' }}</h1>
+      <p style="color:#B7BEA6" role="status" data-wait-status>{{ 'Your clinician will let you in shortly.' if lang == 'en' else 'سيسمح لك طبيبك بالدخول قريبًا.' }}</p>
+      <button class="btn btn-light" type="button" data-room-go="call" hidden>{{ 'Join consultation' if lang == 'en' else 'انضم إلى الاستشارة' }}</button>
+    </div>
+
+    {# Stage 3: in call #}
+    <div data-room-stage="call" hidden>
+      <div style="display:grid; grid-template-columns:minmax(0,1fr) 340px; gap:20px" class="call-grid">
+        <div>
+          <div class="stage" role="img" aria-label="{{ 'Video call in progress' if lang == 'en' else 'مكالمة فيديو جارية' }}">
+            <div class="who"><div class="avatar" style="background:#3A412C; color:#E9EBDF">GP</div><b style="color:#fff">{{ PRACTITIONERS[0].name|tr }}</b><div class="small" style="color:#B7BEA6">{{ PRACTITIONERS[0].title|tr }}</div></div>
+            <div class="self" data-self>{{ 'You' if lang == 'en' else 'أنت' }}</div>
+            <div style="position:absolute; top:14px; inset-inline-start:14px; display:flex; gap:8px"><span class="badge" style="background:#2F5A20; color:#fff">{{ ico('lock', 12) }}{{ 'Encrypted' if lang == 'en' else 'مشفّر' }}</span><span class="badge" style="background:#3A412C; color:#fff" data-timer>00:00</span><span class="badge" style="background:#3A412C; color:#fff" data-rec>{{ 'Not recording' if lang == 'en' else 'لا يتم التسجيل' }}</span></div>
+            <div data-drop hidden style="position:absolute; inset:0; background:rgba(20,22,15,.85); display:grid; place-items:center; text-align:center; padding:20px">
+              <div><h2 style="color:#fff; font-size:24px">{{ 'Connection lost' if lang == 'en' else 'انقطع الاتصال' }}</h2><p style="color:#B7BEA6">{{ 'We’re trying to reconnect. If this continues, your clinician may phone you where allowed.' if lang == 'en' else 'نحاول إعادة الاتصال، وإن استمر ذلك قد يتصل بك الطبيب هاتفيًا حيث يُسمح.' }}</p><button class="btn btn-light" type="button" data-rejoin>{{ 'Rejoin' if lang == 'en' else 'إعادة الانضمام' }}</button></div>
+            </div>
+          </div>
+          <div class="room-bar">
+            <button class="rb" type="button" aria-pressed="false" aria-label="{{ 'Mute microphone' if lang == 'en' else 'كتم الميكروفون' }}" data-toggle-btn>{{ ico('mic', 22) }}</button>
+            <button class="rb" type="button" aria-pressed="false" aria-label="{{ 'Turn off camera' if lang == 'en' else 'إيقاف الكاميرا' }}" data-toggle-btn data-cam>{{ ico('video', 22) }}</button>
+            <button class="rb end" type="button" data-room-go="end">{{ 'End call' if lang == 'en' else 'إنهاء المكالمة' }}</button>
+          </div>
+        </div>
+        <div class="room-side">
+          <div class="tabs" role="tablist">
+            <button class="tab" role="tab" aria-selected="true" data-tab="chat">{{ 'Messages' if lang == 'en' else 'الرسائل' }}</button>
+            <button class="tab" role="tab" aria-selected="false" data-tab="files">{{ 'Files' if lang == 'en' else 'الملفات' }}</button>
+            <button class="tab" role="tab" aria-selected="false" data-tab="help">{{ 'Help' if lang == 'en' else 'المساعدة' }}</button>
+          </div>
+          <div data-panel="chat" class="stack">
+            <div class="msg" style="background:#3A412C; border-color:#3A412C; color:#E9EBDF">{{ 'Hello, can you hear me clearly?' if lang == 'en' else 'مرحبًا، هل تسمعني بوضوح؟' }}</div>
+            <div data-chat-log class="stack"></div>
+            <form class="row" data-chat-form style="flex-wrap:nowrap"><label class="sr" for="chat-in">{{ 'Message' if lang == 'en' else 'رسالة' }}</label><input id="chat-in" dir="auto" style="flex:1; min-height:44px; border-radius:8px; border:1px solid #3A412C; background:#1E2216; color:#fff; padding-inline:10px; font:inherit"><button class="btn btn-light btn-sm" type="submit">{{ 'Send' if lang == 'en' else 'إرسال' }}</button></form>
+          </div>
+          <div data-panel="files" hidden class="stack">
+            <p class="small" style="color:#B7BEA6">{{ 'Share a document securely with your clinician.' if lang == 'en' else 'شارك مستندًا مع طبيبك بأمان.' }}</p>
+            <label class="btn btn-light btn-sm" style="width:fit-content">{{ ico('file', 16) }} {{ 'Choose file' if lang == 'en' else 'اختر ملفًا' }}<input type="file" hidden data-room-file></label>
+            <ul data-room-files class="small" style="padding-inline-start:18px; margin:0"></ul>
+          </div>
+          <div data-panel="help" hidden class="stack small" style="color:#E9EBDF">
+            <p>{{ 'No sound? Check your device volume and that the browser can use the microphone.' if lang == 'en' else 'لا يوجد صوت؟ تحقق من مستوى الصوت ومن سماح المتصفح باستخدام الميكروفون.' }}</p>
+            <p>{{ 'Video frozen? Switch off the camera to save bandwidth; audio will continue.' if lang == 'en' else 'تجمّد الفيديو؟ أوقف الكاميرا لتوفير البيانات، وسيستمر الصوت.' }}</p>
+            <p>{{ 'Need an interpreter or captions? Tell your clinician in the messages.' if lang == 'en' else 'تحتاج مترجمًا أو ترجمة نصية؟ أخبر طبيبك في الرسائل.' }}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    {# Stage 4: ended #}
+    <div class="waiting" data-room-stage="end" hidden>
+      <h1 style="color:#fff; font-size:32px">{{ 'Your consultation has ended' if lang == 'en' else 'انتهت استشارتك' }}</h1>
+      <p style="color:#B7BEA6">{{ 'Your clinician’s summary and next steps will appear in your patient portal.' if lang == 'en' else 'سيظهر ملخص طبيبك والخطوات التالية في بوابة المريض.' }}</p>
+      <div class="row" style="justify-content:center"><a class="btn btn-light" href="{{ u('appointments/portal.html') }}#summaries">{{ 'View summary' if lang == 'en' else 'عرض الملخص' }}</a><a class="btn" style="color:#fff; border-color:#5A5F48" href="{{ u('appointments/book.html') }}#follow-up">{{ 'Book a follow-up' if lang == 'en' else 'احجز متابعة' }}</a></div>
+      <form data-feedback class="stack" style="max-width:420px; margin:32px auto 0; text-align:start">
+        <fieldset style="border:0; padding:0; margin:0"><legend style="color:#fff; font-weight:600; margin-bottom:8px">{{ 'How was your consultation?' if lang == 'en' else 'كيف كانت استشارتك؟' }}</legend>
+        <div class="chips">{% for i in range(1, 6) %}<button class="chip" type="button" aria-pressed="false" data-rate="{{ i }}" style="background:#2A2F20; color:#fff; border-color:#3A412C">{{ i }}</button>{% endfor %}</div></fieldset>
+        <p class="small" data-feedback-msg role="status" style="color:#B7BEA6"></p>
+      </form>
+    </div>
+  </div>
+</div>
+<style>@media (max-width:1000px){.pmc .call-grid{grid-template-columns:minmax(0,1fr) !important}}</style>
+{% endblock %}

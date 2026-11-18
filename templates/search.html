@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% from "macros.html" import ico, page_head with context %}
+{% block main %}
+{% call page_head(title|tr, desc|tr, crumbs) %}
+<form class="search-box" role="search" data-search-page style="max-width:760px; margin-top:24px"><label class="sr" for="sq">{{ t('search') }}</label><input id="sq" name="q" type="search" dir="auto" autocomplete="off" placeholder="{{ t('search_ph') }}"><button class="btn btn-primary" type="submit">{{ t('search') }}</button></form>
+<p class="small muted" style="margin-top:10px">{{ 'Arabic search ignores vowel marks and letter variants, so الحبه السوداء finds الحبة السوداء.' if lang == 'en' else 'يتجاهل البحث العربي التشكيل واختلاف صور الحروف، فكلمة «الحبه السوداء» تجد «الحبة السوداء».' }}</p>
+{% endcall %}
+<div class="wrap layout-filter">
+  <form class="filters" data-search-facets aria-label="{{ t('filter') }}">
+    <fieldset><legend>{{ t('type') }}</legend>
+      {% for k, en, ar in [('topic','Foods and remedies','الأطعمة والعلاجات'),('entry','Hadith and Qur’an','الحديث والقرآن'),('condition','Health A–Z','الصحة من أ إلى ي'),('product','Products','المنتجات'),('service','Services','الخدمات'),('article','Articles','المقالات'),('page','Pages','الصفحات')] %}
+      <label class="check"><input type="checkbox" name="k" value="{{ k }}" checked> {{ en if lang == 'en' else ar }}</label>{% endfor %}
+    </fieldset>
+    <fieldset><legend>{{ t('l_science') }}</legend>
+      <select name="g" style="width:100%; min-height:44px; border:1px solid var(--sage-mid); border-radius:8px; padding-inline:10px; font:inherit; background:#fff"><option value="">{{ t('all') }}</option>{% for g in [3,2,1,0] %}<option value="{{ g }}">{{ GRADE[g]|tr }}</option>{% endfor %}</select>
+    </fieldset>
+    <p class="small muted">{{ 'Results never suggest a diagnosis or a product as a cure.' if lang == 'en' else 'لا تقترح النتائج تشخيصًا ولا منتجًا علاجًا شافيًا.' }}</p>
+  </form>
+  <div>
+    <p class="muted" data-search-count role="status"></p>
+    <div data-search-results></div>
+  </div>
+</div>
+{% endblock %}

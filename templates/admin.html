@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% from "macros.html" import ico, page_head with context %}
+{% set roles = [
+  ('super', 'Super admin', 'مدير النظام', ['config','audit','content','commerce','booking','clinical_meta']),
+  ('scholar', 'Islamic scholar', 'العالم الشرعي', ['content','sources']),
+  ('medical', 'Medical editor', 'المحرر الطبي', ['content','medical']),
+  ('pharm', 'Pharmacist / regulatory', 'الصيدلي / التنظيمي', ['products','claims']),
+  ('editor', 'Content editor', 'المحرر', ['content']),
+  ('commerce', 'Commerce manager', 'مدير المتجر', ['commerce','products']),
+  ('booking', 'Booking coordinator', 'منسق الحجز', ['booking']),
+  ('clinician', 'Clinician', 'الطبيب', ['clinical','booking']),
+  ('support', 'Support agent', 'وكيل الدعم', ['orders'])] %}
+{% set modules = [
+  ('content','Editorial queue','قائمة التحرير'),('sources','Source verification','التحقق من المصادر'),('medical','Medical review','المراجعة الطبية'),
+  ('products','Product catalogue','كتالوج المنتجات'),('claims','Claims approval','اعتماد الادعاءات'),('commerce','Orders, inventory and returns','الطلبات والمخزون والمرتجعات'),
+  ('orders','Order support (no health data)','دعم الطلبات (بلا بيانات صحية)'),('booking','Schedules (no clinical notes)','الجداول (بلا ملاحظات سريرية)'),
+  ('clinical','Patient records','سجلات المرضى'),('config','Platform settings and roles','إعدادات المنصة والأدوار'),('audit','Audit log','سجل التدقيق')] %}
+{% block main %}
+{% call page_head(title|tr, desc|tr, crumbs) %}{% endcall %}
+<section style="padding-top:40px" data-admin>
+  <div class="wrap">
+    <div class="alert warn" style="margin-bottom:24px">{{ ico('info', 20) }}<p>{{ 'Demonstration of least-privilege access (spec §18). Pick a role to see which modules it can open. Real access is enforced on the server.' if lang == 'en' else 'عرض توضيحي لمبدأ أقل الصلاحيات. اختر دورًا لترى الوحدات المتاحة له، والصلاحيات الفعلية تُفرض على الخادم.' }}</p></div>
+    <div class="role-switch chips" role="group" aria-label="{{ 'Role' if lang == 'en' else 'الدور' }}">
+      {% for id, en, ar, mods in roles %}<button class="chip" type="button" aria-pressed="{{ 'true' if loop.first else 'false' }}" data-role="{{ id }}" data-mods="{{ mods|join(',') }}">{{ en if lang == 'en' else ar }}</button>{% endfor %}
+    </div>
+    <div class="grid-3" data-modules>
+      {% for id, en, ar in modules %}
+      <div class="module" data-module="{{ id }}"><h3>{{ en if lang == 'en' else ar }}<span data-lock>{{ ico('lock', 16) }}</span></h3><p class="small" data-state style="margin:8px 0 0"></p></div>
+      {% endfor %}
+    </div>
+    <h2 style="font-size:28px; margin:56px 0 16px">{{ 'Approval queue' if lang == 'en' else 'قائمة الاعتماد' }}</h2>
+    <div class="table-wrap"><table class="table">
+      <thead><tr><th scope="col">{{ 'Item' if lang == 'en' else 'العنصر' }}</th><th scope="col">{{ 'Scholar' if lang == 'en' else 'الشرعي' }}</th><th scope="col">{{ 'Medical' if lang == 'en' else 'الطبي' }}</th><th scope="col">{{ 'Regulatory' if lang == 'en' else 'التنظيمي' }}</th><th scope="col">{{ t('status') }}</th></tr></thead>
+      <tbody>
+        {% for e in ENTRIES %}<tr><td>{{ e.title|tr }}</td><td><span class="badge warn">{{ 'Pending' if lang == 'en' else 'معلّق' }}</span></td><td>—</td><td>—</td><td>{{ 'Not published' if lang == 'en' else 'غير منشور' }}</td></tr>{% endfor %}
+        {% for tp in TOPICS[:4] %}<tr><td>{{ tp.name|tr }}</td><td><span class="badge warn">{{ 'Pending' if lang == 'en' else 'معلّق' }}</span></td><td><span class="badge warn">{{ 'Pending' if lang == 'en' else 'معلّق' }}</span></td><td>{% if tp.products %}<span class="badge warn">{{ 'Pending' if lang == 'en' else 'معلّق' }}</span>{% else %}—{% endif %}</td><td>{{ 'Draft preview' if lang == 'en' else 'مسودة للمعاينة' }}</td></tr>{% endfor %}
+        <tr><td>{{ PRODUCT['black-seed-capsules'].name|tr }}</td><td>—</td><td><span class="badge warn">{{ 'Pending' if lang == 'en' else 'معلّق' }}</span></td><td><span class="badge danger">{{ 'Blocked: classification' if lang == 'en' else 'محظور: التصنيف' }}</span></td><td>{{ 'Not for sale' if lang == 'en' else 'غير معروض' }}</td></tr>
+      </tbody>
+    </table></div>
+    <h2 style="font-size:28px; margin:56px 0 16px">{{ 'Launch gates (spec §23)' if lang == 'en' else 'بوابات الإطلاق' }}</h2>
+    <div class="grid-4">
+      {% for ph, en, ar, gate_en, gate_ar in [(1,'Foundation','الأساس','Scholar and medical QA, accessibility','مراجعة شرعية وطبية، إمكانية الوصول'),(2,'Commerce','التجارة','Product claims compliance, payment security','امتثال ادعاءات المنتجات، أمن الدفع'),(3,'Clinic','العيادة','Licences, privacy and clinical governance','التراخيص والخصوصية والحوكمة السريرية'),(4,'Research and scale','البحث والتوسع','Scientific and regulatory approvals','الموافقات العلمية والتنظيمية')] %}
+      <div class="module"><h3>{{ ph }}. {{ en if lang == 'en' else ar }}</h3><p class="small muted" style="margin:8px 0 10px">{{ gate_en if lang == 'en' else gate_ar }}</p><span class="badge {{ 'warn' if ph == 1 else 'line' }}">{{ ('In review' if lang == 'en' else 'قيد المراجعة') if ph == 1 else ('Not started' if lang == 'en' else 'لم يبدأ') }}</span></div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+<script id="admin-i18n" type="application/json">{{ {"open": ('Can open' if lang == 'en' else 'متاح'), "locked": ('No access' if lang == 'en' else 'لا صلاحية')}|tojson }}</script>
+{% endblock %}

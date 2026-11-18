@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% from "macros.html" import ico, page_head with context %}
+{% block main %}
+{% call page_head(title|tr, desc|tr, crumbs) %}{% endcall %}
+<section style="padding-top:40px"><div class="wrap">
+  <h2 style="font-size:26px; margin-bottom:16px">{{ 'Webinars and workshops' if lang == 'en' else 'الندوات وورش العمل' }}</h2>
+  <div class="event-list">{% for ev in EVENTS %}<div class="event-row"><div><h3>{{ ev.title|tr }}</h3><p class="small muted">{{ ev.when|tr }}</p></div><a class="btn btn-ghost btn-sm" href="#register">{{ 'Register interest' if lang == 'en' else 'سجّل اهتمامك' }}</a></div>{% endfor %}</div>
+  <h2 style="font-size:26px; margin:48px 0 16px">{{ 'Courses' if lang == 'en' else 'الدورات' }}</h2>
+  <div class="event-list">{% for c in COURSES %}<div class="event-row"><div><h3>{{ c.title|tr }}</h3><p class="small muted">{{ c.level|tr }} · {{ c.lessons }} {{ 'lessons' if lang == 'en' else 'دروس' }} · {{ c.hours }} {{ 'hours' if lang == 'en' else 'ساعات' }}</p></div><a class="btn btn-ghost btn-sm" href="{{ u('education/courses.html') }}">{{ 'Course details' if lang == 'en' else 'تفاصيل الدورة' }}</a></div>{% endfor %}</div>
+  <div id="register" class="form-layout" style="margin-top:56px">
+    <form class="wiz-panel stack" data-demo-form data-kind="event" data-ok="{{ f.ok|tr }}" novalidate>
+      <h2 style="font-size:24px">{{ f.title|tr }}</h2>
+      <div class="form-grid">
+        <label class="field full">{{ 'Event or course' if lang == 'en' else 'الفعالية أو الدورة' }}<select name="event" required>{% for ev in EVENTS %}<option>{{ ev.title|tr }}</option>{% endfor %}{% for c in COURSES %}<option>{{ c.title|tr }}</option>{% endfor %}</select></label>
+        <label class="field">{{ t('full_name') }}<input name="name" required autocomplete="name"><span class="err" aria-live="polite"></span></label>
+        <label class="field">{{ t('email') }}<input name="email" type="email" dir="ltr" required autocomplete="email"><span class="err" aria-live="polite"></span></label>
+        <label class="field">{{ t('language') }}<select name="lang"><option>{{ 'English' if lang == 'en' else 'الإنجليزية' }}</option><option>{{ 'Arabic' if lang == 'en' else 'العربية' }}</option></select></label>
+      </div>
+      <div><button class="btn btn-primary" type="submit">{{ f.submit|tr }}</button></div>
+      <p class="small" data-form-msg role="status"></p>
+    </form>
+    <div class="stack"><div class="aside-card"><h3>{{ 'Accessibility' if lang == 'en' else 'إمكانية الوصول' }}</h3><p>{{ 'Webinars have live captions in English and Arabic, and recordings are shared with registered attendees.' if lang == 'en' else 'تتضمن الندوات ترجمة نصية مباشرة بالعربية والإنجليزية، وتُرسل التسجيلات للمسجّلين.' }}</p></div>
+      <div class="aside-card"><h3>{{ 'Certificates' if lang == 'en' else 'الشهادات' }}</h3><p>{{ 'We issue attendance certificates only where a course is formally accredited.' if lang == 'en' else 'لا نصدر شهادات حضور إلا للدورات المعتمدة رسميًا.' }}</p></div></div>
+  </div>
+</div></section>
+{% endblock %}

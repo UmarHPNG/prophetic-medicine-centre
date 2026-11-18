@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% from "macros.html" import ico, page_head, photo with context %}
+{% block main %}
+{% call page_head(title|tr, desc|tr, crumbs) %}<div class="row" style="margin-top:20px"><span class="badge warn">{{ ico('calendar', 14) }}{{ 'Opening soon' if lang == 'en' else 'يفتتح قريبًا' }}</span></div>{% endcall %}
+<div class="wrap">
+  <div class="doc doc-2" style="--aside:340px">
+    <article class="prose">
+      <h2>{{ 'What you’ll find here' if lang == 'en' else 'ما ستجده هنا' }}</h2>
+      <p>{{ 'Our first centre brings together a clinic for licensed assessments, a hijama room run to strict infection-control standards, and a shop where you can see and buy our tested products in person.' if lang == 'en' else 'يجمع مركزنا الأول عيادةً للتقييمات المرخّصة، وغرفةً للحجامة تعمل وفق معايير صارمة لمكافحة العدوى، ومتجرًا يمكنك فيه معاينة منتجاتنا المفحوصة وشراؤها.' }}</p>
+      <div class="grid-2" style="margin:24px 0">
+        <div class="panel-photo" style="height:220px">{{ photo('clinic') }}</div>
+        <div class="panel-photo" style="height:220px">{{ photo('honey-jars') }}</div>
+      </div>
+      <h2>{{ 'Services at this centre' if lang == 'en' else 'الخدمات في هذا المركز' }}</h2>
+      <ul>{% for s in SERVICES if s.inperson %}<li><a class="link" href="{{ u('assessment/' ~ s.slug ~ '.html') }}">{{ s.name|tr }}</a></li>{% endfor %}<li>{{ 'Shop and order collection' if lang == 'en' else 'المتجر واستلام الطلبات' }}</li></ul>
+      <h2>{{ 'Accessibility' if lang == 'en' else 'إمكانية الوصول' }}</h2>
+      <p>{{ 'Step-free access, an accessible toilet and separate prayer rooms for men and women. Tell us when you book if you need any help on arrival.' if lang == 'en' else 'مداخل بلا درج، ودورة مياه مهيّأة، ومصليات منفصلة للرجال والنساء. أخبرنا عند الحجز إن احتجت أي مساعدة عند وصولك.' }}</p>
+      <h2>{{ 'Address and opening hours' if lang == 'en' else 'العنوان وساعات العمل' }}</h2>
+      <p>{{ 'We publish the address, map and opening hours on this page on the day the centre opens. Sign up and we’ll tell you first.' if lang == 'en' else 'ننشر العنوان والخريطة وساعات العمل في هذه الصفحة يوم افتتاح المركز. سجّل لتكون أول من يعلم.' }}</p>
+    </article>
+    <aside class="aside">
+      <div class="aside-card">
+        <h3>{{ 'Get opening news' if lang == 'en' else 'تلقَّ أخبار الافتتاح' }}</h3>
+        <p>{{ 'One email, on the day we open.' if lang == 'en' else 'رسالة واحدة يوم الافتتاح.' }}</p>
+        <form class="stack" data-demo-form novalidate>
+          <label class="field">{{ t('email') }}<input name="email" type="email" dir="ltr" required autocomplete="email"></label>
+          <button class="btn btn-primary" type="submit">{{ 'Notify me' if lang == 'en' else 'أبلغني' }}</button>
+          <p class="small" data-form-msg role="status"></p>
+        </form>
+      </div>
+      <div class="aside-card dark"><h3>{{ 'See a clinician now' if lang == 'en' else 'قابل طبيبًا الآن' }}</h3><p>{{ 'Online consultations are available today, in English or Arabic.' if lang == 'en' else 'الاستشارات عن بُعد متاحة اليوم، بالعربية أو الإنجليزية.' }}</p><a class="btn btn-light" style="width:100%" href="{{ u('appointments/book.html') }}">{{ t('book_online') }}</a></div>
+    </aside>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% from "macros.html" import ico, page_head with context %}
+{% block main %}
+{% call page_head(title|tr, desc|tr, crumbs) %}{% endcall %}
+<section style="padding-top:40px"><div class="wrap form-layout">
+  <div class="wiz-panel stack">
+    <h2 style="font-size:24px">{{ 'Subscribe' if lang == 'en' else 'اشترك' }}</h2>
+    <form class="stack" data-newsletter novalidate>
+      <label class="field">{{ t('email') }}<input type="email" dir="ltr" required autocomplete="email"></label>
+      <label class="check"><input type="checkbox" data-news-consent> {{ 'I agree to receive the newsletter. I can unsubscribe at any time.' if lang == 'en' else 'أوافق على تلقي النشرة، ويمكنني إلغاء الاشتراك في أي وقت.' }}</label>
+      <div><button class="btn btn-primary" type="submit">{{ 'Subscribe' if lang == 'en' else 'اشترك' }}</button></div>
+      <p class="small" data-news-msg role="status"></p>
+    </form>
+  </div>
+  <div class="stack">
+    <div class="aside-card"><h3>{{ 'What you’ll get' if lang == 'en' else 'ما ستحصل عليه' }}</h3><ul class="plain-list"><li>{{ 'One email a month, in English or Arabic' if lang == 'en' else 'رسالة واحدة شهريًا بالعربية أو الإنجليزية' }}</li><li>{{ 'New articles and studies we have reviewed' if lang == 'en' else 'المقالات الجديدة والدراسات التي راجعناها' }}</li><li>{{ 'Seasonal guides for Ramadan and Hajj' if lang == 'en' else 'أدلة موسمية لرمضان والحج' }}</li><li>{{ 'Event dates before anyone else' if lang == 'en' else 'مواعيد الفعاليات قبل غيرك' }}</li></ul></div>
+    <div class="aside-card"><h3>{{ 'Your data' if lang == 'en' else 'بياناتك' }}</h3><p>{{ 'We use your email only for the newsletter, never for health data or advertising.' if lang == 'en' else 'نستخدم بريدك للنشرة فقط، ولا نربطه أبدًا ببيانات صحية أو إعلانات.' }} <a class="link" href="{{ u('support/privacy.html') }}">{{ 'Privacy notice' if lang == 'en' else 'إشعار الخصوصية' }}</a></p></div>
+  </div>
+</div></section>
+{% endblock %}

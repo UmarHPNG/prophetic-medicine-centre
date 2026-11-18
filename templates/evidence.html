@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% from "macros.html" import ico, page_head, grade with context %}
+{% block main %}
+{% call page_head(title|tr, desc|tr, crumbs) %}{% endcall %}
+<section style="padding-top:40px">
+  <div class="wrap">
+    <div class="row between" style="margin-bottom:24px">
+      <div class="chips" role="group" aria-label="{{ t('filter') }}" data-filter-group="grade">
+        <button class="chip" type="button" aria-pressed="true" data-filter="all">{{ t('all') }}</button>
+        {% for g in [3,2,1,0] %}<button class="chip" type="button" aria-pressed="false" data-filter="{{ g }}">{{ GRADE[g]|tr }}</button>{% endfor %}
+      </div>
+      <span class="row" style="gap:20px"><a class="link" href="{{ u('research/studies/index.html') }}">{{ 'Read the studies' if lang == 'en' else 'اقرأ الدراسات' }}</a><a class="link" href="{{ u('research/evidence-ratings.html') }}">{{ t('how_rate') }}</a></span>
+    </div>
+    <div class="table-wrap"><table class="table">
+      <thead><tr><th scope="col">{{ 'Topic' if lang == 'en' else 'الموضوع' }}</th><th scope="col">{{ t('outcome') }}</th><th scope="col">{{ t('certainty') }}</th><th scope="col">{{ t('what_means') }}</th></tr></thead>
+      <tbody data-filter-list>
+        {% for tp in TOPICS %}{% for r in tp.evidence %}<tr data-grade="{{ r.g }}"><td><a class="link" href="{{ u('topics/' ~ tp.slug ~ '.html') }}">{{ tp.name|tr }}</a></td><td>{{ r.o|tr }}</td><td>{{ grade(r.g) }}</td><td>{{ r.n|tr }}</td></tr>{% endfor %}{% endfor %}
+      </tbody>
+    </table></div>
+    <p class="muted small" data-filter-empty hidden>{{ t('no_results') }}</p>
+  </div>
+</section>
+{% endblock %}

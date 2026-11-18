@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% from "macros.html" import ico, breadcrumbs with context %}
+{% block main %}
+<div class="wrap" style="padding-top:28px">
+  {{ breadcrumbs(crumbs, title|tr) }}
+  <div class="row between" style="margin-top:16px"><h1 style="font-size:clamp(34px,4vw,52px)">{{ title|tr }}</h1><span class="badge">{{ ico('shield', 14) }}{{ 'Signed in as: Clinician (sample)' if lang == 'en' else 'مسجّل الدخول بصفة: طبيب (نموذج)' }}</span></div>
+  <p class="lock" style="margin-top:12px">{{ ico('lock', 16) }}{{ 'Every record you open is written to the audit log with a reason.' if lang == 'en' else 'يُسجَّل كل سجل تفتحه في سجل التدقيق مع السبب.' }}</p>
+</div>
+<div class="wrap app" data-tabs-app>
+  <nav class="side-nav" aria-label="{{ 'Dashboard' if lang == 'en' else 'لوحة التحكم' }}">
+    {% for id, en, ar in [('schedule','Today’s schedule','جدول اليوم'),('intake','Intake review','مراجعة النموذج'),('encounter','Encounter notes','ملاحظات المقابلة'),('referrals','Referrals','الإحالات'),('tasks','Follow-up tasks','مهام المتابعة'),('audit','Audit history','سجل التدقيق')] %}
+    <button type="button" data-app-tab="{{ id }}" {% if loop.first %}aria-current="page"{% endif %}>{{ en if lang == 'en' else ar }}</button>
+    {% endfor %}
+  </nav>
+  <div>
+    <section data-app-panel="schedule" style="padding:0">
+      <div class="panel-head"><h2>{{ 'Today’s schedule' if lang == 'en' else 'جدول اليوم' }}</h2><span class="small muted">{{ 'Times in Asia/Riyadh' if lang == 'en' else 'الأوقات بتوقيت الرياض' }}</span></div>
+      <div class="table-wrap"><table class="table">
+        <thead><tr><th scope="col">{{ 'Time' if lang == 'en' else 'الوقت' }}</th><th scope="col">{{ 'Patient' if lang == 'en' else 'المريض' }}</th><th scope="col">{{ t('b_service') }}</th><th scope="col">{{ 'Eligibility' if lang == 'en' else 'الأهلية' }}</th><th scope="col">{{ 'Intake' if lang == 'en' else 'النموذج' }}</th><th></th></tr></thead>
+        <tbody>
+          {% for time, pt, svc, el, intake in [('09:30','Patient A','remedy-safety','SA','done'),('10:00','Patient B','general','SA','done'),('11:00','Patient C','interactions','AE','missing'),('14:15','Patient D (guardian)','general','SA','done')] %}
+          <tr><td dir="ltr">{{ time }}</td><td>{{ pt if lang == 'en' else pt.replace('Patient', 'مريض').replace('(guardian)', '(مع وليّ أمر)') }}</td><td>{% for c in CONSULT_CATS if c.slug == svc %}{{ c.name|tr }}{% endfor %}</td>
+            <td><span class="badge ok">{{ ico('check', 12) }}{{ el }}</span></td>
+            <td>{% if intake == 'done' %}<span class="badge ok">{{ 'Complete' if lang == 'en' else 'مكتمل' }}</span>{% else %}<span class="badge warn">{{ 'Missing' if lang == 'en' else 'ناقص' }}</span>{% endif %}</td>
+            <td><a class="btn btn-ghost btn-sm" href="{{ u('online-consultation/room.html') }}">{{ 'Start' if lang == 'en' else 'ابدأ' }}</a></td></tr>
+          {% endfor %}
+        </tbody>
+      </table></div>
+    </section>
+    <section data-app-panel="intake" hidden style="padding:0">
+      <div class="panel-head"><h2>{{ 'Intake review: Patient A' if lang == 'en' else 'مراجعة النموذج: مريض أ' }}</h2><span class="badge danger">{{ ico('alert', 12) }}{{ 'Interaction flag' if lang == 'en' else 'تنبيه تداخل' }}</span></div>
+      <dl class="kv">
+        <div><dt>{{ t('reason') }}</dt><dd>{{ 'Wants to start black seed oil capsules' if lang == 'en' else 'يرغب في البدء بكبسولات زيت الحبة السوداء' }}</dd></div>
+        <div><dt>{{ t('medicines') }}</dt><dd>{{ 'Warfarin 5 mg' if lang == 'en' else 'وارفارين 5 ملغ' }}</dd></div>
+        <div><dt>{{ t('allergies') }}</dt><dd>{{ 'None known' if lang == 'en' else 'لا يوجد معروف' }}</dd></div>
+        <div><dt>{{ 'Red flags' if lang == 'en' else 'الأعراض الخطرة' }}</dt><dd>{{ 'None reported' if lang == 'en' else 'لم يُبلغ عن أي منها' }}</dd></div>
+      </dl>
+      <div class="alert warn" style="margin-top:20px">{{ ico('info', 20) }}<p>{{ 'Decision support only. The system never diagnoses or recommends a product from symptoms.' if lang == 'en' else 'دعم للقرار فقط، فالنظام لا يشخّص ولا يوصي بمنتج بناءً على الأعراض.' }}</p></div>
+    </section>
+    <section data-app-panel="encounter" hidden style="padding:0">
+      <div class="panel-head"><h2>{{ 'Encounter notes' if lang == 'en' else 'ملاحظات المقابلة' }}</h2></div>
+      <form class="stack" data-demo-form novalidate>
+        <div class="form-grid">
+          <label class="field full">{{ 'History and findings' if lang == 'en' else 'التاريخ والنتائج' }}<textarea required></textarea></label>
+          <label class="field full">{{ 'Advice given' if lang == 'en' else 'النصيحة المقدّمة' }}<textarea required></textarea></label>
+          <label class="field">{{ 'Reading to share' if lang == 'en' else 'قراءات للمشاركة' }}<select multiple style="min-height:110px">{% for tp in TOPICS[:8] %}<option>{{ tp.name|tr }}</option>{% endfor %}</select></label>
+          <label class="field">{{ 'Follow-up' if lang == 'en' else 'المتابعة' }}<select><option>{{ 'None' if lang == 'en' else 'لا يوجد' }}</option><option>{{ '2 weeks' if lang == 'en' else 'أسبوعان' }}</option><option>{{ '1 month' if lang == 'en' else 'شهر' }}</option></select></label>
+        </div>
+        <div class="row"><button class="btn btn-primary" type="submit">{{ 'Sign and send summary' if lang == 'en' else 'وقّع وأرسل الملخص' }}</button></div>
+        <p class="small" data-form-msg role="status"></p>
+      </form>
+    </section>
+    <section data-app-panel="referrals" hidden style="padding:0">
+      <div class="panel-head"><h2>{{ 'Referrals' if lang == 'en' else 'الإحالات' }}</h2></div>
+      <div class="table-wrap"><table class="table"><thead><tr><th scope="col">{{ 'Patient' if lang == 'en' else 'المريض' }}</th><th scope="col">{{ 'To' if lang == 'en' else 'إلى' }}</th><th scope="col">{{ t('status') }}</th></tr></thead><tbody><tr><td>{{ 'Patient B' if lang == 'en' else 'مريض ب' }}</td><td>{{ 'Gastroenterology' if lang == 'en' else 'أمراض الجهاز الهضمي' }}</td><td><span class="badge warn">{{ 'Sent' if lang == 'en' else 'أُرسلت' }}</span></td></tr></tbody></table></div>
+    </section>
+    <section data-app-panel="tasks" hidden style="padding:0">
+      <div class="panel-head"><h2>{{ 'Follow-up tasks' if lang == 'en' else 'مهام المتابعة' }}</h2></div>
+      {% for x in (['Review Patient B blood results','Reply to 2 secure messages','Complete Patient C intake reminder'] if lang == 'en' else ['مراجعة تحاليل دم المريض ب','الرد على رسالتين آمنتين','تذكير المريض ج بإكمال النموذج']) %}<label class="check"><input type="checkbox"> {{ x }}</label>{% endfor %}
+    </section>
+    <section data-app-panel="audit" hidden style="padding:0">
+      <div class="panel-head"><h2>{{ 'Audit history' if lang == 'en' else 'سجل التدقيق' }}</h2></div>
+      <div class="table-wrap"><table class="table"><thead><tr><th scope="col">{{ 'Actor' if lang == 'en' else 'المستخدم' }}</th><th scope="col">{{ 'Event' if lang == 'en' else 'الحدث' }}</th><th scope="col">{{ 'Record' if lang == 'en' else 'السجل' }}</th><th scope="col">{{ 'Purpose' if lang == 'en' else 'الغرض' }}</th><th scope="col">{{ 'Time' if lang == 'en' else 'الوقت' }}</th></tr></thead>
+      <tbody data-audit><tr><td>{{ 'You' if lang == 'en' else 'أنت' }}</td><td>{{ 'Viewed intake' if lang == 'en' else 'اطّلع على النموذج' }}</td><td dir="ltr">PR-0001</td><td>{{ 'Consultation' if lang == 'en' else 'استشارة' }}</td><td dir="ltr">09:12</td></tr></tbody></table></div>
+    </section>
+  </div>
+</div>
+{% endblock %}

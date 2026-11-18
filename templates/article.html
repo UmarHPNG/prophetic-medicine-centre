@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% from "macros.html" import ico, page_head, sid with context %}
+{% block schema %}<script type="application/ld+json">{{ {"@context":"https://schema.org","@type":"Article","headline":a.title|tr,"description":a.dek|tr,"inLanguage":lang,"author":{"@type":"Organization","name":t('brand')},"publisher":{"@type":"Organization","name":t('brand')},"datePublished":(a.date or "2026-11-18")}|tojson }}</script>{% endblock %}
+{% block main %}
+{% call page_head(a.title|tr, a.dek|tr, crumbs) %}
+<div class="row" style="margin-top:20px"><span class="badge">{{ SERIES[a.series]|tr }}</span><span class="small muted">{{ 'By the PMC editorial team. Reviewed by our medical editor.' if lang == 'en' else 'بقلم فريق التحرير في المركز. راجعه المحرر الطبي.' }}</span></div>
+{% endcall %}
+<div class="wrap">
+  <div class="doc doc-2" style="--aside:300px">
+    <article class="prose">
+      {% for s in a.body %}<h2 id="{{ sid(s.h) }}">{{ s.h|tr }}</h2>{% for p in s.p %}<p>{{ p|tr }}</p>{% endfor %}{% if s.ul %}<ul>{% for li in s.ul %}<li>{{ li|tr }}</li>{% endfor %}</ul>{% endif %}{% endfor %}
+      <div class="article-foot">
+        <dl class="kv">
+          <div><dt>{{ 'Published' if lang == 'en' else 'تاريخ النشر' }}</dt><dd dir="ltr">{{ a.date or '2026-11-18' }}</dd></div>
+          <div><dt>{{ 'Medical review' if lang == 'en' else 'المراجعة الطبية' }}</dt><dd>{{ 'Medical editor' if lang == 'en' else 'المحرر الطبي' }}, <span dir="ltr">{{ a.date or '2026-11-18' }}</span></dd></div>
+          <div><dt>{{ 'Next review' if lang == 'en' else 'المراجعة التالية' }}</dt><dd>{{ 'November 2027' if lang == 'en' else 'نوفمبر 2027' }}</dd></div>
+        </dl>
+        {% if a.refs %}<h2 style="font-size:20px; margin-top:28px">{{ t('references') }}</h2>
+        <ol class="small" style="padding-inline-start:20px; line-height:1.8">{% for r in a.refs %}{% set kind, slug = r.split(':') %}{% if kind == 'study' %}{% set st = STUDY_BY_SLUG[slug] %}<li><span dir="ltr" lang="en">{{ st.authors.split(',')[0] }} et al. <i>{{ st.journal }}</i>, {{ st.year }}.</span> <a class="link" href="{{ u('research/studies/' ~ slug ~ '.html') }}">{{ 'Our summary' if lang == 'en' else 'ملخصنا' }}</a></li>{% else %}{% set e = ENTRY[slug] %}<li>{{ e.collection|tr }}, {{ e.ref|tr }}. <a class="link" href="{{ u('library/' ~ slug ~ '.html') }}">{{ 'Library entry' if lang == 'en' else 'في المكتبة' }}</a></li>{% endif %}{% endfor %}</ol>{% endif %}
+        <p class="small muted">{{ 'Disclosure: the Centre sells some foods mentioned in its articles. Editorial content is written and reviewed separately from the shop, and product links are always labelled.' if lang == 'en' else 'إفصاح: يبيع المركز بعض الأطعمة المذكورة في مقالاته. ويُكتب المحتوى التحريري ويُراجع بمعزل عن المتجر، وتُوسَم روابط المنتجات دائمًا.' }}</p>
+      </div>
+    </article>
+    <aside class="aside">
+      {% if a.topic %}<div class="aside-card"><h3>{{ t('related_topics') }}</h3><div class="links-list"><a href="{{ u('topics/' ~ a.topic ~ '.html') }}">{{ TOPIC[a.topic].name|tr }}{{ ico('next', 16, 'flip') }}</a></div></div>{% endif %}
+      <div class="aside-card dark"><h3>{{ t('discuss') }}</h3><p>{{ t('discuss_d') }}</p><a class="btn btn-light" style="width:100%" href="{{ u('appointments/book.html') }}">{{ t('book_online') }}</a></div>
+      <div class="aside-card"><button class="btn btn-ghost btn-sm" type="button" data-save="art-{{ a.slug }}" data-save-title="{{ a.title|tr }}" data-save-url="education/{{ a.slug }}.html">{{ ico('bookmark', 18) }}{{ t('save_list') }}</button></div>
+    </aside>
+  </div>
+</div>
+{% endblock %}

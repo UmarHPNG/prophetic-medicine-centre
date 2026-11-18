@@ -1,0 +1,4 @@
+{% from "macros.html" import art %}
+<div hidden data-art-templates>
+{% for k in ['seed','honey','dates','olive','fig','barley','oil','capsule','soap','book','gift','water'] %}<template data-art="{{ k }}">{{ art(k, 48) }}</template>{% endfor %}
+</div>

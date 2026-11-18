@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% from "macros.html" import ico, page_head, grade, art with context %}
+{% block schema %}<script type="application/ld+json">{{ {"@context":"https://schema.org","@type":"MedicalWebPage","about":{"@type":"MedicalCondition","name":c.name|tr},"inLanguage":lang,"lastReviewed":"2026-11-18"}|tojson }}</script>{% endblock %}
+{% block main %}
+{% call page_head(c.name|tr, c.overview|tr, crumbs) %}{% endcall %}
+<div class="wrap">
+  <div class="doc doc-2" style="--aside:320px">
+    <article class="prose">
+      <h2>{{ 'Common symptoms' if lang == 'en' else 'الأعراض الشائعة' }}</h2>
+      <ul>{% for s in c.symptoms %}<li>{{ s|tr }}</li>{% endfor %}</ul>
+      <h2>{{ 'Get urgent help if you have' if lang == 'en' else 'اطلب مساعدة عاجلة إن كنت تعاني' }}</h2>
+      <div class="alert danger" style="margin-bottom:18px">{{ ico('alert', 20) }}<div><ul style="margin:0; padding-inline-start:18px">{% for s in c.urgent %}<li>{{ s|tr }}</li>{% endfor %}</ul><p style="margin-top:8px"><b>{{ 'Call your local emergency number.' if lang == 'en' else 'اتصل برقم الطوارئ المحلي.' }}</b></p></div></div>
+      <h2>{{ 'Usual medical care' if lang == 'en' else 'الرعاية الطبية المعتادة' }}</h2>
+      <p>{{ c.care|tr }}</p>
+      <h2>{{ 'Where traditional foods and remedies fit' if lang == 'en' else 'موضع الأطعمة والعلاجات التقليدية' }}</h2>
+      <p>{{ c.role|tr }}</p>
+      <div class="table-wrap"><table class="ev-table"><thead><tr><th scope="col">{{ 'Food or remedy' if lang == 'en' else 'الغذاء أو العلاج' }}</th><th scope="col">{{ t('certainty') }}</th><th scope="col">{{ t('what_means') }}</th></tr></thead>
+      <tbody>{% for s in c.topics %}{% set tp = TOPIC[s] %}<tr><td><a class="link" href="{{ u('topics/' ~ s ~ '.html') }}">{{ tp.name|tr }}</a></td><td>{{ grade(tp.overall) }}</td><td>{{ tp.evidence[0].n|tr }}</td></tr>{% endfor %}</tbody></table></div>
+      <p class="small muted">{{ 'Products are never presented as cures for this condition.' if lang == 'en' else 'لا تُعرض المنتجات أبدًا على أنها علاج لهذه الحالة.' }}</p>
+      {% if c.faqs %}<h2>{{ 'Questions' if lang == 'en' else 'أسئلة شائعة' }}</h2>
+      <div class="faq">{% for q, a in c.faqs %}<details><summary>{{ q|tr }}{{ ico('down', 20) }}</summary><p>{{ a|tr }}</p></details>{% endfor %}</div>{% endif %}
+      <p class="small muted" style="margin-top:32px">{{ 'Clinically reviewed by our medical editor, November 2026. Next review November 2027.' if lang == 'en' else 'راجعه المحرر الطبي سريريًا في نوفمبر 2026، والمراجعة التالية في نوفمبر 2027.' }} <a class="link" href="{{ u('health-a-z/red-flags.html') }}">{{ 'Red flags and when to get help' if lang == 'en' else 'علامات الخطر ومتى تطلب المساعدة' }}</a></p>
+    </article>
+    <aside class="aside">
+      <div class="aside-card dark"><h3>{{ t('discuss') }}</h3><p>{{ 'Talk it through with a licensed clinician, online or in person.' if lang == 'en' else 'ناقش حالتك مع طبيب مرخّص، عن بُعد أو حضوريًا.' }}</p><a class="btn btn-light" style="width:100%" href="{{ u('appointments/book.html') }}#general">{{ t('nav_book') }}</a></div>
+      <div class="aside-card"><h3>{{ t('related_topics') }}</h3><div class="links-list">{% for s in c.topics %}<a href="{{ u('topics/' ~ s ~ '.html') }}">{{ TOPIC[s].name|tr }}{{ ico('next', 16, 'flip') }}</a>{% endfor %}</div></div>
+    </aside>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% from "macros.html" import ico, page_head, grade with context %}
+{% block main %}
+{% call page_head(title|tr, desc|tr, crumbs) %}{% endcall %}
+<section style="padding-top:40px"><div class="wrap">
+  <div class="row between" style="margin-bottom:20px">
+    <div class="chips" role="group" aria-label="{{ t('filter') }}" data-filter-group="topic">
+      <button class="chip" type="button" aria-pressed="true" data-filter="all">{{ t('all') }}</button>
+      {% for slug in STUDIES|map(attribute='topics')|sum(start=[])|unique %}<button class="chip" type="button" aria-pressed="false" data-filter="{{ slug }}">{{ TOPIC_BY_SLUG[slug].name|tr }}</button>{% endfor %}
+    </div>
+    <a class="link" href="{{ u('research/evidence-ratings.html') }}">{{ t('how_rate') }}</a>
+  </div>
+  <div class="study-list" data-filter-list>
+    {% for s in STUDIES %}<a class="study-row" href="{{ u('research/studies/' ~ s.slug ~ '.html') }}" data-topic="{{ s.topics|join(' ') }}">
+      <span class="small muted">{{ s.kind|tr }} · {{ s.year }}</span>
+      <h3>{{ s.short|tr }}</h3>
+      <p>{{ s.plain|tr }}</p>
+      <span class="row" style="gap:16px">{{ grade(s.g) }}<span class="small muted" dir="ltr">{{ s.journal.split(' ')[0:3]|join(' ') }}…</span></span>
+    </a>{% endfor %}
+  </div>
+  <p class="muted small" data-filter-empty hidden>{{ t('no_results') }}</p>
+</div></section>
+{% endblock %}

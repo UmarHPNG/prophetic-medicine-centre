@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% from "macros.html" import ico, page_head with context %}
+{% block schema %}<script type="application/ld+json">{{ {"@context":"https://schema.org","@type":"MedicalProcedure" if s.slug == 'hijama-suitability' else "MedicalTherapy","name":s.name|tr,"description":s.scope|tr}|tojson }}</script>{% endblock %}
+{% block main %}
+{% call page_head(s.name|tr, s.scope|tr, crumbs) %}
+<div class="row"><a class="btn btn-primary" href="{{ u('appointments/book.html') }}#svc-{{ s.slug }}">{{ t('nav_book') }}</a>
+<span class="badge line">{{ ico('clock', 14) }}{{ s.dur }} {{ t('minutes') }}</span>
+{% if s.online %}<span class="badge">{{ ico('video', 14) }}{{ t('online') }}</span>{% endif %}{% if s.inperson %}<span class="badge">{{ ico('pin', 14) }}{{ t('in_person') }}</span>{% endif %}</div>
+{% endcall %}
+<div class="wrap">
+  <div class="doc doc-2" style="--aside:320px">
+    <article class="prose">
+      <h2>{{ 'Who it is for' if lang == 'en' else 'لمن هذه الخدمة' }}</h2><p>{{ s.who|tr }}</p>
+      <h2>{{ 'Who it is not for' if lang == 'en' else 'لمن لا تناسب' }}</h2><div class="callout"><ul><li>{{ s.excl|tr }}</li><li>{{ t('emergency') }}</li></ul></div>
+      <h2>{{ 'Who you will see' if lang == 'en' else 'مَن ستقابل' }}</h2><p>{{ s.cred|tr }} <a class="link" href="{{ u('assessment/practitioners.html') }}">{{ 'Practitioner directory' if lang == 'en' else 'دليل الممارسين' }}</a></p>
+      <h2>{{ 'How to prepare' if lang == 'en' else 'كيف تستعد' }}</h2><p>{{ s.prep|tr }}</p>
+      <h2>{{ 'Consent' if lang == 'en' else 'الموافقة' }}</h2><p>{{ 'Before your appointment you will be asked to confirm your identity and give consent for assessment and, if online, for telehealth. You can withdraw consent at any time.' if lang == 'en' else 'قبل موعدك سيُطلب منك تأكيد هويتك والموافقة على التقييم، وعلى الاستشارة عن بُعد إن كانت كذلك، ويمكنك سحب موافقتك في أي وقت.' }}</p>
+      <h2>{{ 'What happens next' if lang == 'en' else 'ماذا بعد' }}</h2><p>{{ s.next|tr }}</p>
+      <h2>{{ 'Cancellation policy' if lang == 'en' else 'سياسة الإلغاء' }}</h2><p>{{ CANCEL|tr }}</p>
+    </article>
+    <aside class="aside">
+      <div class="aside-card">
+        <h3>{{ 'At a glance' if lang == 'en' else 'نظرة سريعة' }}</h3>
+        <dl class="kv">
+          <div><dt>{{ t('duration') }}</dt><dd>{{ s.dur }} {{ t('minutes') }}</dd></div>
+          <div><dt>{{ t('fee') }}</dt><dd>{% if s.fee %}{{ s.fee|money }}{% else %}{{ 'Priced by test' if lang == 'en' else 'حسب الفحص' }}{% endif %}</dd></div>
+          <div><dt>{{ t('online') }}</dt><dd>{{ ('Yes' if lang == 'en' else 'نعم') if s.online else ('No' if lang == 'en' else 'لا') }}</dd></div>
+          <div><dt>{{ t('in_person') }}</dt><dd>{{ ('Yes' if lang == 'en' else 'نعم') if s.inperson else ('No' if lang == 'en' else 'لا') }}</dd></div>
+        </dl>
+        <a class="btn btn-primary" style="width:100%; margin-top:16px" href="{{ u('appointments/book.html') }}#svc-{{ s.slug }}">{{ t('nav_book') }}</a>
+        <p class="small muted" style="margin:12px 0 0">{{ t('price_incl') }}.</p>
+      </div>
+      <div class="aside-card"><h3>{{ 'Other services' if lang == 'en' else 'خدمات أخرى' }}</h3><div class="links-list">{% for o in SERVICES if o.slug != s.slug %}{% if loop.index <= 4 %}<a href="{{ u('assessment/' ~ o.slug ~ '.html') }}">{{ o.name|tr }}{{ ico('next', 16, 'flip') }}</a>{% endif %}{% endfor %}</div></div>
+    </aside>
+  </div>
+</div>
+{% endblock %}

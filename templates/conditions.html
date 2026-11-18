@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% from "macros.html" import ico, page_head with context %}
+{% block main %}
+{% call page_head(title|tr, desc|tr, crumbs) %}{% endcall %}
+<section style="padding-top:40px">
+  <div class="wrap">
+    <div class="alert danger" style="margin-bottom:32px">{{ ico('alert', 20) }}<p>{{ 'These guides do not diagnose. If you are worried about symptoms, see a doctor. In an emergency, call 997 or your local emergency number.' if lang == 'en' else 'هذه الأدلة لا تشخّص. إن قلقت من أعراضك فراجع طبيبًا، وفي الطوارئ اتصل بـ 997 أو برقم الطوارئ المحلي.' }} <a class="link" href="{{ u('health-a-z/red-flags.html') }}">{{ 'See red flags and referrals' if lang == 'en' else 'علامات الخطر والإحالة' }}</a></p></div>
+    <div class="grid-2">
+      {% for c in CONDITIONS|sort(attribute='name.' ~ lang) %}
+      <a class="card" href="{{ u('health-a-z/' ~ c.slug ~ '.html') }}"><h3>{{ c.name|tr }}</h3><p>{{ c.overview|tr }}</p><span class="meta-row"><span>{{ c.topics|length }} {{ 'related foods and remedies' if lang == 'en' else 'أطعمة وعلاجات مرتبطة' }}</span></span></a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

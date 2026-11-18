@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prophetic Medicine Centre | مركز الطب النبوي</title>
+<link rel="alternate" hreflang="en" href="en/index.html">
+<link rel="alternate" hreflang="ar" href="ar/index.html">
+<link rel="alternate" hreflang="x-default" href="en/index.html">
+<script>
+(function () {
+  var pick = null;
+  try { pick = localStorage.getItem('pmc.lang'); } catch (e) {}
+  if (!pick) { pick = /^ar\b/i.test(navigator.language || '') ? 'ar' : 'en'; }
+  location.replace(pick + '/index.html');
+})();
+</script>
+<style>body{margin:0;font-family:system-ui,sans-serif;background:#F5F4EC;color:#262B1B;display:grid;place-items:center;min-height:100vh}a{color:#4E5A2E;font-weight:600;margin:0 12px}</style>
+</head>
+<body>
+<p><a href="en/index.html" hreflang="en">English</a> <a href="ar/index.html" hreflang="ar" lang="ar">العربية</a></p>
+</body>
+</html>

@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% from "macros.html" import ico, page_head, sid with context %}
+{% block main %}
+{% call page_head(title|tr, doc.intro|tr, crumbs) %}{% if doc.legal %}<p class="small muted" style="margin-top:16px">{{ 'Last updated 18 November 2026.' if lang == 'en' else 'آخر تحديث: 18 نوفمبر 2026.' }}</p>{% endif %}{% endcall %}
+<div class="wrap">
+  <div class="doc doc-3">
+    <nav class="toc" aria-label="{{ t('on_page') }}">
+      <p>{{ t('on_page') }}</p>
+      <ol>{% for s in doc.sections %}<li><a href="#{{ sid(s.h) }}" data-toc {% if loop.first %}class="on"{% endif %}>{{ s.h|tr }}</a></li>{% endfor %}
+        {% if form == 'research' %}<li><a href="#enquiry" data-toc>{{ 'Innovation enquiries' if lang == 'en' else 'استفسارات الابتكار' }}</a></li>{% endif %}
+        {% if form == 'correction' %}<li><a href="#correction" data-toc>{{ 'Request a correction' if lang == 'en' else 'اطلب تصحيحًا' }}</a></li>{% endif %}
+      </ol>
+    </nav>
+    <article class="prose">
+      {% if extra == 'pilgrim' %}<div class="alert danger" style="margin-bottom:32px">{{ ico('alert', 20) }}<p>{{ 'Heatstroke is an emergency. Hot, dry skin, confusion or fainting: call 997 in Saudi Arabia, or ask the nearest Hajj health centre for help.' if lang == 'en' else 'ضربة الشمس حالة طارئة. عند الجلد الحار الجاف أو التشوّش أو الإغماء اتصل بـ 997 في السعودية، أو اطلب المساعدة من أقرب مركز صحي للحج.' }}</p></div>{% endif %}
+      {% for s in doc.sections %}
+      <h2 id="{{ sid(s.h) }}">{{ s.h|tr }}</h2>
+      {% for p in s.p %}<p>{{ p|tr }}</p>{% endfor %}
+      {% if s.ul %}<ul>{% for li in s.ul %}<li>{{ li|tr }}</li>{% endfor %}</ul>{% endif %}
+      {% endfor %}
+
+      {% if form == 'research' %}
+      <h2 id="enquiry">{{ 'Innovation enquiries' if lang == 'en' else 'استفسارات الابتكار' }}</h2>
+      <form class="stack" data-demo-form novalidate>
+        <div class="form-grid">
+          <label class="field">{{ t('full_name') }}<input name="name" required autocomplete="name"></label>
+          <label class="field">{{ 'Organisation' if lang == 'en' else 'الجهة' }}<input name="org" required autocomplete="organization"></label>
+          <label class="field">{{ t('email') }}<input name="email" type="email" dir="ltr" required autocomplete="email"></label>
+          <label class="field">{{ 'Type of enquiry' if lang == 'en' else 'نوع الاستفسار' }}<select name="type"><option>{{ 'Academic collaboration' if lang == 'en' else 'تعاون أكاديمي' }}</option><option>{{ 'Product development' if lang == 'en' else 'تطوير منتج' }}</option><option>{{ 'Supplier' if lang == 'en' else 'مورّد' }}</option><option>{{ 'Other' if lang == 'en' else 'أخرى' }}</option></select></label>
+          <label class="field full">{{ 'Your proposal' if lang == 'en' else 'مقترحك' }}<textarea name="msg" required></textarea></label>
+        </div>
+        <div><button class="btn btn-primary" type="submit">{{ 'Send enquiry' if lang == 'en' else 'أرسل الاستفسار' }}</button></div>
+        <p class="small" data-form-msg role="status"></p>
+      </form>
+      {% endif %}
+
+      {% if form == 'correction' %}
+      <h2 id="correction">{{ 'Request a correction or dispute a source' if lang == 'en' else 'اطلب تصحيحًا أو اعترض على مصدر' }}</h2>
+      <form class="stack" data-demo-form novalidate>
+        <div class="form-grid">
+          <label class="field">{{ 'Page or entry' if lang == 'en' else 'الصفحة أو المدخل' }}<input name="page" required></label>
+          <label class="field">{{ 'Type' if lang == 'en' else 'النوع' }}<select name="type"><option>{{ 'Arabic text' if lang == 'en' else 'النص العربي' }}</option><option>{{ 'Translation' if lang == 'en' else 'الترجمة' }}</option><option>{{ 'Grading or source' if lang == 'en' else 'الدرجة أو المصدر' }}</option><option>{{ 'Medical statement' if lang == 'en' else 'عبارة طبية' }}</option></select></label>
+          <label class="field full">{{ 'What should change, and your source' if lang == 'en' else 'ما الذي يجب تغييره، ومصدرك' }}<textarea name="msg" required></textarea></label>
+          <label class="field">{{ t('email') }} <span class="hint">{{ '(optional, for a reply)' if lang == 'en' else '(اختياري، للرد)' }}</span><input name="email" type="email" dir="ltr"></label>
+        </div>
+        <div><button class="btn btn-primary" type="submit">{{ 'Submit request' if lang == 'en' else 'أرسل الطلب' }}</button></div>
+        <p class="small" data-form-msg role="status"></p>
+      </form>
+      {% endif %}
+
+      {% if form == 'cookies' %}
+      <h2 id="choose">{{ 'Your choices' if lang == 'en' else 'اختياراتك' }}</h2>
+      <form class="stack" data-cookie-form>
+        <label class="check"><input type="checkbox" checked disabled> {{ 'Essential (always on)' if lang == 'en' else 'أساسية (مفعّلة دائمًا)' }}</label>
+        <label class="check"><input type="checkbox" name="analytics"> {{ 'Analytics' if lang == 'en' else 'التحليلات' }}</label>
+        <label class="check"><input type="checkbox" name="marketing"> {{ 'Marketing' if lang == 'en' else 'التسويق' }}</label>
+        <div><button class="btn btn-primary" type="submit">{{ 'Save preferences' if lang == 'en' else 'حفظ التفضيلات' }}</button></div>
+        <p class="small" data-form-msg role="status"></p>
+      </form>
+      {% endif %}
+    </article>
+    <aside class="aside">
+      {% if cur.startswith('pilgrim') %}
+      <div class="aside-card dark"><h3>{{ 'Pre-travel health check' if lang == 'en' else 'فحص صحي قبل السفر' }}</h3><p>{{ 'Review your medicines and conditions with a clinician before you travel.' if lang == 'en' else 'راجع أدويتك وحالتك الصحية مع طبيب قبل السفر.' }}</p><a class="btn btn-light" style="width:100%" href="{{ u('appointments/book.html') }}#general">{{ t('book_online') }}</a></div>
+      <div class="aside-card"><h3>{{ 'Official sources' if lang == 'en' else 'مصادر رسمية' }}</h3><div class="links-list"><a href="https://www.moh.gov.sa/">{{ 'Saudi Ministry of Health' if lang == 'en' else 'وزارة الصحة السعودية' }}{{ ico('external', 16) }}</a><a href="https://www.who.int/">{{ 'World Health Organization' if lang == 'en' else 'منظمة الصحة العالمية' }}{{ ico('external', 16) }}</a></div></div>
+      {% elif doc.legal %}
+      <div class="aside-card"><h3>{{ t('f_legal') }}</h3><div class="links-list">{% for label, href in LEGAL_LINKS %}<a href="{{ u(href) }}" {% if href.endswith(cur.split('/')[-1]) %}aria-current="page" style="color:var(--olive); font-weight:600"{% endif %}>{{ label|tr }}</a>{% endfor %}</div></div>
+      {% else %}
+      <div class="aside-card"><h3>{{ 'Related' if lang == 'en' else 'ذو صلة' }}</h3><div class="links-list">
+        <a href="{{ u('about/governance.html') }}">{{ 'Clinical governance' if lang == 'en' else 'الحوكمة السريرية' }}{{ ico('next', 16, 'flip') }}</a>
+        <a href="{{ u('library/source-verification.html') }}">{{ 'How we verify sources' if lang == 'en' else 'كيف نتحقق من المصادر' }}{{ ico('next', 16, 'flip') }}</a>
+        <a href="{{ u('research/evidence-ratings.html') }}">{{ t('how_rate') }}{{ ico('next', 16, 'flip') }}</a>
+        <a href="{{ u('support/medical-disclaimer.html') }}">{{ 'Medical disclaimer' if lang == 'en' else 'إخلاء المسؤولية الطبية' }}{{ ico('next', 16, 'flip') }}</a>
+      </div></div>
+      {% endif %}
+      <div class="aside-card"><h3>{{ 'Questions?' if lang == 'en' else 'لديك أسئلة؟' }}</h3><p>{{ 'Our team can help in English or Arabic.' if lang == 'en' else 'فريقنا جاهز لمساعدتك بالعربية أو الإنجليزية.' }}</p><a class="btn btn-ghost btn-sm" href="{{ u('support/contact.html') }}">{{ t('nav_contact') }}</a></div>
+    </aside>
+  </div>
+</div>
+{% endblock %}

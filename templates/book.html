@@ -1,0 +1,156 @@
+{% extends "base.html" %}
+{% from "macros.html" import ico, breadcrumbs with context %}
+{% block main %}
+<div class="wrap" style="padding-top:28px">
+  {{ breadcrumbs(crumbs, title|tr) }}
+  <h1 style="font-size:clamp(34px,4vw,52px); margin-top:16px">{{ title|tr }}</h1>
+</div>
+<div class="wrap">
+  <div class="wizard" data-booking>
+    <div>
+      <ol class="stepper" data-stepper>
+        {% for k in ['b_service','b_eligibility','b_clinician','b_details','b_intake','b_consent','b_pay','b_done'] %}<li data-step-label="{{ loop.index0 }}">{{ t(k) }}</li>{% endfor %}
+      </ol>
+      <form class="wiz-panel" novalidate data-wiz-form>
+        {# 1. Service #}
+        <fieldset data-step="0" style="border:0; padding:0; margin:0">
+          <legend><h2>{{ 'What would you like to book?' if lang == 'en' else 'ماذا تودّ أن تحجز؟' }}</h2></legend>
+          <p class="muted">{{ 'Choose online or in person first.' if lang == 'en' else 'اختر أولًا: عن بُعد أم حضوريًا.' }}</p>
+          <div class="chips" role="radiogroup" aria-label="{{ t('mode') }}" style="margin-bottom:20px">
+            <label class="opt" style="padding:12px 16px"><input type="radio" name="mode" value="online" checked> <span><b>{{ t('online') }}</b></span></label>
+            <label class="opt" style="padding:12px 16px"><input type="radio" name="mode" value="inperson"> <span><b>{{ t('in_person') }}</b></span></label>
+          </div>
+          <div class="opts" data-mode-list="online">
+            {% for c in CONSULT_CATS %}<label class="opt"><input type="radio" name="svc" value="cat:{{ c.slug }}" data-fee="{{ c.fee }}" data-dur="{{ c.dur }}" data-label="{{ c.name|tr }}" data-cat="{{ c.slug }}"><span><b>{{ c.name|tr }}</b><small>{{ c.desc|tr }}</small></span><span class="opt-meta">{{ c.dur }} {{ t('minutes') }}<br>{{ c.fee|money }}</span></label>{% endfor %}
+          </div>
+          <div class="opts" data-mode-list="inperson" hidden>
+            {% for s in SERVICES if s.inperson %}<label class="opt"><input type="radio" name="svc" value="svc:{{ s.slug }}" data-fee="{{ s.fee }}" data-dur="{{ s.dur }}" data-label="{{ s.name|tr }}" data-cat="general"><span><b>{{ s.name|tr }}</b><small>{{ s.scope|tr }}</small></span><span class="opt-meta">{{ s.dur }} {{ t('minutes') }}<br>{% if s.fee %}{{ s.fee|money }}{% else %}—{% endif %}</span></label>{% endfor %}
+            <p class="small muted">{{ 'In-person appointments open when our first centre is licensed.' if lang == 'en' else 'تُفتح المواعيد الحضورية عند ترخيص مركزنا الأول.' }}</p>
+          </div>
+          <p class="err small" data-err="svc" role="alert" style="color:#8A2A1D"></p>
+        </fieldset>
+
+        {# 2. Eligibility #}
+        <fieldset data-step="1" hidden style="border:0; padding:0; margin:0">
+          <legend><h2>{{ 'Where are you right now?' if lang == 'en' else 'أين تتواجد الآن؟' }}</h2></legend>
+          <p class="muted">{{ 'Clinicians can only see you if they are licensed for the country you are physically in during the call.' if lang == 'en' else 'لا يمكن للطبيب معاينتك إلا إن كان مرخّصًا في البلد الذي تتواجد فيه فعليًا أثناء المكالمة.' }}</p>
+          <div class="form-grid">
+            <label class="field">{{ t('country_now') }}<select name="country">{% for c in COUNTRIES %}<option value="{{ c.code }}">{{ c.name|tr }}</option>{% endfor %}</select></label>
+            <label class="field">{{ t('language') }}<select name="plang"><option value="ar">{{ 'Arabic' if lang == 'en' else 'العربية' }}</option><option value="en" {% if lang == 'en' %}selected{% endif %}>{{ 'English' if lang == 'en' else 'الإنجليزية' }}</option><option value="ur">{{ 'Urdu' if lang == 'en' else 'الأردية' }}</option></select></label>
+          </div>
+          <div class="alert ok" data-elig-ok style="margin-top:20px" hidden>{{ ico('check', 20) }}<p data-elig-text></p></div>
+          <div data-elig-none hidden style="margin-top:20px">
+            <div class="alert warn">{{ ico('info', 20) }}<p>{{ t('not_eligible') }}</p></div>
+            <div class="row" style="margin-top:16px"><label class="field" style="flex:1">{{ t('email') }}<input type="email" dir="ltr" name="waitlist" autocomplete="email"></label><button class="btn btn-ghost" type="button" data-waitlist style="margin-top:22px">{{ t('waitlist') }}</button></div>
+            <p class="small" data-waitlist-msg role="status"></p>
+          </div>
+        </fieldset>
+
+        {# 3. Clinician & time #}
+        <fieldset data-step="2" hidden style="border:0; padding:0; margin:0">
+          <legend><h2>{{ 'Choose a clinician and time' if lang == 'en' else 'اختر الطبيب والموعد' }}</h2></legend>
+          <p class="muted">{{ 'Only clinicians who are licensed for your country and speak your language are shown.' if lang == 'en' else 'لا يظهر إلا الأطباء المرخّصون في بلدك ويتحدثون لغتك.' }}</p>
+          <div class="opts" data-clin-list></div>
+          <h3 style="margin:28px 0 12px">{{ 'Day' if lang == 'en' else 'اليوم' }}</h3>
+          <div class="days" data-days role="group" aria-label="{{ 'Day' if lang == 'en' else 'اليوم' }}"></div>
+          <div class="row between" style="margin-bottom:10px"><h3>{{ 'Time' if lang == 'en' else 'الوقت' }}</h3><span class="small muted" data-tz-note></span></div>
+          <div class="times" data-times role="group" aria-label="{{ 'Time' if lang == 'en' else 'الوقت' }}"></div>
+          <div class="alert warn" data-no-slots hidden style="margin-top:16px">{{ ico('info', 20) }}<p>{{ t('unavailable') }}</p></div>
+          <p class="err small" data-err="slot" role="alert" style="color:#8A2A1D"></p>
+        </fieldset>
+
+        {# 4. Details #}
+        <fieldset data-step="3" hidden style="border:0; padding:0; margin:0">
+          <legend><h2>{{ t('b_details') }}</h2></legend>
+          <p class="muted">{{ 'We use this to confirm who you are and to send your appointment details.' if lang == 'en' else 'نستخدم هذه البيانات لتأكيد هويتك وإرسال تفاصيل موعدك.' }}</p>
+          <div class="form-grid">
+            <label class="field">{{ t('full_name') }}<input name="name" required autocomplete="name"><span class="err" data-err="name"></span></label>
+            <label class="field">{{ t('dob') }}<input name="dob" type="date" required dir="ltr"><span class="err" data-err="dob"></span></label>
+            <label class="field">{{ t('email') }}<input name="email" type="email" required dir="ltr" autocomplete="email"><span class="err" data-err="email"></span></label>
+            <label class="field">{{ t('phone') }}<input name="phone" type="tel" required dir="ltr" autocomplete="tel" placeholder="+966 5x xxx xxxx"><span class="err" data-err="phone"></span></label>
+          </div>
+          <div class="alert warn" data-minor hidden style="margin-top:16px">{{ ico('info', 20) }}<div><p>{{ t('minor') }}</p><label class="check"><input type="checkbox" name="guardian"> {{ t('guardian') }}</label></div></div>
+          <div class="row" style="margin-top:20px; align-items:end">
+            <button class="btn btn-ghost btn-sm" type="button" data-send-code>{{ t('send_code') }}</button>
+            <label class="field" style="max-width:220px">{{ t('verify_code') }}<input name="code" inputmode="numeric" dir="ltr" maxlength="6" autocomplete="one-time-code"><span class="hint">{{ 'We send a 6-digit code to your mobile.' if lang == 'en' else 'نرسل رمزًا من 6 أرقام إلى جوالك.' }}</span><span class="err" data-err="code"></span></label>
+          </div>
+        </fieldset>
+
+        {# 5. Intake #}
+        <fieldset data-step="4" hidden style="border:0; padding:0; margin:0">
+          <legend><h2>{{ t('b_intake') }}</h2></legend>
+          <p class="muted lock" style="margin-bottom:20px">{{ ico('lock', 16) }} {{ 'Encrypted. Only your clinician can read this.' if lang == 'en' else 'مشفّر، ولا يقرؤه إلا طبيبك.' }}</p>
+          <fieldset style="border:0; padding:0; margin:0 0 20px">
+            <legend style="font-weight:600; margin-bottom:8px">{{ t('redflag_q') }}</legend>
+            {% for k in ['rf1','rf2','rf3','rf4','rf5'] %}<label class="check"><input type="checkbox" name="rf" value="{{ k }}"> {{ t(k) }}</label>{% endfor %}
+            <label class="check"><input type="checkbox" name="rfnone" value="none"> {{ t('rf_none') }}</label>
+          </fieldset>
+          <div class="alert danger" data-redflag hidden role="alert">{{ ico('alert', 20) }}<p><b>{{ t('rf_stop') }}</b></p></div>
+          <div class="form-grid" data-intake-fields>
+            <label class="field full">{{ t('reason') }}<textarea name="reason" required></textarea><span class="err" data-err="reason"></span></label>
+            <label class="field full">{{ t('symptoms') }}<textarea name="symptoms"></textarea></label>
+            <label class="field">{{ t('history') }}<textarea name="history"></textarea></label>
+            <label class="field">{{ t('medicines') }}<textarea name="meds"></textarea></label>
+            <label class="field">{{ t('allergies') }}<input name="allergies"></label>
+            <label class="field">{{ t('upload') }}<input type="file" name="docs" multiple accept=".pdf,.jpg,.jpeg,.png"></label>
+          </div>
+          <p class="err small" data-err="rf" role="alert" style="color:#8A2A1D"></p>
+        </fieldset>
+
+        {# 6. Consent #}
+        <fieldset data-step="5" hidden style="border:0; padding:0; margin:0">
+          <legend><h2>{{ t('b_consent') }}</h2></legend>
+          <p class="muted">{{ 'Please read and confirm each one.' if lang == 'en' else 'يُرجى قراءة كلٍّ منها وتأكيده.' }}</p>
+          {% for k in ['consent_tele','consent_privacy','consent_emerg','consent_fee'] %}<label class="check"><input type="checkbox" name="consent" value="{{ k }}"> <span>{{ t(k) }}{% if k == 'consent_privacy' %} <a class="link" href="{{ u('support/privacy.html') }}">{{ 'Read it' if lang == 'en' else 'اقرأه' }}</a>{% endif %}</span></label>{% endfor %}
+          <h3 style="margin:24px 0 8px">{{ t('reminders') }}</h3>
+          <div class="row">{% for k in ['email','sms','whatsapp'] %}<label class="check"><input type="checkbox" name="remind" value="{{ k }}" {% if k == 'email' %}checked{% endif %}> {{ t(k) if k != 'email' else ('Email' if lang == 'en' else 'البريد الإلكتروني') }}</label>{% endfor %}</div>
+          <p class="err small" data-err="consent" role="alert" style="color:#8A2A1D"></p>
+        </fieldset>
+
+        {# 7. Payment #}
+        <fieldset data-step="6" hidden style="border:0; padding:0; margin:0">
+          <legend><h2>{{ t('b_pay') }}</h2></legend>
+          <p class="muted lock" style="margin:4px 0 20px">{{ ico('lock', 16) }} {{ 'Payments are processed securely by our payment provider. We never see or store your card number.' if lang == 'en' else 'تُعالَج المدفوعات بأمان عبر مزوّد الدفع، ولا نطّلع على رقم بطاقتك ولا نحفظه.' }}</p>
+          <div class="opts" role="radiogroup" aria-label="{{ t('payment') }}">
+            <label class="opt"><input type="radio" name="paymethod" value="card" checked><span><b>{{ 'Card' if lang == 'en' else 'البطاقة' }}</b><small>mada, Visa, Mastercard</small></span></label>
+            <label class="opt"><input type="radio" name="paymethod" value="applepay"><span><b>Apple Pay</b><small>{{ 'On supported devices' if lang == 'en' else 'على الأجهزة المدعومة' }}</small></span></label>
+            {% if false %}<label class="opt" data-cod><input type="radio" name="paymethod" value="cod"><span><b>{{ 'Cash on delivery' if lang == 'en' else 'الدفع عند الاستلام' }}</b><small>{{ 'Saudi Arabia only' if lang == 'en' else 'داخل المملكة فقط' }}</small></span></label>{% endif %}
+          </div>
+          <div class="alert danger" data-pay-fail hidden role="alert" style="margin-top:16px">{{ ico('alert', 20) }}<p>{{ t('pay_declined') }}</p></div>
+          <div class="row" style="margin-top:20px"><button class="btn btn-primary" type="button" data-pay="ok">{{ 'Pay and confirm' if lang == 'en' else 'ادفع وأكّد الموعد' }}</button></div>
+        </fieldset>
+
+        {# 8. Done #}
+        <div data-step="7" hidden>
+          <div class="alert ok" style="margin-bottom:20px">{{ ico('check', 22) }}<p><b>{{ t('confirmed_d') }}</b></p></div>
+          <dl class="kv" data-confirm-kv></dl>
+          <div class="row" style="margin-top:24px">
+            <a class="btn btn-primary" href="{{ u('online-consultation/room.html') }}">{{ t('join_room') }}</a>
+            <a class="btn btn-ghost" href="{{ u('appointments/portal.html') }}">{{ t('portal') }}</a>
+          </div>
+          <p class="small muted" style="margin-top:16px">{{ 'You can reschedule or cancel from your patient portal.' if lang == 'en' else 'يمكنك تغيير الموعد أو إلغاؤه من بوابة المريض.' }}</p>
+        </div>
+
+        <div class="wiz-actions" data-wiz-actions>
+          <button class="btn btn-ghost" type="button" data-prev>{{ t('back') }}</button>
+          <button class="btn btn-primary" type="button" data-next>{{ t('continue') }}</button>
+        </div>
+      </form>
+    </div>
+    <aside class="summary" aria-live="polite">
+      <h3>{{ 'Your booking' if lang == 'en' else 'حجزك' }}</h3>
+      <dl class="kv" data-summary>
+        <div><dt>{{ t('b_service') }}</dt><dd data-s="svc">—</dd></div>
+        <div><dt>{{ 'Mode' if lang == 'en' else 'الطريقة' }}</dt><dd data-s="mode">—</dd></div>
+        <div><dt>{{ t('clinician') }}</dt><dd data-s="clin">—</dd></div>
+        <div><dt>{{ 'When' if lang == 'en' else 'الموعد' }}</dt><dd data-s="when">—</dd></div>
+        <div><dt>{{ t('duration') }}</dt><dd data-s="dur">—</dd></div>
+        <div class="total"><dt>{{ t('fee') }}</dt><dd data-s="fee">—</dd></div>
+      </dl>
+      <p class="small muted" style="margin:14px 0 0">{{ CANCEL|tr }}</p>
+      <p class="emergency small" style="color:#6B1F14; margin:14px 0 0; display:flex; gap:8px">{{ ico('alert', 18) }}{{ t('emergency') }}</p>
+    </aside>
+  </div>
+</div>
+<script id="booking-data" type="application/json">{% set prs = [] %}{% for p in PRACTITIONERS %}{% set _ = prs.append({"id": p.id, "name": p.name|tr, "title": p.title|tr, "langs": p.langs, "countries": p.countries, "cats": p.cats, "tz": p.tz, "initials": p.initials}) %}{% endfor %}{% set cs = {} %}{% for c in COUNTRIES %}{% set _ = cs.update({c.code: c.name|tr}) %}{% endfor %}{{ {"pr": prs, "countries": cs, "anyLabel": t('any_clinician'), "online": t('online'), "inperson": t('in_person'), "min": t('minutes'), "yourTz": t('your_tz'), "clinTz": t('clin_tz'), "eligible": ('{n} clinicians can see you in {c}.' if lang == 'en' else 'يمكن لـ {n} من الأطباء معاينتك في {c}.'), "codeBad": ('Enter the 6-digit code we sent to your mobile.' if lang == 'en' else 'أدخل الرمز المكوّن من 6 أرقام الذي أرسلناه إلى جوالك.'), "codeSent": ('We’ve sent a 6-digit code to your mobile. It expires in 10 minutes.' if lang == 'en' else 'أرسلنا رمزًا من 6 أرقام إلى جوالك، وتنتهي صلاحيته خلال 10 دقائق.'), "chooseSvc": ('Choose a service to continue.' if lang == 'en' else 'اختر خدمة للمتابعة.'), "chooseSlot": ('Choose a day and time.' if lang == 'en' else 'اختر يومًا ووقتًا.'), "guardianReq": ('A parent or guardian must confirm they will attend.' if lang == 'en' else 'يجب أن يؤكد وليّ الأمر حضوره.'), "rfReq": ('Tell us whether you have any of these symptoms.' if lang == 'en' else 'أخبرنا إن كنت تعاني أيًّا من هذه الأعراض.'), "consentReq": ('Confirm all four statements to continue.' if lang == 'en' else 'أكّد العبارات الأربع للمتابعة.'), "waitOk": ('You’re on the waitlist. We’ll email you as soon as a clinician is available for your country.' if lang == 'en' else 'أُضفت إلى قائمة الانتظار، وسنراسلك فور توفر طبيب لبلدك.'), "ref": t('order_ref'), "fee": t('fee'), "service": t('b_service'), "when": ('When' if lang == 'en' else 'الموعد'), "clinician": t('clinician'), "reminders": t('reminders'), "invoice": t('invoice')} |tojson }}</script>
+{% endblock %}

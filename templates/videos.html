@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% from "macros.html" import ico, page_head with context %}
+{% block main %}
+{% call page_head(title|tr, 'Short explainers. Every video has captions in Arabic and English.' if lang == 'en' else 'شروحات قصيرة، ولكل فيديو ترجمة نصية بالعربية والإنجليزية.', crumbs) %}{% endcall %}
+<section style="padding-top:40px">
+  <div class="wrap">
+    <div class="grid-2">
+      {% for v in VIDEOS %}
+      <article class="video"><div class="poster">{{ ico('play', 48) }}<span class="dur" dir="ltr">{{ v.dur }}</span></div><div class="body"><span class="small" style="color:var(--olive); font-weight:600">{{ SERIES[v.series]|tr }}</span><h3 style="margin-top:6px">{{ v.title|tr }}</h3><p class="small muted" style="margin:6px 0 0">CC {{ 'Arabic, English' if lang == 'en' else 'العربية، الإنجليزية' }}</p></div></article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

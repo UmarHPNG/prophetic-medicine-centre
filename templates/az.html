@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% from "macros.html" import ico, page_head with context %}
+{% block main %}
+{% call page_head(title|tr, desc|tr, crumbs) %}{% endcall %}
+{% set items = [] %}
+{% for tp in TOPICS %}{% set _ = items.append({'name': tp.name|tr, 'url': 'topics/' ~ tp.slug ~ '.html', 'kind': t('nav_foods') if tp.foods else t('nav_remedies')}) %}{% endfor %}
+{% for c in CONDITIONS %}{% set _ = items.append({'name': c.name|tr, 'url': 'health-a-z/' ~ c.slug ~ '.html', 'kind': t('nav_az')}) %}{% endfor %}
+{% for e in ENTRIES %}{% set _ = items.append({'name': e.title|tr, 'url': 'library/' ~ e.slug ~ '.html', 'kind': t('quran') if e.kind == 'quran' else t('hadith')}) %}{% endfor %}
+{% for s in SERVICES %}{% set _ = items.append({'name': s.name|tr, 'url': 'assessment/' ~ s.slug ~ '.html', 'kind': t('b_service')}) %}{% endfor %}
+{% set letters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ' if lang == 'en' else 'ابتثجحخدذرزسشصضطظعغفقكلمنهوي' %}
+{% macro first(n) %}{% set s = n|replace('ال', '', 1) if lang == 'ar' and n.startswith('ال') else n %}{% set c = s[:1]|upper %}{{ {'أ':'ا','إ':'ا','آ':'ا'}.get(c, c) }}{% endmacro %}
+<section style="padding-top:40px">
+  <div class="wrap">
+    <nav class="az" aria-label="{{ 'Jump to letter' if lang == 'en' else 'انتقل إلى حرف' }}">
+      {% for L in letters %}{% set has = [] %}{% for it in items %}{% if first(it.name) == L %}{% set _ = has.append(1) %}{% endif %}{% endfor %}
+      {% if has %}<a href="#az-{{ loop.index }}">{{ L }}</a>{% else %}<span aria-hidden="true">{{ L }}</span>{% endif %}{% endfor %}
+    </nav>
+    {% for L in letters %}{% set grp = [] %}{% for it in items|sort(attribute='name') %}{% if first(it.name) == L %}{% set _ = grp.append(it) %}{% endif %}{% endfor %}
+    {% if grp %}<div class="az-group" id="az-{{ loop.index }}"><b>{{ L }}</b><ul>{% for it in grp %}<li><a class="link" href="{{ u(it.url) }}">{{ it.name }}</a> <span class="small muted">{{ it.kind }}</span></li>{% endfor %}</ul></div>{% endif %}
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

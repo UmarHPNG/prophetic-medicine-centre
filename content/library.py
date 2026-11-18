@@ -1,0 +1,153 @@
+"""Knowledge library: Qur'an and hadith entries (spec §5 Hadith/Qur'an page, §8).
+
+Only the references named in the spec are included. Arabic text and the working
+English renderings are drafts: status "awaiting" until a named scholar verifies
+them against the source. Translations are our own working renderings, not
+copied from a published translation.
+"""
+from .topics import B
+
+ENTRIES = [
+    dict(
+        slug="quran-16-69", kind="quran", topic=["honey"],
+        title=B("Honey: “in it is healing for people”", "العسل: «فيه شفاء للناس»"),
+        collection=B("The Qur’an", "القرآن الكريم"), ref=B("Surah an-Nahl 16:69", "سورة النحل: 69"), number="16:69",
+        narrator=None, grading=None,
+        arabic="ثُمَّ كُلِي مِن كُلِّ الثَّمَرَاتِ فَاسْلُكِي سُبُلَ رَبِّكِ ذُلُلًا ۚ يَخْرُجُ مِن بُطُونِهَا شَرَابٌ مُّخْتَلِفٌ أَلْوَانُهُ فِيهِ شِفَاءٌ لِّلنَّاسِ ۗ إِنَّ فِي ذَٰلِكَ لَآيَةً لِّقَوْمٍ يَتَفَكَّرُونَ",
+        translation="Then eat from all the fruits and follow the ways of your Lord, made easy for you. From their bellies comes a drink of varying colours, in which there is healing for people. Truly in that is a sign for people who reflect.",
+        context=B("Addressed to the bee, within a passage on the signs of creation. Classical tafsir discusses whether “healing” is general or specific.",
+                  "الخطاب للنحل ضمن آياتٍ في دلائل الخلق، وتناقش كتب التفسير هل الشفاء عامّ أم خاص."),
+        spiritual=B("A statement about Allah’s creation and blessing. It is not a dose, a treatment plan or a reason to stop medicine.",
+                    "بيانٌ لنعمة الله في خلقه، وليس جرعةً ولا خطة علاج ولا مسوّغًا لترك الدواء."),
+        source_url="https://quran.com/16/69", status="awaiting",
+    ),
+    dict(
+        slug="quran-95-1", kind="quran", topic=["figs", "olive-oil"],
+        title=B("By the fig and the olive", "والتين والزيتون"),
+        collection=B("The Qur’an", "القرآن الكريم"), ref=B("Surah at-Tin 95:1", "سورة التين: 1"), number="95:1",
+        narrator=None, grading=None,
+        arabic="وَالتِّينِ وَالزَّيْتُونِ",
+        translation="By the fig and the olive.",
+        context=B("An oath at the opening of the surah. Commentators discuss whether it refers to the fruits themselves or the lands where they grow.",
+                  "قَسَمٌ في مطلع السورة، ويناقش المفسرون هل المراد الثمرتان أم البلاد التي تنبتان فيها."),
+        spiritual=B("An oath honours what is sworn by. It is not a medical claim about figs or olives.", "القَسَم تشريفٌ للمُقسَم به، وليس ادعاءً طبيًا عن التين أو الزيتون."),
+        source_url="https://quran.com/95/1", status="awaiting",
+    ),
+    dict(
+        slug="quran-24-35", kind="quran", topic=["olive-oil"],
+        title=B("The blessed olive tree", "الشجرة المباركة: الزيتونة"),
+        collection=B("The Qur’an", "القرآن الكريم"), ref=B("Surah an-Nur 24:35 (part)", "سورة النور: 35 (جزء)"), number="24:35",
+        narrator=None, grading=None,
+        arabic="يُوقَدُ مِن شَجَرَةٍ مُّبَارَكَةٍ زَيْتُونَةٍ لَّا شَرْقِيَّةٍ وَلَا غَرْبِيَّةٍ",
+        translation="…lit from a blessed olive tree, neither of the east nor of the west…",
+        context=B("Part of the Verse of Light, a parable of divine guidance.", "جزءٌ من آية النور، وهي مثلٌ للهداية الإلهية."),
+        spiritual=B("The olive appears within a parable. Scholars caution against reading it as medical advice.", "ورد الزيتون في سياق مَثَل، ويحذّر العلماء من حمله على النصيحة الطبية."),
+        source_url="https://quran.com/24/35", status="awaiting",
+    ),
+    dict(
+        slug="bukhari-5688", kind="hadith", topic=["black-seed"],
+        title=B("Healing in black seed", "الشفاء في الحبة السوداء"),
+        collection=B("Sahih al-Bukhari", "صحيح البخاري"), ref=B("Book of Medicine, no. 5688", "كتاب الطب، رقم 5688"), number="5688",
+        narrator=B("Abu Hurayrah", "أبو هريرة"), grading=B("Sahih", "صحيح"),
+        arabic="فِي الْحَبَّةِ السَّوْدَاءِ شِفَاءٌ مِنْ كُلِّ دَاءٍ إِلَّا السَّامَ",
+        translation="There is healing in black seed for every disease except as-sām (death).",
+        context=B("Scholars explain as-sām as death. Many read “every disease” as broad benefit rather than a cure for each illness.",
+                  "فسّر العلماء السامَ بالموت، ويرى كثيرون أن «كل داء» يُراد به عموم النفع لا الشفاء من كل مرض بعينه."),
+        spiritual=B("This narration is a religious text. It does not give a dose and does not replace medical treatment.", "هذا الحديث نصٌّ ديني، لا يحدد جرعة ولا يُغني عن العلاج الطبي."),
+        source_url="https://sunnah.com/bukhari:5688", status="awaiting",
+    ),
+    dict(
+        slug="bukhari-5680", kind="hadith", topic=["honey", "hijama", "cauterisation"],
+        title=B("Healing in three things", "الشفاء في ثلاثة"),
+        collection=B("Sahih al-Bukhari", "صحيح البخاري"), ref=B("Book of Medicine, no. 5680", "كتاب الطب، رقم 5680"), number="5680",
+        narrator=B("Ibn ‘Abbas", "ابن عباس"), grading=B("Sahih", "صحيح"),
+        arabic="الشِّفَاءُ فِي ثَلَاثَةٍ: شَرْبَةِ عَسَلٍ، وَشَرْطَةِ مِحْجَمٍ، وَكَيَّةِ نَارٍ، وَأَنْهَى أُمَّتِي عَنِ الْكَيِّ",
+        translation="Healing is in three things: a drink of honey, the cut of the cupper, and branding with fire. But I forbid my community from branding.",
+        context=B("Names three treatments known at the time, and discourages the third. Scholars discuss why cautery was discouraged.",
+                  "يذكر ثلاثة علاجات كانت معروفة آنذاك، وينهى عن الثالث، ويناقش العلماء علّة النهي عن الكي."),
+        spiritual=B("Historical treatments are described, not prescribed. Cupping today must follow safety rules and local licensing.",
+                    "يصف الحديث علاجات تاريخية ولا يصفها وصفةً، والحجامة اليوم يجب أن تلتزم بقواعد السلامة والتراخيص المحلية."),
+        source_url="https://sunnah.com/bukhari:5680", status="awaiting",
+    ),
+]
+ENTRY_BY_SLUG = {e["slug"]: e for e in ENTRIES}
+
+# ---- Additional entries. Arabic and English copied from sunnah.com / quran.com
+# (key words of the narration where marked excerpt=True). All await scholar sign-off.
+def _h(slug, topic, title, num, inbook, narrator, arabic, translation, context, spiritual, collection=("Sahih al-Bukhari", "صحيح البخاري"), book=("Book of Medicine", "كتاب الطب"), grading=("Sahih", "صحيح"), url=None):
+    return dict(slug=slug, kind="hadith", topic=topic, title=B(*title), collection=B(*collection),
+                ref=B(f"{book[0]}, no. {num}", f"{book[1]}، رقم {num}"), number=num, inbook=inbook,
+                narrator=B(*narrator), grading=B(*grading), arabic=arabic, translation=translation, excerpt=True,
+                context=B(*context), spiritual=B(*spiritual), source_url=url or f"https://sunnah.com/bukhari:{num}", status="awaiting")
+
+def _q(slug, topic, title, surah, num, arabic, translation, context, spiritual):
+    return dict(slug=slug, kind="quran", topic=topic, title=B(*title), collection=B("The Qur’an", "القرآن الكريم"),
+                ref=B(f"Surah {surah[0]} {num}", f"سورة {surah[1]}: {num.split(':')[1]}"), number=num, narrator=None, grading=None,
+                arabic=arabic, translation=translation, translator="Dr. Mustafa Khattab, The Clear Qur’an",
+                context=B(*context), spiritual=B(*spiritual), source_url=f"https://quran.com/{num.replace(':','/')}", status="awaiting")
+
+ENTRIES += [
+    _h("bukhari-5684", ["honey"], ("“Let him drink honey”", "«اسقِه عسلًا»"), "5684", "Book 76, Hadith 7",
+       ("Abu Sa‘id al-Khudri", "أبو سعيد الخدري"), "اسْقِهِ عَسَلاً", "Let him drink honey.",
+       ("A man came back several times saying his brother’s stomach complaint continued. Each time he was told to give honey, and the brother recovered.",
+        "عاد رجلٌ مرارًا يخبر أن بطن أخيه ما زال يشتكي، فكان يُؤمر في كل مرة بسقيه العسل حتى برئ."),
+       ("The narration teaches trust and persistence. It does not set a dose, and ongoing diarrhoea or pain still needs a medical check, especially in children and older people.",
+        "يعلّم الحديث التوكل والمثابرة، ولا يحدد جرعة. واستمرار الإسهال أو الألم يستدعي فحصًا طبيًا، لا سيما عند الأطفال وكبار السن.")),
+    _h("bukhari-5689", ["talbinah"], ("Talbinah comforts the sick", "التلبينة تُجِمّ فؤاد المريض"), "5689", "Book 76, Hadith 12",
+       ("‘Aishah, via ‘Urwah", "عائشة، من طريق عروة"), "إِنَّ التَّلْبِينَةَ تُجِمُّ فُؤَادَ الْمَرِيضِ، وَتَذْهَبُ بِبَعْضِ الْحُزْنِ",
+       "At-Talbina gives rest to the heart of the patient and makes it active and relieves some of his sorrow and grief.",
+       ("‘Aishah recommended talbinah, a soft barley dish, for the sick and for families grieving a death, citing the Prophet ﷺ.",
+        "كانت عائشة رضي الله عنها توصي بالتلبينة، وهي حساء شعير لين، للمريض وللمحزون على ميّت، مستندةً إلى قول النبي ﷺ."),
+       ("A gentle, nourishing food for hard days. It is not a treatment for depression or heart disease.",
+        "طعامٌ لطيف مغذٍّ في الأيام الصعبة، وليس علاجًا للاكتئاب أو أمراض القلب.")),
+    _h("bukhari-5445", ["dates"], ("Seven ‘Ajwa dates in the morning", "سبع تمرات عجوة صباحًا"), "5445", "Book 70, Hadith 74",
+       ("Sa‘d ibn Abi Waqqas", "سعد بن أبي وقاص"), "مَنْ تَصَبَّحَ كُلَّ يَوْمٍ سَبْعَ تَمَرَاتٍ عَجْوَةً",
+       "He who eats seven ‘Ajwa dates every morning…",
+       ("The narration continues that such a person will not be harmed by poison or magic that day. It appears in the Book of Food.",
+        "يتمّ الحديث بأن من فعل ذلك لم يضرّه سمٌّ ولا سحر ذلك اليوم، وهو في كتاب الأطعمة."),
+       ("Scholars discuss whether the promise is specific to Madinah’s ‘Ajwa. It is not protection against real poisoning: call emergency services.",
+        "يناقش العلماء اختصاص ذلك بعجوة المدينة. وليس الحديث وقايةً من التسمم الفعلي؛ اتصل بالطوارئ عند الاشتباه."),
+       book=("Book of Food", "كتاب الأطعمة")),
+    _h("bukhari-5692", ["qust-al-hindi"], ("The Indian incense (qust)", "العود الهندي (القسط)"), "5692", "Book 76, Hadith 15",
+       ("Umm Qays bint Mihsan", "أم قيس بنت محصن"), "عَلَيْكُمْ بِهَذَا الْعُودِ الْهِنْدِيِّ",
+       "Treat with the Indian incense, for it has healing for seven diseases.",
+       ("The narration names its use for throat trouble and pleurisy, by sniffing or applying to the side of the mouth.",
+        "يذكر الحديث استعماله للعُذرة وذات الجنب، سعوطًا أو لدودًا."),
+       ("Some modern products sold as costus have been contaminated or mislabelled, and Aristolochia substitutes can damage the kidneys. Buy only tested, identified material.",
+        "بيعت منتجات حديثة باسم القسط وهي ملوّثة أو مغشوشة، وبعض البدائل من نبات الأرسطولوخيا تضر الكلى. لا تشترِ إلا مادة مفحوصة معروفة المصدر.")),
+    _h("bukhari-5696", ["hijama", "qust-al-hindi"], ("Cupping and sea costus", "الحجامة والقسط البحري"), "5696", "Book 76, Hadith 18",
+       ("Anas ibn Malik", "أنس بن مالك"), "إِنَّ أَمْثَلَ مَا تَدَاوَيْتُمْ بِهِ الْحِجَامَةُ وَالْقُسْطُ الْبَحْرِيُّ",
+       "The best medicines you may treat yourselves with are cupping and sea incense.",
+       ("The narration also records that the Prophet ﷺ paid the cupper Abu Taybah, and advised against pressing children’s throats to treat tonsillitis.",
+        "يذكر الحديث أن النبي ﷺ أعطى الحجّام أبا طيبة أجره، ونهى عن غمز حلوق الأطفال لعلاج العُذرة."),
+       ("Hijama today must be done by a licensed practitioner with sterile single-use equipment after a suitability check.",
+        "يجب أن تُجرى الحجامة اليوم على يد ممارس مرخّص بأدوات معقّمة تُستخدم مرة واحدة بعد تقييم الملاءمة.")),
+    _h("tirmidhi-1851", ["olive-oil"], ("Eat olive oil and anoint with it", "كلوا الزيت وادّهنوا به"), "1851", "Book 25, Hadith 67",
+       ("‘Umar ibn al-Khattab", "عمر بن الخطاب"), "كُلُوا الزَّيْتَ وَادَّهِنُوا بِهِ فَإِنَّهُ مِنْ شَجَرَةٍ مُبَارَكَةٍ",
+       "Eat olive and use its oil, for indeed it is a blessed tree.",
+       ("Recorded by at-Tirmidhi in the chapters on food. Graded sahih by Darussalam’s editors.",
+        "أخرجه الترمذي في أبواب الأطعمة، وصحّحه محققو دار السلام."),
+       ("Olive oil is a healthy everyday fat. Applying oil to skin is not a treatment for eczema or infections without advice.",
+        "زيت الزيتون دهنٌ صحي يومي، ودهن الجلد به ليس علاجًا للإكزيما أو الالتهابات دون استشارة."),
+       collection=("Jami‘ at-Tirmidhi", "جامع الترمذي"), book=("Chapters on Food", "أبواب الأطعمة"),
+       grading=("Sahih (Darussalam)", "صحيح (دار السلام)"), url="https://sunnah.com/tirmidhi:1851"),
+    _q("quran-23-20", ["olive-oil"], ("The tree of Mount Sinai", "شجرة طور سيناء"), ("al-Mu’minun", "المؤمنون"), "23:20",
+       "وَشَجَرَةٗ تَخۡرُجُ مِن طُورِ سَيۡنَآءَ تَنۢبُتُ بِٱلدُّهۡنِ وَصِبۡغٖ لِّلۡأٓكِلِينَ",
+       "as well as ˹olive˺ trees which grow at Mount Sinai, providing oil and a condiment to eat.",
+       ("Part of a passage listing provision: water, gardens of palms and vines, and the olive tree. Mufassirun identify the tree as the olive.",
+        "ضمن آياتٍ تعدّد النعم: الماء وجنات النخيل والأعناب وشجرة الزيتون، وقد فسّرها المفسرون بالزيتونة."),
+       ("A reminder of blessing in everyday food, not a medical claim.", "تذكيرٌ بالنعمة في الطعام اليومي، لا ادعاءٌ طبي.")),
+    _q("quran-16-11", ["olive-oil", "dates", "grapes"], ("Olives, palms and grapes", "الزيتون والنخيل والأعناب"), ("an-Nahl", "النحل"), "16:11",
+       "يُنۢبِتُ لَكُم بِهِ ٱلزَّرۡعَ وَٱلزَّيۡتُونَ وَٱلنَّخِيلَ وَٱلۡأَعۡنَٰبَ وَمِن كُلِّ ٱلثَّمَرَٰتِۚ إِنَّ فِي ذَٰلِكَ لَأٓيَةٗ لِّقَوۡمٖ يَتَفَكَّرُونَ",
+       "With it He produces for you ˹various˺ crops, olives, palm trees, grapevines, and every type of fruit. Surely in this is a sign for those who reflect.",
+       ("Rain is described as the source of crops, olives, dates and grapes, as a sign for those who reflect.",
+        "يصف المطر سببًا لإنبات الزرع والزيتون والنخيل والأعناب، آيةً لقوم يتفكرون."),
+       ("Mention in the Qur’an shows honour and blessing; it is not by itself evidence of a health effect.",
+        "ذكرُ الطعام في القرآن تشريفٌ ونعمة، وليس بذاته دليلًا على أثر صحي.")),
+    _q("quran-55-68", ["dates", "pomegranate"], ("Palms and pomegranates", "النخل والرمان"), ("ar-Rahman", "الرحمن"), "55:68",
+       "فِيهِمَا فَٰكِهَةٞ وَنَخۡلٞ وَرُمَّانٞ", "In both will be fruit, palm trees, and pomegranates.",
+       ("Describes the gardens of Paradise. Dates and pomegranates are named alongside fruit in general.",
+        "في وصف جنّتين من الجنة، ذُكر فيهما النخل والرمان مع الفاكهة عمومًا."),
+       ("A verse about the Hereafter. We link it here for context only.", "آيةٌ في وصف الآخرة، نوردها هنا للسياق فقط.")),
+]
+ENTRY_BY_SLUG = {e["slug"]: e for e in ENTRIES}

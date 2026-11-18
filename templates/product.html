@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% from "macros.html" import art, ico, breadcrumbs, product_card, photo with context %}
+{% block schema %}{% if p.status == 'available' %}<script type="application/ld+json">{{ {"@context":"https://schema.org","@type":"Product","name":p.name|tr,"sku":p.sku,"description":p.desc|tr,"category":p.cls|tr,"offers":{"@type":"Offer","price":p.price,"priceCurrency":"SAR","availability":"https://schema.org/InStock" if p.stock > 0 else "https://schema.org/OutOfStock"}}|tojson }}</script>{% endif %}{% endblock %}
+{% block main %}
+<div class="wrap">
+  <div style="padding-top:28px">{{ breadcrumbs(crumbs, p.name|tr) }}</div>
+  <div class="pdp">
+    <div>
+      <div class="pdp-art">{% if ('p-' ~ p.slug) in PHOTO_DIM %}{{ photo('p-' ~ p.slug, eager=true) }}{% else %}{{ art(p.icon, 260) }}{% endif %}</div>
+    </div>
+    <div>
+      <span class="badge line">{{ p.cls|tr }}</span>
+      <h1 style="margin-top:12px">{{ p.name|tr }}</h1>
+      <p class="muted" style="margin:6px 0 0">{{ p.size|size }}</p>
+      <p style="font-size:18px; margin:20px 0 0">{{ p.desc|tr }}</p>
+      {% if p.status == 'available' %}
+        <p class="price" style="margin:24px 0 0">{{ p.price|money }}</p>
+        <p class="small muted" style="margin:4px 0 0">{{ t('price_incl') }}. <span data-fx="{{ p.price }}"></span></p>
+        <div class="buybox">
+          <div class="qty"><button type="button" data-qty="-1" aria-label="{{ 'Decrease' if lang == 'en' else 'إنقاص' }}">−</button><input type="number" min="1" max="{{ p.stock }}" value="1" aria-label="{{ t('qty') }}" data-qty-input><button type="button" data-qty="1" aria-label="{{ 'Increase' if lang == 'en' else 'زيادة' }}">+</button></div>
+          <button class="btn btn-primary" type="button" data-add="{{ p.slug }}" data-add-qty>{{ t('add_cart') }}</button>
+        </div>
+        <p class="small" style="color:var(--olive); font-weight:600; display:flex; gap:6px; align-items:center">{{ ico('check', 16) }} {% if p.stock < 10 %}{{ t('low_stock', n=p.stock) }}{% else %}{{ t('in_stock') }}{% endif %}</p>
+      {% else %}
+        <div class="alert warn" style="margin-top:24px">{{ ico('info', 20) }}<p><b>{% if p.status == 'pending' %}{{ t('pending_approval') }}{% else %}{{ t('not_for_sale') }}{% endif %}.</b> {{ p.desc|tr }}</p></div>
+      {% endif %}
+      <div class="row small muted" style="margin:16px 0 24px; flex-wrap:nowrap">{{ ico('truck', 18) }} {{ t('ships_to') }}: {% if p.ship %}{% for r in REGIONS if r.code in p.ship %}{{ r.name|tr }}{% if not loop.last %}, {% endif %}{% endfor %}{% else %}{{ t('no_ship') }}{% endif %}</div>
+
+      <details class="acc" open><summary>{{ 'Product details' if lang == 'en' else 'تفاصيل المنتج' }}{{ ico('down', 18) }}</summary><div>
+        <dl class="kv">
+          <div><dt>{{ t('sku') }}</dt><dd dir="ltr">{{ p.sku }}</dd></div>
+          <div><dt>{{ t('legal_class') }}</dt><dd>{{ p.cls|tr }}</dd></div>
+          <div><dt>{{ t('supplier') }}</dt><dd>{{ p.supplier|tr }}</dd></div>
+          <div><dt>{{ t('origin') }}</dt><dd>{{ p.origin|tr }}</dd></div>
+          <div><dt>{{ t('size') }}</dt><dd>{{ p.size|size }}</dd></div>
+          <div><dt>{{ t('batch') }}</dt><dd>{{ 'Printed on the pack and your invoice' if lang == 'en' else 'مطبوع على العبوة والفاتورة' }}</dd></div>
+          <div><dt>{{ t('expiry') }}</dt><dd>{{ 'At least 6 months at dispatch' if lang == 'en' else '6 أشهر على الأقل عند الشحن' }}</dd></div>
+          {% if p.coa %}<div><dt>{{ 'Certificate of analysis' if lang == 'en' else 'شهادة التحليل' }}</dt><dd>{{ 'Sent with your order' if lang == 'en' else 'تُرسل مع طلبك' }}</dd></div>{% endif %}
+        </dl></div></details>
+      <details class="acc"><summary>{{ t('ingredients') }} {{ 'and allergens' if lang == 'en' else 'ومسبّبات الحساسية' }}{{ ico('down', 18) }}</summary><div><p style="margin:0 0 8px"><b>{{ t('ingredients') }}:</b> {{ p.ingredients|tr }}</p><p style="margin:0"><b>{{ t('allergens') }}:</b> {{ p.allergens|tr }}</p></div></details>
+      <details class="acc"><summary>{{ t('precautions') }} {{ 'and storage' if lang == 'en' else 'والحفظ' }}{{ ico('down', 18) }}</summary><div>{% if p.precautions %}<ul style="margin:0 0 10px; padding-inline-start:20px">{% for x in p.precautions %}<li>{{ x|tr }}</li>{% endfor %}</ul>{% endif %}<p style="margin:0">{{ p.storage|tr }}</p><p style="margin:10px 0 0">{{ t('not_cure') }}</p></div></details>
+      <details class="acc"><summary>{{ 'Shipping and returns' if lang == 'en' else 'الشحن والإرجاع' }}{{ ico('down', 18) }}</summary><div><p style="margin:0">{{ t('returns_note') }} <a class="link" href="{{ u('support/refunds.html') }}">{{ 'Full policy' if lang == 'en' else 'السياسة كاملة' }}</a></p></div></details>
+      <a class="acc-link" href="#reviews">{{ t('reviews') }} <span class="small muted">{{ 'No reviews yet. Write the first' if lang == 'en' else 'لا تقييمات بعد. اكتب أول تقييم' }}</span></a>
+
+      <div class="aside-card" style="margin-top:28px">
+        <h3>{{ t('ask_suitability') }}</h3><p>{{ t('ask_suit_d') }}</p>
+        <a class="btn btn-ghost btn-sm" href="{{ u('appointments/book.html') }}#remedy-safety">{{ t('book_safety') }}</a>
+        {% if p.topic %}<p style="margin:14px 0 0"><a class="link small" href="{{ u('topics/' ~ p.topic ~ '.html') }}">{{ t('learn_about') }} {{ TOPIC[p.topic].name|tr }}</a></p>{% endif %}
+      </div>
+    </div>
+  </div>
+  {% set rel = [] %}{% for q in PRODUCTS if q.slug != p.slug and q.status == 'available' and (q.cat == p.cat or q.topic == p.topic) %}{% set _ = rel.append(q) %}{% endfor %}
+  {% if rel %}
+  <section style="padding-top:0" id="reviews">
+    <div class="wrap form-layout">
+      <div>
+        <h2 style="font-size:28px; margin-bottom:12px">{{ 'Customer reviews' if lang == 'en' else 'تقييمات العملاء' }}</h2>
+        <p class="muted">{{ 'No reviews yet for this product.' if lang == 'en' else 'لا توجد تقييمات لهذا المنتج بعد.' }}</p>
+        <div class="alert info" style="margin-top:20px">{{ ico('info', 20) }}<p>{{ 'Every review is read before it is published. We remove claims that a product treated or cured an illness, and we never pay for reviews.' if lang == 'en' else 'نقرأ كل تقييم قبل نشره، ونحذف أي ادعاء بأن المنتج عالج مرضًا أو شفى منه، ولا ندفع مقابل التقييمات أبدًا.' }}</p></div>
+      </div>
+      <form class="wiz-panel stack" data-demo-form data-kind="review" data-ok="{{ 'Thanks. Your review will appear once it has been checked, usually within two working days.' if lang == 'en' else 'شكرًا. سيظهر تقييمك بعد مراجعته، غالبًا خلال يومي عمل.' }}" novalidate>
+        <input type="hidden" name="product" value="{{ p.slug }}">
+        <h3 style="font-size:20px">{{ 'Write a review' if lang == 'en' else 'اكتب تقييمًا' }}</h3>
+        <div class="form-grid">
+          <label class="field">{{ 'Rating' if lang == 'en' else 'التقييم' }}<select name="rating" required><option value="">{{ 'Choose' if lang == 'en' else 'اختر' }}</option>{% for n in [5,4,3,2,1] %}<option value="{{ n }}">{{ n }} / 5</option>{% endfor %}</select><span class="err" aria-live="polite"></span></label>
+          <label class="field">{{ t('order_ref') }}<input name="order" dir="ltr" required><span class="err" aria-live="polite"></span></label>
+          <label class="field full">{{ 'Your review' if lang == 'en' else 'تقييمك' }}<textarea name="review" required placeholder="{{ 'Taste, quality, packaging, delivery' if lang == 'en' else 'الطعم والجودة والتغليف والتوصيل' }}"></textarea><span class="err" aria-live="polite"></span></label>
+          <label class="field">{{ 'Name to show' if lang == 'en' else 'الاسم الظاهر' }}<input name="name" required autocomplete="given-name"><span class="err" aria-live="polite"></span></label>
+          <label class="field">{{ t('email') }}<input name="email" type="email" dir="ltr" required autocomplete="email"><span class="err" aria-live="polite"></span></label>
+        </div>
+        <div><button class="btn btn-primary" type="submit">{{ 'Submit review' if lang == 'en' else 'أرسل التقييم' }}</button></div>
+        <p class="small" data-form-msg role="status"></p>
+        <p class="small muted">{{ 'Had a reaction to this product?' if lang == 'en' else 'تعرّضت لتحسّس من هذا المنتج؟' }} <a class="link" href="{{ u('support/report-product.html') }}">{{ 'Report it here instead' if lang == 'en' else 'أبلغ عنه هنا' }}</a></p>
+      </form>
+    </div>
+  </section>
+  <section style="padding-top:0">
+    <h2 style="font-size:28px; margin-bottom:24px">{{ 'You may also like' if lang == 'en' else 'قد يعجبك أيضًا' }}</h2>
+    <div class="products">{% for q in rel[:4] %}{{ product_card(q) }}{% endfor %}</div>
+  </section>
+  {% endif %}
+</div>
+{% endblock %}

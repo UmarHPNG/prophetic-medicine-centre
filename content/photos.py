@@ -1,0 +1,77 @@
+"""Photography. Files live in static/img/<key>.jpg (licensed free from Pexels and Pixabay).
+Alt text describes what is in the picture, in both languages."""
+from .topics import B
+
+ALT = {
+    # topics
+    "topic-black-seed": B("Black seed (Nigella sativa) in a glass jar", "حبة البركة في وعاء زجاجي"),
+    "topic-honey": B("A jar of golden honey with a wooden dipper", "برطمان عسل ذهبي مع ملعقة خشبية"),
+    "topic-dates": B("Ajwa dates served on a decorated table", "تمر العجوة على مائدة مزيّنة"),
+    "topic-olive-oil": B("A bottle of olive oil with olives and olive branches", "زجاجة زيت زيتون مع حبات وأغصان الزيتون"),
+    "topic-figs": B("Fresh figs, one cut open", "تين طازج وثمرة مشقوقة"),
+    "topic-talbinah": B("Whole barley grains", "حبوب الشعير الكاملة"),
+    "topic-milk": B("A glass of fresh milk", "كوب من الحليب الطازج"),
+    "topic-zamzam": B("Pilgrims at a Zamzam water station in Makkah", "حجاج عند سقيا زمزم في مكة المكرمة"),
+    "topic-vinegar": B("A bottle of homemade vinegar", "زجاجة خل منزلي"),
+    "topic-grapes": B("Purple grapes on the vine", "عناقيد العنب على الكرمة"),
+    "topic-pomegranate": B("A pomegranate broken open to show its seeds", "رمانة مفتوحة تظهر حبوبها"),
+    "topic-cucumber-melon": B("Slices of red watermelon", "شرائح البطيخ الأحمر"),
+    "topic-gourd": B("Fresh green bottle gourds", "قرع أخضر طازج"),
+    "topic-senna": B("Yellow flowers of the senna plant", "أزهار نبات السنا الصفراء"),
+    "topic-hijama": B("A practitioner holding a glass cupping cup", "ممارس يحمل كأس حجامة زجاجية"),
+    "topic-ruqyah": B("An open copy of the Qur’an", "مصحف مفتوح"),
+    "topic-cauterisation": B("A page of a classical Arabic manuscript", "صفحة من مخطوط عربي قديم"),
+    # products
+    "p-sidr-honey": B("A jar of dark sidr honey", "برطمان عسل السدر الداكن"),
+    "p-wildflower-honey": B("Jars of wildflower honey with dippers", "برطمانات عسل الزهور البرية مع ملاعق"),
+    "p-honeycomb": B("Pieces of raw honeycomb", "قطع من شمع العسل الخام"),
+    "p-black-seed-whole": B("Whole black seeds, close up", "بذور الحبة السوداء الكاملة عن قرب"),
+    "p-black-seed-oil": B("A small amber bottle of oil with a dropper", "زجاجة زيت كهرمانية صغيرة بقطّارة"),
+    "p-black-seed-capsules": B("Brown oil capsules", "كبسولات زيت بنية"),
+    "p-ajwa-dates": B("Dark Ajwa dates arranged in rows", "تمر العجوة الداكن مصفوفًا"),
+    "p-sukkari-dates": B("Golden Sukkari dates at a market in Madinah", "تمر السكري الذهبي في سوق بالمدينة المنورة"),
+    "p-dried-figs": B("Dried figs in a white bowl", "تين مجفف في وعاء أبيض"),
+    "p-olive-oil-evoo": B("A bottle of extra virgin olive oil", "زجاجة زيت زيتون بكر ممتاز"),
+    "p-table-olives": B("Green olives in a bowl", "زيتون أخضر في وعاء"),
+    "p-talbinah-mix": B("A bowl of barley with a wooden spoon", "وعاء شعير مع ملعقة خشبية"),
+    "p-barley-flour": B("A hand holding barley grains", "يد تحمل حبوب الشعير"),
+    "p-olive-soap": B("Two bars of natural soap", "قطعتا صابون طبيعي"),
+    "p-guide-book": B("An open book", "كتاب مفتوح"),
+    "p-gift-box": B("A bowl of dates with prayer beads on a woven cloth", "وعاء تمر مع مسبحة على قماش منسوج"),
+    "p-zamzam": B("Zamzam water containers at the Grand Mosque", "حافظات ماء زمزم في المسجد الحرام"),
+    # services
+    "s-general-health-assessment": B("A doctor talking with a patient at her desk", "طبيبة تتحدث مع مريض على مكتبها"),
+    "s-preventive-health": B("A clinician measuring blood pressure", "ممارس صحي يقيس ضغط الدم"),
+    "s-nutrition-dietetics": B("A dietitian discussing a meal plan with a client", "أخصائية تغذية تناقش خطة غذائية مع مراجعة"),
+    "s-metabolic-health": B("A person checking a reading on a home monitor", "شخص يتحقق من قراءة جهاز منزلي"),
+    "s-digestive-health": B("A doctor listening to a patient", "طبيبة تستمع إلى مريضة"),
+    "s-sleep-wellbeing": B("A man asleep in a sunlit bedroom", "رجل نائم في غرفة مشمسة"),
+    "s-hijama-suitability": B("A practitioner preparing sterile cupping cups", "ممارس يجهّز كؤوس حجامة معقّمة"),
+    "s-diagnostic-testing": B("A laboratory centrifuge being loaded with samples", "تحميل عيّنات في جهاز طرد مركزي بالمختبر"),
+    "s-follow-up-care": B("A doctor reviewing results with a patient", "طبيبة تراجع النتائج مع مريض"),
+    # general
+    "telehealth": B("A clinician on a video consultation", "ممارسة صحية في استشارة بالفيديو"),
+    "doctor-hijab": B("A doctor with a stethoscope", "طبيبة مع سماعة طبية"),
+    "pharmacist": B("A pharmacist holding medicine packs", "صيدلانية تحمل علب أدوية"),
+    "dietitian": B("A dietitian planning meals with fresh fruit", "أخصائية تغذية تخطط وجبات مع فاكهة طازجة"),
+    "hajj": B("Pilgrims at the Kaaba in Makkah", "الحجاج عند الكعبة المشرفة في مكة المكرمة"),
+    "madinah": B("Inside the Prophet’s Mosque in Madinah", "داخل المسجد النبوي في المدينة المنورة"),
+    "research": B("A scientist working at a microscope", "باحثة تعمل على مجهر"),
+    "lab-glass": B("Clean glass test tubes in a laboratory", "أنابيب اختبار زجاجية في مختبر"),
+    "clinic": B("A bright, clean examination room", "غرفة فحص مشرقة ونظيفة"),
+    "olive-tree": B("An olive tree heavy with fruit at sunset", "شجرة زيتون مثمرة عند الغروب"),
+    "olive-branch": B("An olive branch with green olives", "غصن زيتون بحبات خضراء"),
+    "manuscript": B("Arabic calligraphy on an old manuscript", "خط عربي على مخطوط قديم"),
+    "quran-study": B("Two people reading the Qur’an together", "شخصان يقرآن القرآن معًا"),
+    "herbs-mortar": B("Dried herbs in a stone mortar", "أعشاب مجففة في هاون حجري"),
+    "honey-jars": B("Jars of honey with honeycomb", "برطمانات عسل مع شمعه"),
+    "bp": B("A blood pressure check", "قياس ضغط الدم"),
+    "dates-quran": B("A bowl of dates beside the Qur’an", "وعاء تمر بجانب المصحف"),
+}
+
+# hub/page header photos by section
+SECTION_PHOTO = {
+    "nav_foods": "topic-olive-oil", "nav_remedies": "herbs-mortar", "nav_assess": "s-general-health-assessment",
+    "nav_online": "telehealth", "nav_research": "research", "nav_shop": "honey-jars", "nav_hadith": "manuscript",
+    "nav_education": "quran-study", "nav_about": "olive-tree", "util": "olive-branch",
+}

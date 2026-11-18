@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% from "macros.html" import ico, breadcrumbs with context %}
+{% block main %}
+<div class="wrap" style="padding-top:28px">
+  {{ breadcrumbs(crumbs, title|tr) }}
+  <div class="row between" style="margin-top:16px">
+    <h1 style="font-size:clamp(34px,4vw,52px)">{{ title|tr }}</h1>
+    <span class="lock">{{ ico('lock', 16) }}{{ 'Healthcare-grade security. Separate from your shop account.' if lang == 'en' else 'أمان بمستوى الرعاية الصحية، ومنفصلة عن حساب المتجر.' }}</span>
+  </div>
+</div>
+<div class="wrap app" data-tabs-app>
+  <nav class="side-nav" aria-label="{{ t('portal') }}">
+    {% for id, en, ar in [('appointments','Appointments','المواعيد'),('summaries','Consultation summaries','ملخصات الاستشارات'),('messages','Secure messages','الرسائل الآمنة'),('documents','Documents and results','المستندات والنتائج'),('forms','Intake forms','نماذج الاستقبال'),('invoices','Invoices','الفواتير'),('privacy','Privacy and access','الخصوصية والوصول')] %}
+    <button type="button" data-app-tab="{{ id }}" {% if loop.first %}aria-current="page"{% endif %}>{{ en if lang == 'en' else ar }}</button>
+    {% endfor %}
+  </nav>
+  <div>
+    <section data-app-panel="appointments" style="padding:0">
+      <div class="panel-head"><h2>{{ 'Appointments' if lang == 'en' else 'المواعيد' }}</h2><a class="btn btn-primary btn-sm" href="{{ u('appointments/book.html') }}">{{ t('nav_book') }}</a></div>
+      <h3 style="margin-bottom:12px">{{ 'Upcoming' if lang == 'en' else 'القادمة' }}</h3>
+      <div class="stack" data-upcoming>
+        <p class="muted" data-none>{{ 'No upcoming appointments. Book one to see it here.' if lang == 'en' else 'لا توجد مواعيد قادمة. احجز موعدًا ليظهر هنا.' }}</p>
+      </div>
+      <h3 style="margin:32px 0 12px">{{ 'Past' if lang == 'en' else 'السابقة' }}</h3>
+      <p class="muted">{{ 'Past appointments appear here after your first consultation.' if lang == 'en' else 'تظهر المواعيد السابقة هنا بعد استشارتك الأولى.' }}</p>
+    </section>
+    <section data-app-panel="summaries" hidden style="padding:0">
+      <div class="panel-head"><h2>{{ 'Consultation summaries' if lang == 'en' else 'ملخصات الاستشارات' }}</h2></div>
+      <p class="muted">{{ 'After each consultation your clinician’s advice, referrals and next steps appear here.' if lang == 'en' else 'بعد كل استشارة تظهر هنا نصيحة طبيبك والإحالات والخطوات التالية.' }}</p>
+    </section>
+    <section data-app-panel="messages" hidden style="padding:0">
+      <div class="panel-head"><h2>{{ 'Secure messages' if lang == 'en' else 'الرسائل الآمنة' }}</h2></div>
+      <div class="stack" data-msgs>
+        
+      </div>
+      <form class="row" style="margin-top:16px; flex-wrap:nowrap" data-msg-form><label class="sr" for="pm">{{ 'Message' if lang == 'en' else 'رسالة' }}</label><input id="pm" dir="auto" style="flex:1; min-height:48px; border:1px solid var(--sage-mid); border-radius:8px; padding-inline:14px; font:inherit" placeholder="{{ 'Write a message' if lang == 'en' else 'اكتب رسالة' }}"><button class="btn btn-primary" type="submit">{{ 'Send' if lang == 'en' else 'إرسال' }}</button></form>
+      <p class="small muted" style="margin-top:10px">{{ 'Not for urgent problems. Replies within 2 working days.' if lang == 'en' else 'ليست للمشكلات العاجلة، والرد خلال يومي عمل.' }}</p>
+    </section>
+    <section data-app-panel="documents" hidden style="padding:0">
+      <div class="panel-head"><h2>{{ 'Documents and results' if lang == 'en' else 'المستندات والنتائج' }}</h2><label class="btn btn-ghost btn-sm">{{ ico('file', 16) }} {{ 'Upload' if lang == 'en' else 'رفع' }}<input type="file" hidden data-doc-upload multiple></label></div>
+      <div class="table-wrap"><table class="table"><thead><tr><th scope="col">{{ 'Document' if lang == 'en' else 'المستند' }}</th><th scope="col">{{ 'Shared by' if lang == 'en' else 'شاركه' }}</th><th scope="col">{{ 'Date' if lang == 'en' else 'التاريخ' }}</th></tr></thead>
+      <tbody data-docs></tbody></table></div>
+    </section>
+    <section data-app-panel="forms" hidden style="padding:0">
+      <div class="panel-head"><h2>{{ 'Intake forms' if lang == 'en' else 'نماذج الاستقبال' }}</h2></div>
+      <p class="muted">{{ 'Forms for upcoming appointments appear here. You can update your medicines and allergies at any time.' if lang == 'en' else 'تظهر هنا نماذج المواعيد القادمة، ويمكنك تحديث أدويتك وحساسيتك في أي وقت.' }}</p>
+      <a class="btn btn-ghost btn-sm" href="{{ u('appointments/book.html') }}">{{ 'Update health details' if lang == 'en' else 'حدّث بياناتك الصحية' }}</a>
+    </section>
+    <section data-app-panel="invoices" hidden style="padding:0">
+      <div class="panel-head"><h2>{{ 'Invoices' if lang == 'en' else 'الفواتير' }}</h2></div>
+      <p class="muted">{{ 'Consultation invoices only. Shop invoices are in your shop account.' if lang == 'en' else 'فواتير الاستشارات فقط، وفواتير المتجر في حساب المتجر.' }}</p>
+      <div class="table-wrap"><table class="table"><thead><tr><th scope="col">{{ t('invoice') }}</th><th scope="col">{{ t('b_service') }}</th><th scope="col">{{ t('total') }}</th></tr></thead><tbody></tbody></table></div>
+    </section>
+    <section data-app-panel="privacy" hidden style="padding:0">
+      <div class="panel-head"><h2>{{ 'Privacy and access' if lang == 'en' else 'الخصوصية والوصول' }}</h2></div>
+      <h3>{{ 'Your consents' if lang == 'en' else 'موافقاتك' }}</h3>
+      <label class="check"><input type="checkbox" checked> {{ 'Telehealth consultations' if lang == 'en' else 'الاستشارات عن بُعد' }}</label>
+      <label class="check"><input type="checkbox"> {{ 'Share my summary with my usual doctor' if lang == 'en' else 'مشاركة ملخصي مع طبيبي المعتاد' }}</label>
+      <label class="check"><input type="checkbox"> {{ 'Recording of consultations (off by default)' if lang == 'en' else 'تسجيل الاستشارات (متوقف افتراضيًا)' }}</label>
+      <h3 style="margin-top:28px">{{ 'Who has seen your record' if lang == 'en' else 'مَن اطّلع على سجلك' }}</h3>
+      <div class="table-wrap"><table class="table"><thead><tr><th scope="col">{{ 'Who' if lang == 'en' else 'مَن' }}</th><th scope="col">{{ 'Why' if lang == 'en' else 'السبب' }}</th><th scope="col">{{ 'When' if lang == 'en' else 'متى' }}</th></tr></thead>
+      <tbody><tr><td colspan="3" class="muted">{{ 'No one has opened your record yet.' if lang == 'en' else 'لم يطّلع أحد على سجلك بعد.' }}</td></tr></tbody></table></div>
+      <p style="margin-top:20px"><a class="link" href="{{ u('support/privacy.html') }}">{{ 'Privacy and health data notice' if lang == 'en' else 'إشعار الخصوصية والبيانات الصحية' }}</a></p>
+    </section>
+  </div>
+</div>
+{% endblock %}

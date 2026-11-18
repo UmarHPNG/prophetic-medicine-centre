@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+{% from "macros.html" import ico, sec_head, breadcrumbs, photo with context %}
+{% block main %}
+<div class="c-hero">
+  <div class="wrap">
+    <div>
+      <div style="color:#CDD3BE">{{ breadcrumbs(crumbs, t('nav_online')) }}</div>
+      <h1 style="margin-top:16px">{{ title|tr }}</h1>
+      <p class="lede">{{ 'Video appointments with licensed clinicians, in English or Arabic. For health reviews, nutrition advice and checking whether a remedy is safe for you.' if lang == 'en' else 'مواعيد بالفيديو مع أطباء مرخّصين، بالعربية أو الإنجليزية، للمراجعات الصحية والنصائح الغذائية والتحقق من سلامة العلاجات.' }}</p>
+      <div class="actions"><a class="btn btn-light" href="{{ u('appointments/book.html') }}">{{ t('book_online') }}</a><a class="btn" style="border-color:rgba(245,244,236,.5); color:#F5F4EC" href="#how-it-works">{{ 'How it works' if lang == 'en' else 'كيف تعمل' }}</a></div>
+    </div>
+    <div><div class="c-photo">{{ photo('telehealth', eager=true) }}</div>
+    <dl class="c-facts">
+      <div><dt>{{ 'Appointment length' if lang == 'en' else 'مدة الموعد' }}</dt><dd>15–30 {{ t('minutes') }}</dd></div>
+      <div><dt>{{ t('fee') }}</dt><dd>{{ 'From' if lang == 'en' else 'من' }} {{ 90|money }}</dd></div>
+      <div><dt>{{ 'Languages' if lang == 'en' else 'اللغات' }}</dt><dd>{{ 'English, Arabic, Urdu' if lang == 'en' else 'العربية، الإنجليزية، الأردية' }}</dd></div>
+      <div><dt>{{ 'Supported countries' if lang == 'en' else 'الدول المدعومة' }}</dt><dd>{{ 'Saudi Arabia, UAE, UK' if lang == 'en' else 'السعودية، الإمارات، المملكة المتحدة' }}</dd></div>
+    </dl></div>
+  </div>
+</div>
+
+<section id="categories" aria-labelledby="cat-title">
+  <div class="wrap">
+    {{ sec_head('Choose a consultation' if lang == 'en' else 'اختر الاستشارة', 'Not sure which one? Choose a general health review and the clinician will guide you.' if lang == 'en' else 'لست متأكدًا؟ اختر المراجعة الصحية العامة وسيرشدك الطبيب.', id='cat-title') }}
+    <div class="cats">{% for c in CONSULT_CATS %}<a class="cat" href="{{ u('appointments/book.html') }}#{{ c.slug }}"><h3>{{ c.name|tr }}</h3><p>{{ c.desc|tr }}</p><span class="cat-meta"><span>{{ c.dur }} {{ t('minutes') }}</span><span>{{ c.fee|money }}</span></span></a>{% endfor %}</div>
+  </div>
+</section>
+
+<section id="how-it-works" style="background:var(--sage)" aria-labelledby="how-title">
+  <div class="wrap">
+    {{ sec_head('How it works' if lang == 'en' else 'كيف تعمل', 'From booking to your summary, everything stays in your patient portal.' if lang == 'en' else 'من الحجز حتى الملخص، يبقى كل شيء في بوابة المريض.', id='how-title') }}
+    <ol class="journey" style="list-style:none; padding:0; margin:0">
+      {% for h, d in ([('Choose a service','Tell us where you are now, so we only show clinicians licensed for your country.'),('Pick a time','See real availability in your time zone and the clinician’s, with the fee shown up front.'),('Fill in your health form','Your reason for booking, symptoms, medicines and allergies, sent securely.'),('Join the video call','Test your camera and microphone, then wait in the secure waiting room.'),('Get your summary','Advice, referrals and next steps appear in your portal after the call.')] if lang == 'en' else [('اختر الخدمة','أخبرنا أين تتواجد الآن، لنعرض لك الأطباء المرخّصين في بلدك فقط.'),('اختر الموعد','شاهد المواعيد المتاحة بتوقيتك وتوقيت الطبيب، مع الرسوم بوضوح.'),('أكمل نموذجك الصحي','سبب الحجز والأعراض والأدوية والحساسية، تُرسل بأمان.'),('انضم إلى مكالمة الفيديو','اختبر الكاميرا والميكروفون، ثم انتظر في غرفة الانتظار الآمنة.'),('استلم ملخصك','تظهر النصيحة والإحالات والخطوات التالية في بوابتك بعد المكالمة.')]) %}
+      <li class="step"><span class="n">{{ t('step') }} {{ loop.index }}</span><h3>{{ h }}</h3><p>{{ d }}</p></li>{% endfor %}
+    </ol>
+  </div>
+</section>
+
+<section aria-labelledby="doc-title">
+  <div class="wrap">
+    {{ sec_head('Our clinicians' if lang == 'en' else 'أطباؤنا', 'Every licence is checked before a clinician can take bookings, and again before it expires.' if lang == 'en' else 'نتحقق من كل ترخيص قبل أن يستقبل الطبيب الحجوزات، ومرة أخرى قبل انتهائه.', u('assessment/practitioners.html'), 'See all clinicians' if lang == 'en' else 'جميع الأطباء', 'doc-title') }}
+    <div class="clinicians">
+      {% for p in PRACTITIONERS[:3] %}
+      <article class="doc-card">
+        <div class="avatar" aria-hidden="true">{{ p.initials }}</div>
+        <div><h3 style="font-size:18px">{{ p.name|tr }}</h3><p>{{ p.title|tr }}</p><p>{% for l in p.langs %}{{ {'en': ('English' if lang == 'en' else 'الإنجليزية'), 'ar': ('Arabic' if lang == 'en' else 'العربية'), 'ur': ('Urdu' if lang == 'en' else 'الأردية')}[l] }}{% if not loop.last %}, {% endif %}{% endfor %}</p><span class="verified">{{ ico('shield', 16) }}{{ p.licence|tr }}</span></div>
+        <div class="row" style="grid-column:1/-1; border-top:1px solid var(--line); padding-top:14px; justify-content:space-between"><span class="small muted">{{ 'Licensed in' if lang == 'en' else 'مرخّص في' }} {{ p.countries|join(', ') }}</span><a class="btn btn-primary btn-sm" href="{{ u('appointments/book.html') }}#clin-{{ p.id }}">{{ 'Book' if lang == 'en' else 'احجز' }}</a></div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:24px" aria-labelledby="bound-title">
+  <div class="wrap">
+    {{ sec_head('What an online consultation can and can’t do' if lang == 'en' else 'ما يمكن للاستشارة عن بُعد فعله وما لا يمكنها', id='bound-title') }}
+    <div class="boundaries">
+      <div class="bound"><h3>{{ 'It can help you' if lang == 'en' else 'يمكنها مساعدتك على' }}</h3><ul>{% for x in (['understand symptoms and decide what to do next','check whether a remedy or supplement is safe with your medicines','get advice on diet and nutrition','get a referral or tests arranged where needed','get prescriptions only where the law allows'] if lang == 'en' else ['فهم الأعراض وتحديد الخطوة التالية','التحقق من سلامة العلاج أو المكمّل مع أدويتك','الحصول على نصائح غذائية','ترتيب إحالة أو فحوصات عند الحاجة','الحصول على وصفة طبية حيث يسمح النظام فقط']) %}<li>{{ x }}</li>{% endfor %}</ul></div>
+      <div class="bound no"><h3 style="color:#5A3F0E">{{ 'Get urgent care instead if you have' if lang == 'en' else 'اطلب رعاية عاجلة بدلًا من ذلك إن كنت تعاني' }}</h3><ul style="color:#4A3A1C">{% for k in ['rf1','rf2','rf3','rf4','rf5'] %}<li>{{ t(k) }}</li>{% endfor %}</ul><p style="margin:16px 0 0; font-weight:600; color:#4A3A1C">{{ t('rf_stop') }}</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="questions" style="padding-top:24px" aria-labelledby="faq-title">
+  <div class="wrap">
+    {{ sec_head('Questions about online consultations' if lang == 'en' else 'أسئلة عن الاستشارات عن بُعد', id='faq-title') }}
+    <div class="faq">
+      {% for q, a in ([
+        ('Who can book?','Adults in a country where one of our clinicians is licensed. Children under 18 must be booked by a parent or guardian who attends the call.'),
+        ('How does the video call work?','You join from your browser using a secure link that expires after the appointment. There is nothing to install.'),
+        ('What equipment do I need?','A phone or computer with a camera and microphone, a stable internet connection and a quiet, private place. If video fails, the clinician may call you by phone where that is allowed.'),
+        ('Is my information private?','Your health information is encrypted and kept separate from shop orders. Only the clinicians caring for you can see it, and every access is logged.'),
+        ('Is the call recorded?','No. Calls are never recorded unless you give separate, explicit consent for a specific reason.'),
+        ('Can I cancel or reschedule?','Yes, free of charge up to 24 hours before, from your patient portal.'),
+        ('What if I miss the call or it drops?','Rejoin from the same link. If you cannot reconnect, the clinician will try to contact you and you can rebook from your portal.'),
+        ('Can I get a prescription?','Only where the law in your country allows it and the clinician decides it is right for you.'),
+        ('How do I get results and follow-up?','Your summary, any results and next steps appear in your patient portal, with an option to book a follow-up.')] if lang == 'en' else [
+        ('مَن يمكنه الحجز؟','البالغون المتواجدون في دولة لدى أحد أطبائنا ترخيص فيها، ويحجز وليّ الأمر لمن هم دون 18 عامًا ويحضر المكالمة.'),
+        ('كيف تعمل مكالمة الفيديو؟','تنضم من متصفحك عبر رابط آمن ينتهي بعد الموعد، دون الحاجة إلى تثبيت أي شيء.'),
+        ('ما الأجهزة التي أحتاجها؟','هاتف أو حاسوب بكاميرا وميكروفون، واتصال إنترنت مستقر، ومكان هادئ وخاص. وإن تعذّر الفيديو قد يتصل بك الطبيب هاتفيًا حيث يُسمح بذلك.'),
+        ('هل معلوماتي خاصة؟','تُشفَّر معلوماتك الصحية وتُحفظ منفصلة عن طلبات المتجر، ولا يطّلع عليها إلا أطباؤك، ويُسجَّل كل وصول إليها.'),
+        ('هل تُسجَّل المكالمة؟','لا. لا تُسجَّل المكالمات إلا بموافقة صريحة منفصلة ولسبب محدد.'),
+        ('هل يمكنني الإلغاء أو تغيير الموعد؟','نعم، مجانًا حتى 24 ساعة قبل الموعد، من بوابة المريض.'),
+        ('ماذا لو فاتتني المكالمة أو انقطعت؟','انضم مجددًا من الرابط نفسه، وإن تعذّر ذلك سيحاول الطبيب التواصل معك ويمكنك إعادة الحجز من بوابتك.'),
+        ('هل يمكنني الحصول على وصفة طبية؟','فقط حيث يسمح النظام في بلدك ويرى الطبيب أنها مناسبة لك.'),
+        ('كيف أحصل على النتائج والمتابعة؟','يظهر ملخصك وأي نتائج والخطوات التالية في بوابة المريض، مع إمكانية حجز متابعة.')]) %}
+      <details {% if loop.first %}open{% endif %}><summary>{{ q }}{{ ico('down', 20) }}</summary><p>{{ a }}</p></details>{% endfor %}
+    </div>
+  </div>
+</section>
+<section class="consult" style="padding-block:72px">
+  <div class="wrap" style="display:flex; justify-content:space-between; align-items:center; gap:32px; flex-wrap:wrap">
+    <div><h2>{{ 'Ready to speak to a clinician?' if lang == 'en' else 'هل أنت مستعد للتحدث إلى طبيب؟' }}</h2><p class="sub" style="margin-bottom:0">{{ t('emergency') }}</p></div>
+    <a class="btn btn-light" href="{{ u('appointments/book.html') }}">{{ t('book_online') }}</a>
+  </div>
+</section>
+{% endblock %}

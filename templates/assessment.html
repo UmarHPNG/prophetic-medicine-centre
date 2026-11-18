@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% from "macros.html" import ico, page_head, sec_head, photo with context %}
+{% set icmap = {'stetho':'stetho','shield':'shield','bowl':'bowl','pulse':'pulse','gut':'gut','moon':'moon','cupping':'cupping','flask':'flask','repeat':'repeat'} %}
+{% block main %}
+{% call page_head(title|tr, desc|tr, crumbs) %}
+<div class="row"><a class="btn btn-primary" href="{{ u('appointments/book.html') }}">{{ t('nav_book') }}</a><a class="btn btn-ghost" href="{{ u('assessment/practitioners.html') }}">{{ 'Find a practitioner' if lang == 'en' else 'ابحث عن ممارس' }}</a></div>
+{% endcall %}
+<section style="padding-top:48px">
+  <div class="wrap">
+    {{ sec_head('Our services' if lang == 'en' else 'خدماتنا', 'Licensed clinicians only. No automated diagnosis.' if lang == 'en' else 'أطباء مرخّصون فقط، ولا تشخيص آلي.') }}
+    <div class="grid-3">
+      {% for s in SERVICES %}
+      <a class="card" href="{{ u('assessment/' ~ s.slug ~ '.html') }}">
+        <span class="card-photo">{{ photo('s-' ~ s.slug) }}</span>
+        <h3>{{ s.name|tr }}</h3><p>{{ s.scope|tr }}</p>
+        <span class="meta-row"><span>{{ s.dur }} {{ t('minutes') }}{% if s.online %} · {{ t('online') }}{% endif %}{% if s.inperson %} · {{ t('in_person') }}{% endif %}</span><span>{% if s.fee %}{{ s.fee|money }}{% else %}{{ 'Priced by test' if lang == 'en' else 'حسب الفحص' }}{% endif %}</span></span>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+<section class="promise">
+  <div class="wrap">
+    {{ sec_head('Online or in person?' if lang == 'en' else 'عن بُعد أم حضوريًا؟', 'Some things need you in the room. We will tell you before you book.' if lang == 'en' else 'بعض الأمور تتطلب حضورك، وسنخبرك بذلك قبل الحجز.') }}
+    <div class="grid-2">
+      <div class="layer"><h3>{{ t('online') }}</h3><ul style="margin:12px 0 0; padding-inline-start:20px; color:var(--muted)">{% for x in (['History, symptoms and advice','Reviewing results','Nutrition plans','Remedy and medicine checks'] if lang == 'en' else ['التاريخ المرضي والأعراض والنصيحة','مراجعة النتائج','الخطط الغذائية','فحص العلاجات والأدوية']) %}<li>{{ x }}</li>{% endfor %}</ul></div>
+      <div class="layer"><h3>{{ t('in_person') }}</h3><ul style="margin:12px 0 0; padding-inline-start:20px; color:var(--muted)">{% for x in (['Physical examination','Blood tests and other investigations','Hijama procedures','Blood pressure and body measurements'] if lang == 'en' else ['الفحص السريري','تحاليل الدم والفحوصات الأخرى','إجراءات الحجامة','قياس الضغط وقياسات الجسم']) %}<li>{{ x }}</li>{% endfor %}</ul></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap">
+    {{ sec_head('What happens at your visit' if lang == 'en' else 'ماذا يحدث في زيارتك') }}
+    <ol class="steps" style="list-style:none; padding:0; margin:0">
+      {% for h, d in ([('Before','Book, confirm your identity and complete a secure health form.'),('During','Your clinician takes your history, examines you if in person, and orders tests only when needed.'),('After','You get a written care plan, results and follow-up in your patient portal.'),('Referral','If you need a specialist or urgent care, we refer you and tell you why.')] if lang == 'en' else [('قبل الزيارة','احجز وأكّد هويتك وأكمل النموذج الصحي الآمن.'),('أثناء الزيارة','يأخذ الطبيب تاريخك المرضي ويفحصك إن كانت حضورية، ولا يطلب فحوصات إلا عند الحاجة.'),('بعد الزيارة','تحصل على خطة رعاية مكتوبة ونتائج ومتابعة في بوابتك.'),('الإحالة','إن احتجت إلى أخصائي أو رعاية عاجلة نحيلك ونوضّح السبب.')]) %}
+      <li class="step"><span class="n">{{ t('step') }} {{ loop.index }}</span><h3>{{ h }}</h3><p>{{ d }}</p></li>{% endfor %}
+    </ol>
+  </div>
+</section>
+{% endblock %}

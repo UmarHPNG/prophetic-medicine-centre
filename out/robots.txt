@@ -1,0 +1,6 @@
+User-agent: *
+Disallow: /en/admin/
+Disallow: /ar/admin/
+Disallow: /en/appointments/portal.html
+Disallow: /ar/appointments/portal.html
+Sitemap: /sitemap.xml

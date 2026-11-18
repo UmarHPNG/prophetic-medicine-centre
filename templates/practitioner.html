@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% from "macros.html" import ico, page_head with context %}
+{% block main %}
+{% call page_head(p.name|tr, p.title|tr, crumbs) %}{% endcall %}
+<div class="wrap">
+  <div class="doc doc-2" style="--aside:340px">
+    <article class="prose">
+      <div class="prac-head">
+        <div class="avatar avatar-lg" aria-hidden="true">{{ p.initials }}</div>
+        <div><span class="verified">{{ ico('shield', 16) }}{{ p.licence|tr }}</span>
+          <p class="small muted" style="margin:8px 0 0">{{ 'Photos are shown only with the clinician’s written permission.' if lang == 'en' else 'لا تُعرض صور الأطباء إلا بإذن كتابي منهم.' }}</p></div>
+      </div>
+      <dl class="study-kv">
+        <div><dt>{{ 'Qualifications and licence' if lang == 'en' else 'المؤهلات والترخيص' }}</dt><dd>{{ PRAC_QUAL[p.id]|tr }}</dd></div>
+        <div><dt>{{ t('language') }}</dt><dd>{% for l in p.langs %}{{ {'en': ('English' if lang == 'en' else 'الإنجليزية'), 'ar': ('Arabic' if lang == 'en' else 'العربية'), 'ur': ('Urdu' if lang == 'en' else 'الأردية')}[l] }}{% if not loop.last %}, {% endif %}{% endfor %}</dd></div>
+        <div><dt>{{ 'Licensed to see patients in' if lang == 'en' else 'مرخّص لمعاينة المرضى في' }}</dt><dd>{% for c in p.countries %}{{ {'SA': ('Saudi Arabia' if lang == 'en' else 'السعودية'), 'AE': ('United Arab Emirates' if lang == 'en' else 'الإمارات'), 'UK': ('United Kingdom' if lang == 'en' else 'المملكة المتحدة'), 'GB': ('United Kingdom' if lang == 'en' else 'المملكة المتحدة')}.get(c, c) }}{% if not loop.last %}, {% endif %}{% endfor %}</dd></div>
+        <div><dt>{{ 'Where' if lang == 'en' else 'المكان' }}</dt><dd>{{ p.location|tr }}</dd></div>
+        <div><dt>{{ 'Time zone' if lang == 'en' else 'المنطقة الزمنية' }}</dt><dd dir="ltr">{{ p.tz }}</dd></div>
+      </dl>
+      <h2>{{ 'What they can help with' if lang == 'en' else 'ما يمكنه المساعدة فيه' }}</h2>
+      <div class="table-wrap"><table class="table"><thead><tr><th scope="col">{{ t('consult_type') }}</th><th scope="col">{{ 'Length' if lang == 'en' else 'المدة' }}</th><th scope="col">{{ 'Fee' if lang == 'en' else 'الرسوم' }}</th></tr></thead>
+      <tbody>{% for c in CONSULT_CATS if c.slug in p.cats %}<tr><td>{{ c.name|tr }}<br><span class="small muted">{{ c.desc|tr }}</span></td><td>{{ c.dur }} {{ 'min' if lang == 'en' else 'دقيقة' }}</td><td dir="ltr">{{ c.fee }} SAR</td></tr>{% endfor %}</tbody></table></div>
+      <h2>{{ 'Outside their scope' if lang == 'en' else 'خارج نطاق اختصاصه' }}</h2>
+      <p>{{ 'Emergencies, and anything that needs a physical examination or tests. You will be referred to the right service.' if lang == 'en' else 'الطوارئ، وكل ما يحتاج إلى فحص سريري أو تحاليل؛ وسيُحال إلى الخدمة المناسبة.' }}</p>
+    </article>
+    <aside class="aside">
+      <div class="aside-card dark"><h3>{{ 'Book with this clinician' if lang == 'en' else 'احجز مع هذا الطبيب' }}</h3><p>{{ 'Online video, or in person once our centre opens. You choose a time in your own time zone.' if lang == 'en' else 'فيديو عن بُعد، أو حضوريًا عند افتتاح مركزنا، وتختار الوقت حسب منطقتك الزمنية.' }}</p>
+        <a class="btn btn-light" style="width:100%" href="{{ u('appointments/book.html') }}#clin-{{ p.id }}">{{ 'Book online consultation' if lang == 'en' else 'احجز استشارة عن بُعد' }}</a></div>
+      <div class="aside-card"><h3>{{ 'Other clinicians' if lang == 'en' else 'أطباء آخرون' }}</h3><div class="links-list">{% for o in PRACTITIONERS if o.id != p.id %}<a href="{{ u('assessment/practitioners/' ~ o.id ~ '.html') }}">{{ o.name|tr }}{{ ico('next', 16, 'flip') }}</a>{% endfor %}</div></div>
+    </aside>
+  </div>
+</div>
+{% endblock %}

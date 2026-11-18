@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% from "macros.html" import ico, page_head, sec_head with context %}
+{% block main %}
+{% call page_head(title|tr, 'Structured courses with lesson progress. Certificates are offered only where they are justified.' if lang == 'en' else 'دورات منظّمة مع تتبّع تقدّم الدروس، ولا تُمنح الشهادات إلا حيث يكون لها مسوّغ.', crumbs) %}{% endcall %}
+<section style="padding-top:40px">
+  <div class="wrap">
+    <div class="grid-3">
+      {% for c in COURSES %}
+      <article class="card" data-course="{{ c.slug }}">
+        <span class="badge line" style="width:fit-content">{{ c.level|tr }}</span>
+        <h3>{{ c.title|tr }}</h3><p>{{ c.desc|tr }}</p>
+        <p class="small muted">{{ c.lessons }} {{ 'lessons' if lang == 'en' else 'دروس' }}, {{ c.hours }} {{ 'hours' if lang == 'en' else 'ساعات' }}</p>
+        <div style="height:8px; border-radius:99px; background:var(--line); overflow:hidden" aria-hidden="true"><div data-progress style="height:100%; width:0; background:var(--olive)"></div></div>
+        <p class="small" data-progress-text>{{ 'Not started' if lang == 'en' else 'لم تبدأ' }}</p>
+        <div class="row"><button class="btn btn-primary btn-sm" type="button" data-enrol="{{ c.slug }}" data-lessons="{{ c.lessons }}">{{ 'Enrol' if lang == 'en' else 'سجّل' }}</button><button class="btn btn-ghost btn-sm" type="button" data-lesson="{{ c.slug }}" hidden>{{ 'Complete next lesson' if lang == 'en' else 'أكمل الدرس التالي' }}</button></div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+<section id="events" style="padding-top:0">
+  <div class="wrap">
+    {{ sec_head('Workshops and events' if lang == 'en' else 'ورش العمل والفعاليات') }}
+    <div class="grid-2">{% for e in EVENTS %}<article class="card"><span class="small" style="color:var(--olive); font-weight:600">{{ ico('calendar', 16) }} {{ e.when|tr }}</span><h3>{{ e.title|tr }}</h3><div><button class="btn btn-ghost btn-sm" type="button" data-register>{{ 'Register' if lang == 'en' else 'سجّل' }}</button></div></article>{% endfor %}</div>
+  </div>
+</section>
+{% endblock %}

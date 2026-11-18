@@ -1,0 +1,180 @@
+{% extends "base.html" %}
+{% from "macros.html" import art, ico, mk, ledger, sec_head, product_card, photo with context %}
+{% block main %}
+{% set bs = TOPIC['black-seed'] %}
+{# 4.2 Hero #}
+<section class="hero" aria-labelledby="hero-title">
+  <div class="wrap">
+    <div>
+      <h1 id="hero-title"><span>{{ t('tag1') }}</span><span>{{ t('tag2') }}</span><span>{{ t('tag3') }}</span></h1>
+      <p class="lede">{{ t('lede') }}</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="{{ u('remedies/index.html') }}">{{ t('explore_remedies') }}</a>
+        <a class="btn btn-ghost" href="{{ u('appointments/book.html') }}">{{ t('book_online') }}</a>
+      </div>
+      <p class="hero-note">{{ ico('shield', 20) }}{{ t('trust_note') }}</p>
+    </div>
+    <article class="sheet" aria-labelledby="sheet-name">
+      <div class="sheet-top"><span>{{ t('profile') }}</span><span>{{ t('reviewed_on') }}</span></div>
+      <div class="sheet-plant">{% include "nigella.html" %}</div>
+      <div class="sheet-name">
+        <div><h2 id="sheet-name">{{ bs.name|tr }}</h2><i lang="la" class="en">{{ bs.latin }}</i></div>
+        <span class="ar-name" lang="ar">{{ 'الحبة السوداء' if lang == 'en' else 'حبة البركة' }}</span>
+      </div>
+      {{ ledger(bs) }}
+      <p style="margin:14px 0 0"><a class="link small" href="{{ u('topics/black-seed.html') }}">{{ t('read_more') }}</a></p>
+    </article>
+  </div>
+</section>
+
+{# 4.3 Six discovery tiles #}
+<section aria-labelledby="disc-title" style="padding-top:24px">
+  <div class="wrap">
+    {{ sec_head(t('start_where'), id='disc-title') }}
+    <div class="index">
+      {% for icon, key, href, d_en, d_ar in [
+        ('stetho','nav_assess','assessment/index.html','Health assessments, screening and follow-up with licensed clinicians.','تقييمات صحية وفحوصات ومتابعة مع أطباء مرخَّصين.'),
+        ('bowl','nav_foods','foods/index.html','Foods named in the Qur’an and authentic hadith, and what they contain.','أطعمة ورد ذكرها في القرآن والأحاديث الصحيحة، وما تحتويه.'),
+        ('mortar','nav_remedies','remedies/index.html','Black seed, hijama, talbinah and more, with risks and who should avoid them.','الحبة السوداء والحجامة والتلبينة وغيرها، مع مخاطرها ومَن ينبغي له تجنّبها.'),
+        ('flask','nav_research','research/index.html','Studies we have reviewed, rated by how strong the evidence is.','دراسات راجعناها، مصنَّفة بحسب قوة الدليل.'),
+        ('book','nav_hadith','library/hadith.html','Narrations in Arabic and English, with collection, number and grading.','أحاديث بالعربية والإنجليزية، مع المصدر والرقم والدرجة.'),
+        ('bag','nav_shop','shop/index.html','Tested products with batch numbers and lab certificates.','منتجات مفحوصة، لكلٍّ منها رقم تشغيلة وشهادة مخبرية.')] %}
+      <a href="{{ u(href) }}"><span class="ico">{{ ico(icon, 24) }}</span><div><h3>{{ t(key) }}</h3><p>{{ d_en if lang == 'en' else d_ar }}</p></div></a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{# 4.4 Featured ingredients #}
+<section aria-labelledby="ing-title" style="padding-top:24px">
+  <div class="wrap">
+    {{ sec_head(t('feat_title'), t('feat_sub'), u('library/a-z.html'), t('all_ingredients'), 'ing-title') }}
+    <div class="specimens">
+      {% for slug in ['black-seed','honey','dates','olive-oil','figs','talbinah'] %}{% set tp = TOPIC[slug] %}
+      <a class="spec" href="{{ u('topics/' ~ slug ~ '.html') }}">
+        <div class="art">{{ photo('topic-' ~ slug) }}</div>
+        <div><h3>{{ tp.name|tr }}</h3>{% if lang == 'en' %}<div class="ar-name" lang="ar">{{ tp.name.ar }}</div>{% else %}<div class="small muted en" lang="en">{{ tp.name.en }}</div>{% endif %}</div>
+        <p class="cite">{{ tp.sources[0].cite|tr }}</p>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{# 4.5 How the Centre works #}
+<section aria-labelledby="how-title" style="padding-top:24px">
+  <div class="wrap">
+    {{ sec_head(t('how_title'), t('how_sub'), id='how-title') }}
+    <ol class="steps" style="list-style:none; padding:0; margin:0">
+      {% for i in [1,2,3,4] %}<li class="step"><span class="n">{{ t('step') }} {{ i }}</span><h3>{{ t('s' ~ i) }}</h3><p>{{ t('s' ~ i ~ 'd') }}</p></li>{% endfor %}
+    </ol>
+  </div>
+</section>
+
+{# 4.6 Evidence promise #}
+<section class="promise" aria-labelledby="ev-title">
+  <div class="wrap">
+    {{ sec_head(t('promise_title'), t('promise_sub'), u('research/evidence-ratings.html'), t('how_rate'), 'ev-title') }}
+    <div class="layers">
+      {% for k in ['scripture','history','science','reg'] %}
+      <div class="layer">{{ mk(k, 22, 'mk-lg') }}<h3>{{ t('l_' ~ k) }}</h3><p>{{ t('l_' ~ k ~ '_d') }}</p><p class="ex">{{ t('l_' ~ k ~ '_by') }}</p></div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{# 4.7 Consultation panel (Addendum E: persistent CTA) #}
+<section class="consult" aria-labelledby="c-title">
+  <div class="wrap">
+    <div>
+      <div class="consult-photo">{{ photo('telehealth') }}</div>
+      <h2 id="c-title">{{ t('consult_title') }}</h2>
+      <p class="sub">{{ t('consult_sub') }}</p>
+      <ul>{% for k in ['c_b1','c_b2','c_b3','c_b4'] %}<li>{{ ico('check', 18) }}{{ t(k) }}</li>{% endfor %}</ul>
+      <a class="btn btn-light" href="{{ u('online-consultation/index.html') }}">{{ t('how_online') }}</a>
+      <p class="emergency">{{ ico('alert', 20) }}{{ t('emergency') }}</p>
+    </div>
+    <form class="finder" action="{{ u('appointments/book.html') }}" data-finder aria-labelledby="finder-title">
+      <h3 id="finder-title">{{ t('find_appt') }}</h3>
+      <div class="fields">
+        <label class="field">{{ t('consult_type') }}<select name="cat">{% for c in CONSULT_CATS %}<option value="{{ c.slug }}">{{ c.name|tr }}</option>{% endfor %}</select></label>
+        <label class="field">{{ t('country_now') }}<select name="country">{% for c in COUNTRIES %}<option value="{{ c.code }}">{{ c.name|tr }}</option>{% endfor %}</select></label>
+        <label class="field">{{ t('language') }}<select name="lang"><option value="{{ lang }}">{{ 'English' if lang == 'en' else 'العربية' }}</option><option value="{{ 'ar' if lang == 'en' else 'en' }}">{{ 'Arabic' if lang == 'en' else 'الإنجليزية' }}</option></select></label>
+        <label class="field">{{ t('clinician') }}<select name="clin"><option value="">{{ t('any_clinician') }}</option>{% for p in PRACTITIONERS %}<option value="{{ p.id }}">{{ p.title|tr }}</option>{% endfor %}</select></label>
+      </div>
+      <div class="finder-foot">
+        <small>{{ 'Times are shown in your time zone. Free cancellation up to 24 hours before.' if lang == 'en' else 'تُعرض الأوقات بتوقيتك المحلي، والإلغاء مجاني حتى 24 ساعة قبل الموعد.' }}</small>
+        <button class="btn btn-primary" type="submit">{{ t('continue_booking') }}</button>
+      </div>
+    </form>
+  </div>
+</section>
+
+{# 4.8 Shop highlights #}
+<section class="shop" aria-labelledby="s-title">
+  <div class="wrap">
+    {{ sec_head(t('shop_title'), t('shop_sub'), u('shop/index.html'), t('browse_shop'), 's-title') }}
+    <div class="products">{% for slug in ['black-seed-whole','sidr-honey','ajwa-dates','talbinah-mix'] %}{{ product_card(PRODUCT[slug]) }}{% endfor %}</div>
+  </div>
+</section>
+
+{# 4.9 Hadith feature #}
+{% set e = ENTRY['bukhari-5688'] %}
+<section class="hadith" aria-labelledby="h-title" style="background:var(--paper); border-top:1px solid var(--line)">
+  <div class="wrap">
+    <div><p class="matn" lang="ar">{{ e.arabic }}</p></div>
+    <div>
+      <div class="row between" style="margin-bottom:20px">
+        <h2 id="h-title" style="font-size:18px; letter-spacing:0; color:var(--olive)">{{ t('hadith_feature') }}</h2>
+      </div>
+      {% if lang == 'en' %}<p class="translation">“{{ e.translation }}”</p>{% else %}<p class="translation">{{ e.title.ar }}</p>{% endif %}
+      <p class="muted" style="margin:0 0 28px">{{ t('hadith_note') }}</p>
+      <dl class="prov">
+        <div><dt>{{ t('collection') }}</dt><dd>{{ e.collection|tr }}</dd></div>
+        <div><dt>{{ t('number') }}</dt><dd>{{ e.number }}</dd></div>
+        <div><dt>{{ t('narrator') }}</dt><dd>{{ e.narrator|tr }}</dd></div>
+        <div><dt>{{ t('grading') }}</dt><dd>{{ e.grading|tr }}</dd></div>
+        <div><dt>{{ t('reference') }}</dt><dd>{{ e.ref|tr }}</dd></div>
+        <div><dt>{{ t('source_link') }}</dt><dd><a class="link" href="{{ e.source_url }}" dir="ltr">sunnah.com</a></dd></div>
+      </dl>
+      <p style="margin-top:24px"><a class="link" href="{{ u('library/bukhari-5688.html') }}">{{ t('read_commentary') }}</a></p>
+    </div>
+  </div>
+</section>
+
+{# 4.10 Research and articles #}
+<section aria-labelledby="j-title">
+  <div class="wrap">
+    {{ sec_head(t('journal_title'), t('journal_sub'), u('education/journal.html'), t('all_articles'), 'j-title') }}
+    <div class="articles">
+      {% for a in (ARTICLES|sort(attribute='date', reverse=true))[:3] %}
+      <a class="article" href="{{ u('education/' ~ a.slug ~ '.html') }}"><span class="card-photo">{{ photo(ARTICLE_PHOTO[a.slug]) }}</span><span class="kind">{{ SERIES[a.series]|tr }}</span><h3>{{ a.title|tr }}</h3><p>{{ a.dek|tr }}</p><span class="byline">{{ 'PMC editorial team. Reviewed by our medical editor.' if lang == 'en' else 'فريق التحرير في المركز. راجعه المحرر الطبي.' }}</span></a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{# 4.11 Visit us + 4.12 Foundation and pilgrim health #}
+<section class="duo" aria-label="{{ t('visit_title') }}, {{ t('nav_pilgrim') }}">
+  <div class="wrap">
+    <div class="panel">
+      <h2 style="font-size:30px">{{ t('visit_title') }}</h2>
+      <div class="panel-photo">{{ photo('clinic') }}</div>
+      <p>{{ t('visit_sub') }}</p>
+      <div><a class="btn btn-ghost" href="{{ u('visit/index.html') }}">{{ t('opening_news') }}</a></div>
+    </div>
+    <div class="panel">
+      <div class="panel-photo">{{ photo('hajj') }}</div>
+      <h2 style="font-size:30px">{{ t('found_title') }}</h2>
+      <p>{{ t('found_sub') }}</p>
+      <div class="links-list">
+        <a href="{{ u('pilgrim/index.html') }}">{{ 'Preparing for Hajj and Umrah' if lang == 'en' else 'الاستعداد للحج والعمرة' }}{{ ico('next', 18, 'flip') }}</a>
+        <a href="{{ u('pilgrim/index.html#heat-and-water') }}">{{ 'Heat, water and your medicines' if lang == 'en' else 'الحرارة والماء وأدويتك' }}{{ ico('next', 18, 'flip') }}</a>
+        <a href="{{ u('pilgrim/whuc-foundation.html') }}">{{ 'WHUC Foundation' if lang == 'en' else 'مؤسسة WHUC' }}{{ ico('next', 18, 'flip') }}</a>
+        <a href="{{ u('pilgrim/whuc-foundation.html#afiyacare') }}"><span>AfiyaCare <span class="tag">{{ t('external') }}</span></span>{{ ico('external', 18) }}</a>
+        <a href="{{ u('pilgrim/whuc-foundation.html#afiyahomes') }}"><span>Afiyahomes <span class="tag">{{ t('external') }}</span></span>{{ ico('external', 18) }}</a>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

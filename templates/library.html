@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% from "macros.html" import ico, mk, page_head, sec_head with context %}
+{% block main %}
+{% call page_head(title|tr, desc|tr, crumbs) %}
+<form class="search-box" action="{{ u('library/search.html') }}" data-to-search style="max-width:680px; margin-top:24px" role="search"><label class="sr" for="lib-q">{{ t('search') }}</label><input id="lib-q" name="q" type="search" dir="auto" placeholder="{{ t('search_ph') }}"><button class="btn btn-primary" type="submit">{{ t('search') }}</button></form>
+{% endcall %}
+<section style="padding-top:48px">
+  <div class="wrap">
+    <div class="grid-3">
+      {% for icon, h_en, h_ar, d_en, d_ar, href in [
+        ('book','Hadith library','مكتبة الحديث','Narrations with Arabic text, collection, number, narrator and grading.','الأحاديث بنصّها العربي ومصدرها ورقمها وراويها ودرجتها.','library/hadith.html'),
+        ('book','Qur’an references','المراجع القرآنية','Verses with Arabic text, surah and ayah, and context.','الآيات بنصّها العربي والسورة والآية والسياق.','library/hadith.html#quran'),
+        ('shield','Source verification','التحقق من المصادر','How every source is checked, and how to request a correction.','كيف نتحقق من كل مصدر، وكيف تطلب تصحيحًا.','library/source-verification.html'),
+        ('flask','Medical evidence library','مكتبة الأدلة الطبية','Every outcome we have rated, by topic and certainty.','كل نتيجة قيّمناها، حسب الموضوع ودرجة اليقين.','research/evidence.html'),
+        ('pulse','Health A–Z','الصحة من الألف إلى الياء','Conditions, warning signs and where traditional foods fit.','الحالات وعلامات الخطر وموضع الأطعمة التقليدية.','health-a-z/index.html'),
+        ('bookmark','Topic index and reading lists','فهرس المواضيع وقوائم القراءة','Everything on the site, A to Z, and the pages you have saved.','كل محتوى الموقع أبجديًا، والصفحات التي حفظتها.','library/a-z.html')] %}
+      <a class="card" href="{{ u(href) }}"><span class="ico">{{ ico(icon, 22) }}</span><h3>{{ h_en if lang == 'en' else h_ar }}</h3><p>{{ d_en if lang == 'en' else d_ar }}</p></a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+<section class="promise">
+  <div class="wrap">
+    {{ sec_head('Two ratings, never mixed' if lang == 'en' else 'تقييمان لا يختلطان', 'The authenticity of a source and the strength of medical evidence are separate questions.' if lang == 'en' else 'صحة المصدر وقوة الدليل الطبي سؤالان منفصلان.', u('research/evidence-ratings.html'), t('how_rate')) }}
+    <div class="grid-2">
+      <div class="layer">{{ mk('scripture', 22, 'mk-lg') }}<h3>{{ 'Source authenticity' if lang == 'en' else 'صحة المصدر' }}</h3><p>{{ 'Graded by recognised hadith scholars and confirmed by our panel.' if lang == 'en' else 'يحكم بها علماء الحديث المعتبرون ويؤكدها مجلسنا.' }}</p></div>
+      <div class="layer">{{ mk('science', 22, 'mk-lg') }}<h3>{{ 'Clinical certainty' if lang == 'en' else 'اليقين السريري' }}</h3><p>{{ 'Rated from very low to high by our medical editor.' if lang == 'en' else 'يقيّمها المحرر الطبي من منخفض جدًا إلى مرتفع.' }}</p></div>
+    </div>
+  </div>
+</section>
+{% endblock %}
