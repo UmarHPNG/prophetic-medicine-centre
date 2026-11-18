@@ -60,7 +60,7 @@
 
 {# ---------- UI icons 24px stroke ---------- #}
 {% macro ico(name, size=20, cls="") -%}
-<svg class="{{ cls }}" width="{{ size }}" height="{{ size }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+<svg class="{{ cls }}" width="{{ size }}" height="{{ size }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">{% set _off = {"cupping": "0 -1.5", "play": "-0.75 0", "stetho": "-1 1.1", "check": "0 1", "alert": "0 0.5", "gut": "0.6 -1", "truck": "0 -1", "wifi": "0 -0.85"}.get(name) %}{% if _off %}<g transform="translate({{ _off }})">{% endif %}
 {%- if name == 'search' %}<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>
 {%- elif name == 'user' %}<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/>
 {%- elif name == 'bag' %}<path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>
@@ -100,7 +100,7 @@
 {%- elif name == 'wifi' %}<path d="M2 9a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.5" r="1"/>
 {%- else %}<circle cx="12" cy="12" r="8"/>
 {%- endif %}
-</svg>
+{% if _off %}</g>{% endif %}</svg>
 {%- endmacro %}
 
 {# ---------- evidence layer markers (shape + colour, never colour alone) ---------- #}

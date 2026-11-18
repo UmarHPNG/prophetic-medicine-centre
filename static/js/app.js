@@ -915,4 +915,12 @@
     var paintSticky = function () { sticky.classList.toggle('show', mainBuy.getBoundingClientRect().bottom < 0); };
     window.addEventListener('scroll', paintSticky, { passive: true }); paintSticky();
   }
+
+  /* tables: label each cell with its column header so phones can show cards */
+  $$('.table').forEach(function (t) {
+    var heads = $$('thead th', t).map(function (th) { return th.textContent.trim(); });
+    if (heads.length < 3) return;
+    t.classList.add('stack');
+    $$('tbody tr', t).forEach(function (tr) { Array.prototype.forEach.call(tr.children, function (c, i) { if (heads[i]) c.setAttribute('data-label', heads[i]); }); });
+  });
 })();

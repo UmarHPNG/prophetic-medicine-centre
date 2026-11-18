@@ -227,3 +227,42 @@ kbd{font:500 12px/1 "IBM Plex Mono", ui-monospace, monospace; border:1px solid v
   .pmc .brand-name b, .pmc .brand-name b[style]{font-size:14.5px !important; line-height:1.2; white-space:normal}
   .pmc .mast .nav{display:none}
 }
+
+/* ---------- responsive fixes ---------- */
+.pmc .search-box input{min-width:0}
+.pmc .search-box .btn{flex-shrink:0}
+@media (max-width:900px){
+  .pmc .side-nav{flex-wrap:wrap; overflow:visible; gap:8px}
+  .pmc .side-nav button{border:1px solid var(--line); background:var(--paper); padding:9px 14px; font-size:15px; white-space:nowrap}
+  .pmc .side-nav button[aria-current="page"]{border-color:var(--olive)}
+}
+/* data tables become labelled cards on phones */
+@media (max-width:640px){
+  .pmc .table-wrap{overflow:visible}
+  .pmc .table.stack thead{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0)}
+  .pmc .table.stack, .pmc .table.stack tbody, .pmc .table.stack tr, .pmc .table.stack td, .pmc .table.stack th[scope="row"]{display:block; width:100%}
+  .pmc .table.stack tr{border:1px solid var(--line); border-radius:var(--r-lg); background:var(--paper); padding:6px 16px; margin-bottom:12px}
+  .pmc .table.stack td, .pmc .table.stack th[scope="row"]{border:0; padding:8px 0; text-align:start}
+  .pmc .table.stack td + td{border-top:1px solid var(--line)}
+  .pmc .table.stack td[data-label]::before{content:attr(data-label); display:block; font-size:13px; font-weight:600; color:var(--muted); margin-bottom:2px}
+}
+
+/* step bar: below desktop, show numbers for every step and the full label only for the current one */
+.pmc .stepper li{transition:border-color .4s var(--ease-out), color .3s, flex-grow .4s var(--ease-out)}
+@media (max-width:1100px){
+  .pmc .stepper{flex-wrap:nowrap; gap:4px}
+  .pmc .stepper li{flex:1 1 0; min-width:0; font-size:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .pmc .stepper li::before{font-size:13px; content:counter(st)}
+  .pmc .stepper li.now{flex:4 1 0; font-size:13.5px}
+  .pmc .stepper li.now::before{content:counter(st) ". "}
+}
+
+/* hero between tablet and laptop: give the ingredient card room, and let its ledger stack when narrow */
+@media (min-width:901px) and (max-width:1180px){
+  .pmc .hero .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:40px}
+}
+.pmc .sheet, .pmc .aside-card, .pmc .topic-head{container-type:inline-size}
+@container (max-width:460px){
+  .pmc .ledger div{grid-template-columns:20px minmax(0,1fr); row-gap:2px}
+  .pmc .ledger dd{grid-column:2}
+}
